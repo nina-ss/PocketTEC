@@ -1,5 +1,6 @@
 package com.example.tecapp;
 
+import android.util.Log;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -11,19 +12,29 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.app.Activity;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresPermission;
 import androidx.core.app.ActivityCompat;
 
 public class MainActivity extends Activity {
     private static final int REQ_CODE = 1234;
+    private static final String TAG = "MyActivityTag";
     private LocationManager locationManager;
 
+
+    @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        //Log.v(TAG, "Hello World!");
+
+        TextView disp_cn0 = findViewById(R.id.disp_cn0);
+        disp_cn0.setText("Hellooooo");
 
         // Request runtime permission if not granted
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -32,7 +43,7 @@ public class MainActivity extends Activity {
                     new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_CODE);
             return;
         }
-
+        // Display CN0
         // Register GNSS measurement callback
         locationManager.registerGnssMeasurementsCallback(new GnssMeasurementsEvent.Callback() {
             @Override
@@ -43,6 +54,9 @@ public class MainActivity extends Activity {
                         cn0 = measurement.getBasebandCn0DbHz();
                     }
                     System.out.println("Baseband C/N0 = " + cn0 + " dB-Hz");
+
+                    String cn0_str = "Baseband C/N0 = " + String.valueOf(cn0) + "dB-Hz";
+                    runOnUiThread(() -> disp_cn0.setText(cn0_str));
                 }
             }
         });
