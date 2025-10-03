@@ -34,7 +34,6 @@ public class MainActivity extends Activity {
         //Log.v(TAG, "Hello World!");
 
         TextView disp_cn0 = findViewById(R.id.disp_cn0);
-        disp_cn0.setText("Hellooooo");
 
         // Request runtime permission if not granted
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -48,15 +47,26 @@ public class MainActivity extends Activity {
         locationManager.registerGnssMeasurementsCallback(new GnssMeasurementsEvent.Callback() {
             @Override
             public void onGnssMeasurementsReceived(@NonNull GnssMeasurementsEvent eventArgs) {
+                String cn0_str = "";
                 for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
                     double cn0 = 0;
+                    String cn0Rounded = "";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         cn0 = measurement.getBasebandCn0DbHz();
+                        cn0Rounded = String.format("%.3f",cn0);
                     }
-                    System.out.println("Baseband C/N0 = " + cn0 + " dB-Hz");
+                    int constelNum = measurement.getConstellationType();
+                    int Svid = measurement.getSvid();
 
-                    String cn0_str = "Baseband C/N0 = " + String.valueOf(cn0) + "dB-Hz";
-                    runOnUiThread(() -> disp_cn0.setText(cn0_str));
+                    char[] constellations = {'?','G','S','R','J','C','E','I'};
+
+                    String satellite = String.format(constellations[constelNum] + "%02d", Svid);
+
+                    //System.out.println(satellite + ": " + cn0 + " dB-Hz");
+
+                    cn0_str += satellite + ": " + cn0Rounded + " dB-Hz" + "\n";
+                    String cn0_dispStr = cn0_str;
+                    runOnUiThread(() -> disp_cn0.setText(cn0_dispStr));
                 }
             }
         });
