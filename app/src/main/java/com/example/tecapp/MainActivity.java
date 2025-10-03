@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
         locationManager.registerGnssMeasurementsCallback(new GnssMeasurementsEvent.Callback() {
             @Override
             public void onGnssMeasurementsReceived(@NonNull GnssMeasurementsEvent eventArgs) {
-                for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
+                for (GnssMeasurement measurement : eventArgs.getMeasurements()) { //looping through the 7 satellites that it gets signals from
                     double cn0 = 0;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         cn0 = measurement.getBasebandCn0DbHz();
