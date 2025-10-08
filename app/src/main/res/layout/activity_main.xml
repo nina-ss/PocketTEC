@@ -7,14 +7,22 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <com.example.tecapp.PlotView
+        android:id="@+id/plotView"
+        android:layout_width="357dp"
+        android:layout_height="300dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <TextView
         android:id="@+id/disp_cn0"
-        android:layout_width="312dp"
-        android:layout_height="655dp"
+        android:layout_width="305dp"
+        android:layout_height="408dp"
         android:layout_marginTop="20dp"
-        android:text="HI!"
+        android:text="Data Goes Here"
         android:textColor="#000000"
-        android:textSize="36sp"
+        android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
