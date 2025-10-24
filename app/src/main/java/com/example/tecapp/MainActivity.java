@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
 
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 
-        //TextView disp_cn0 = findViewById(R.id.disp_cn0);
+        TextView disp_cn0 = findViewById(R.id.disp_cn0);
 
         chart = findViewById(R.id.lineChart);
         setupChart();
@@ -94,6 +94,7 @@ public class MainActivity extends Activity {
                     for(int i = 0; i < value.length - 1; i ++) {
                         value[i] =value[i+1];
                     }
+                    value[chartLength - 1] = Double.NaN;
                 }
 
 
@@ -113,6 +114,7 @@ public class MainActivity extends Activity {
                     String satellite = String.format(constellations[constelNum] + "%02d", Svid);
 
                     cn0_str += satellite + ": " + cn0Rounded + " dB-Hz" + "\n";
+                    disp_cn0.setText(cn0_str);
 
 
                     if(!cn0Data.containsKey(satellite)){
