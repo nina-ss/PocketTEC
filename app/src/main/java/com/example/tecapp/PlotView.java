@@ -1,3 +1,4 @@
+/*
 package com.example.tecapp;
 
 import android.content.Context;
@@ -22,7 +23,7 @@ public class PlotView extends View {
 
     double cn0;
     String sat;
-    int t_range = 10;
+    int t_range = 30;
     Map<String, double[]> plotData;
     Map<String, Integer> colorMap = new HashMap<>();
 
@@ -35,9 +36,6 @@ public class PlotView extends View {
         super(context, attrs);
         paint.setColor(Color.BLUE);
         paint.setStrokeWidth(5f);
-
-
-
     }
     public void setPlotData(Map<String, double[]> plotData){
         this.plotData = plotData;
@@ -85,7 +83,7 @@ public class PlotView extends View {
 
 
         int index;
-        /*
+
         for (int i = 0; i < t_range - 1; i++) {
             index = (ind + i) % (t_range - 1);
             int r = random.nextInt(256);
@@ -96,7 +94,7 @@ public class PlotView extends View {
                 canvas.drawLine(i*50, (float)((e.getValue())[index])*5, 50*(i + 1), 5*(float)(e.getValue()[index + 1]), paint);
             }
         }
-        */
+
         if(!colorsSet) {
             for (String key : plotData.keySet()) {
                 int r = random.nextInt(256);
@@ -125,3 +123,5 @@ public class PlotView extends View {
 
     }
 }
+
+ */
