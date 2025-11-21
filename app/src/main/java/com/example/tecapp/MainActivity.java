@@ -14,6 +14,8 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.app.Activity;
 import android.widget.TextView;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresPermission;
@@ -28,6 +30,12 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
+//imports for writing data to output
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -52,8 +60,19 @@ public class MainActivity extends Activity {
 
     int chartLength = 10;
 
+    private final List<Cn0Record> exportList = new ArrayList<>(); //list for CSV export
 
+    static class Cn0Record {
+        long timestampMs;
+        String satellite;
+        double cn0;
 
+        Cn0Record(long timestampMs, String satellite, double cn0) {
+            this.timestampMs = timestampMs;
+            this.satellite = satellite;
+            this.cn0 = cn0;
+        }
+    }
 
     @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
     @Override
@@ -74,6 +93,8 @@ public class MainActivity extends Activity {
 
         plotData(cn0Data);
 
+        Button exportButton = findViewById(R.id.btn_export_csv);
+        exportButton.setOnClickListener(v -> exportCsv());
 
         // Request runtime permission if not granted
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -121,11 +142,13 @@ public class MainActivity extends Activity {
                         double[] newData = new double[chartLength];
                         Arrays.fill(newData, Double.NaN);
                         cn0Data.put(satellite, newData);
-
                     }
 
                     Objects.requireNonNull(cn0Data.get(satellite))[chartLength - 1] = cn0;
                     System.out.println(satellite);
+
+                    long now = System.currentTimeMillis(); // timestamp in ms
+                    exportList.add(new Cn0Record(now, satellite, cn0)); //store this measurement for CSV export
 
                 }
                 plotData(cn0Data);
@@ -193,4 +216,44 @@ public class MainActivity extends Activity {
         chart.invalidate(); // refresh chart
 
     }
+
+    private void exportCsv() {
+        if (exportList.isEmpty()) {
+            Toast.makeText(this, "No data to export yet", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Use app-specific external storage: no extra permission needed
+        File dir = getExternalFilesDir(null);
+        if (dir == null) {
+            Toast.makeText(this, "Cannot access storage", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Unique file name
+        File file = new File(dir, "gnss_cn0_" + System.currentTimeMillis() + ".csv");
+
+        try (FileOutputStream fos = new FileOutputStream(file);
+             OutputStreamWriter writer = new OutputStreamWriter(fos)) {
+
+            // Header
+            writer.write("timestamp_ms,satellite,cn0_db_hz\n");
+
+            // Rows
+            for (Cn0Record r : exportList) {
+                writer.write(r.timestampMs + "," + r.satellite + "," + r.cn0 + "\n");
+            }
+
+            writer.flush();
+
+            Toast.makeText(this,
+                    "CSV saved:\n" + file.getAbsolutePath(),
+                    Toast.LENGTH_LONG).show();
+
+        } catch (IOException e) {
+            Log.e(TAG, "Error writing CSV", e);
+            Toast.makeText(this, "Error writing file", Toast.LENGTH_SHORT).show();
+        }
+    }
+
 }
