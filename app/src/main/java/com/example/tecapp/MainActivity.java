@@ -105,12 +105,11 @@ public class MainActivity extends Activity {
         }
         // Display CN0
         // Register GNSS measurement callback
-
         locationManager.registerGnssMeasurementsCallback(new GnssMeasurementsEvent.Callback() {
             @Override
             public void onGnssMeasurementsReceived(@NonNull GnssMeasurementsEvent eventArgs) {
-                //left shift
 
+                //left shift so graph changes with time
                 for (double[] value : cn0Data.values()) {
                     for(int i = 0; i < value.length - 1; i ++) {
                         value[i] =value[i+1];
@@ -122,19 +121,40 @@ public class MainActivity extends Activity {
                 String cn0_str = "";
                 for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
                     double cn0 = 0;
+                    double freq = 0;
                     String cn0Rounded = "";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         cn0 = measurement.getBasebandCn0DbHz();
+                        freq = measurement.getCarrierFrequencyHz();
+
                         cn0Rounded = String.format("%.3f",cn0);
                     }
                     int constelNum = measurement.getConstellationType();
                     int Svid = measurement.getSvid();
 
+                    int freqTol = 100000000;
+                    int L1TargetFreq = 1599750016;
+                    int L2TargetFreq = 1176450000;
+
+                    String freqType = "";
+
+                    if(Math.abs(freq - L1TargetFreq) <= freqTol){
+                        freqType = "L1";
+                    }
+                    else if(Math.abs(freq - L1TargetFreq) <= freqTol){
+                        freqType = "L5";
+                    }
+                    else{
+                        freqType = "other";
+                    }
+
+
+
                     char[] constellations = {'?','G','S','R','J','C','E','I'};
 
                     String satellite = String.format(constellations[constelNum] + "%02d", Svid);
 
-                    cn0_str += satellite + ": " + cn0Rounded + " dB-Hz" + "\n";
+                    cn0_str += satellite + ": " + cn0Rounded + " dB-Hz" + "Freqeuncy: " + freqType + "\n";
                     disp_cn0.setText(cn0_str);
 
 
