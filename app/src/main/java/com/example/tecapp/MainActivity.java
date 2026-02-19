@@ -37,6 +37,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 
+//imports for local time
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.os.Handler;
@@ -87,10 +92,6 @@ public class MainActivity extends Activity {
         chart = findViewById(R.id.lineChart);
         setupChart();
 
-        //cn0Data.put("Sensor A", new double[]{10, 15, 13, 20, 25, 30});
-        //cn0Data.put("Sensor B", new double[]{5, 7, 9, 12, 10, 8});
-        //cn0Data.put("Sensor C", new double[]{2, 4, 6, 8, 10, 12});
-
         plotData(cn0Data);
 
         Button exportButton = findViewById(R.id.btn_export_csv);
@@ -117,15 +118,24 @@ public class MainActivity extends Activity {
                     value[chartLength - 1] = Double.NaN;
                 }
 
-
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.getDefault());
                 String cn0_str = "";
                 for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
                     double cn0 = 0;
                     double freq = 0;
+                    double pseudorangeRate = 0;
+                    double deltaRangeMeters = 0;
+                    double deltaRangeMetersUncertainty = 0;
+                    LocalTime currentTime = LocalTime.now();;
                     String cn0Rounded = "";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         cn0 = measurement.getBasebandCn0DbHz();
                         freq = measurement.getCarrierFrequencyHz();
+                        pseudorangeRate = measurement.getPseudorangeRateMetersPerSecond();
+                        deltaRangeMeters = measurement.getAccumulatedDeltaRangeMeters();
+                        deltaRangeMetersUncertainty = measurement.getAccumulatedDeltaRangeUncertaintyMeters();
+
+                         currentTime = LocalTime.now();
 
                         cn0Rounded = String.format("%.3f",cn0);
                     }
@@ -136,25 +146,20 @@ public class MainActivity extends Activity {
                     int L1TargetFreq = 1599750016;
                     int L2TargetFreq = 1176450000;
 
-                    String freqType = "";
-
-                    if(Math.abs(freq - L1TargetFreq) <= freqTol){
-                        freqType = "L1";
-                    }
-                    else if(Math.abs(freq - L1TargetFreq) <= freqTol){
-                        freqType = "L5";
-                    }
-                    else{
-                        freqType = "other";
-                    }
-
-
-
                     char[] constellations = {'?','G','S','R','J','C','E','I'};
 
                     String satellite = String.format(constellations[constelNum] + "%02d", Svid);
 
-                    cn0_str += satellite + ": " + cn0Rounded + " dB-Hz" + "Freqeuncy: " + freqType + "\n";
+
+
+                    cn0_str += satellite + ": " +
+                            cn0Rounded + " dB-Hz" +
+                            " Freqeuncy: " + freq +
+                            " Pseudorange: " + String.format("%.3f",pseudorangeRate) +
+                            " DRM: " + String.format("%.3f",deltaRangeMeters) +
+                            " DRMU: " + String.format("%.3f",deltaRangeMetersUncertainty) +
+                            " LocalTime: " + currentTime.format(formatter) +
+                            "\n";
                     disp_cn0.setText(cn0_str);
 
 
