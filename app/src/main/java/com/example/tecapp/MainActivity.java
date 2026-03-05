@@ -54,7 +54,6 @@ import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
 import com.github.mikephil.charting.interfaces.datasets.ILineDataSet;
-
 public class MainActivity extends Activity {
     private static final int REQ_CODE = 1234;
     private static final String TAG = "MyActivityTag";
@@ -65,16 +64,21 @@ public class MainActivity extends Activity {
 
     int chartLength = 10;
 
-    private final List<Cn0Record> exportList = new ArrayList<>(); //list for CSV export
+    private final List<recordEntry> exportList = new ArrayList<>(); //list for CSV export
 
-    static class Cn0Record {
-        long timestampMs;
+    static class recordEntry {
         String satellite;
+        String timestamp;
+        String freqBand;
+        double freq;
+
         double cn0;
 
-        Cn0Record(long timestampMs, String satellite, double cn0) {
-            this.timestampMs = timestampMs;
+        recordEntry(String satellite, String timestamp, String freqBand, double freq, double cn0) {
             this.satellite = satellite;
+            this.timestamp = timestamp;
+            this.freqBand = freqBand;
+            this.freq = freq;
             this.cn0 = cn0;
         }
     }
@@ -117,7 +121,8 @@ public class MainActivity extends Activity {
                     }
                     value[chartLength - 1] = Double.NaN;
                 }
-
+                //initializations before Data gathering
+                //Map<String, Integer> map = new HashMap<>();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.getDefault());
                 String cn0_str = "";
                 for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
@@ -142,19 +147,57 @@ public class MainActivity extends Activity {
                     int constelNum = measurement.getConstellationType();
                     int Svid = measurement.getSvid();
 
-                    int freqTol = 100000000;
-                    int L1TargetFreq = 1599750016;
-                    int L2TargetFreq = 1176450000;
+                    double freqTol = 1E+7;
+
+                    String freqBand = "??";
 
                     char[] constellations = {'?','G','S','R','J','C','E','I'};
 
                     String satellite = String.format(constellations[constelNum] + "%02d", Svid);
 
+                    boolean keepSatellite = true;
+                    if(constelNum == 2 || constelNum == 3 || constelNum == 7){
+                        keepSatellite = false;
+                    }
+                    else if (constelNum == 1){ //GPS frequency labels
+                        if(approx(freq, 1.58E+09,freqTol)){
+                            freqBand = "L1";
+                        }
+                        else if(approx(freq, 1.18E+09,freqTol)){
+                            freqBand = "L5";
+                        }
+                    }
+                    else if(constelNum == 5){ //QZSS frequency labels
+                        if(approx(freq, 1.58E+09,freqTol)){
+                            freqBand = "L1";
+                        }
+                        else if(approx(freq, 1.18E+09,freqTol)){
+                            freqBand = "L5";
+                        }
+                    }
+                    else if(constelNum == 6){ //BeiDou frequency labels
+                        if(approx(freq, 1.56E+09,freqTol)){
+                            freqBand = "B1";
+                        }
+                        else if(approx(freq, 1.18E+09,freqTol)){
+                            freqBand = "B2a";
+                        }
+                    }
+                    else if(constelNum == 7){ //Galileo frequency labels
+                        if(approx(freq, 1.58E+09,freqTol)){
+                            freqBand = "E1";
+                        }
+                        else if(approx(freq, 1.18E+09,freqTol)){
+                            freqBand = "E5a";
+                        }
+                    }
 
 
+                    // printing data to screen for debugging
                     cn0_str += satellite + ": " +
                             cn0Rounded + " dB-Hz" +
                             " Freqeuncy: " + freq +
+                            " FreqBand: " + freqBand +
                             " Pseudorange: " + String.format("%.3f",pseudorangeRate) +
                             " DRM: " + String.format("%.3f",deltaRangeMeters) +
                             " DRMU: " + String.format("%.3f",deltaRangeMetersUncertainty) +
@@ -163,7 +206,7 @@ public class MainActivity extends Activity {
                     disp_cn0.setText(cn0_str);
 
 
-                    if(!cn0Data.containsKey(satellite)){
+                    if(!cn0Data.containsKey(satellite) && keepSatellite){ // Removes R S and I types
                         double[] newData = new double[chartLength];
                         Arrays.fill(newData, Double.NaN);
                         cn0Data.put(satellite, newData);
@@ -173,17 +216,19 @@ public class MainActivity extends Activity {
                     System.out.println(satellite);
 
                     long now = System.currentTimeMillis(); // timestamp in ms
-                    exportList.add(new Cn0Record(now, satellite, cn0)); //store this measurement for CSV export
+                    exportList.add(new recordEntry(satellite, currentTime.format(formatter), freqBand, freq, cn0)); //store this measurement for CSV export
 
+
+                    plotData(cn0Data);
                 }
-                plotData(cn0Data);
-
-
-
+                exportList.add(new recordEntry("END OF FOR", null, "", 0, 0));
             }
         });
     }
 
+    private boolean approx(double val, double target, double tol){
+        return (Math.abs(val - target)) <= tol;
+    }
     private void setupChart() {
         chart.getDescription().setEnabled(false);
         chart.setTouchEnabled(true);
@@ -241,7 +286,6 @@ public class MainActivity extends Activity {
         chart.invalidate(); // refresh chart
 
     }
-
     private void exportCsv() {
         if (exportList.isEmpty()) {
             Toast.makeText(this, "No data to export yet", Toast.LENGTH_SHORT).show();
@@ -256,7 +300,7 @@ public class MainActivity extends Activity {
         }
 
         // Unique file name
-        File file = new File(dir, "gnss_cn0_" + System.currentTimeMillis() + ".csv");
+        File file = new File(dir, "TEC_Info_" + System.currentTimeMillis() + ".csv");
 
         try (FileOutputStream fos = new FileOutputStream(file);
              OutputStreamWriter writer = new OutputStreamWriter(fos)) {
@@ -265,8 +309,8 @@ public class MainActivity extends Activity {
             writer.write("timestamp_ms,satellite,cn0_db_hz\n");
 
             // Rows
-            for (Cn0Record r : exportList) {
-                writer.write(r.timestampMs + "," + r.satellite + "," + r.cn0 + "\n");
+            for (recordEntry r : exportList) {
+                writer.write(r.satellite + "," + r.timestamp + "," + r.freqBand + "," + r.freq + "," + r.cn0 + "\n");
             }
 
             writer.flush();
