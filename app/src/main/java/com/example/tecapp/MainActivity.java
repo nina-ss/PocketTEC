@@ -64,22 +64,116 @@ public class MainActivity extends Activity {
 
     int chartLength = 10;
 
+    Map<String,recordEntry> unFilledEntries = new HashMap<>();
     private final List<recordEntry> exportList = new ArrayList<>(); //list for CSV export
 
     static class recordEntry {
-        String satellite;
-        String timestamp;
-        String freqBand;
-        double freq;
+        String satellite = "??";
+        String timestamp = "??";
+        //f1 fields
+        String f1_freqBand = "??";
+        String f1_codeType = "??";
+        double f1_carrierPhase = -1;
+        double f1_pseudorangeRate = -1;
+        double f1_cn0 = -1;
+        double f1_basebandCn0 = -1;
+        double f1_carrierPhaseUncertainty = -1;
+        double f1_carrierPhaseState = -1;
+        double f1_PseudorangeRateUncertainty = -1;
+        double f1_IFB = -1;
+        double f1_IFBUncertainty = -1;
+        double f1_multipath = -1;
+        double f1_satTime = -1;
+        double f1_satTimeUncertainty = -1;
+        double f1_satIFB = -1;
+        double f1_satIFBUncertainty = -1;
+        double f1_SNRdB = -1;
+        double f1_state = -1;
+        double f1_timeOffset = -1;
 
-        double cn0;
+        //f2 fields
+        String f2_freqBand = "??";
+        String f2_codeType = "??";
+        double f2_carrierPhase = -1;
+        double f2_pseudorangeRate = -1;
+        double f2_cn0 = -1;
+        double f2_basebandCn0 = -1;
+        double f2_carrierPhaseUncertainty = -1;
+        double f2_carrierPhaseState = -1;
+        double f2_PseudorangeRateUncertainty = -1;
+        double f2_IFB = -1;
+        double f2_IFBUncertainty = -1;
+        double f2_multipath = -1;
+        double f2_satTime = -1;
+        double f2_satTimeUncertainty = -1;
+        double f2_satIFB = -1;
+        double f2_satIFBUncertainty = -1;
+        double f2_SNRdB = -1;
+        double f2_state = -1;
+        double f2_timeOffset = -1;
 
-        recordEntry(String satellite, String timestamp, String freqBand, double freq, double cn0) {
+        boolean full;
+        recordEntry(String satellite, String timestamp, String f1_freqBand, String f1_codeType, double f1_carrierPhase,
+        double f1_pseudorangeRate, double f1_cn0, double f1_basebandCn0, double f1_carrierPhaseUncertainty,
+        double f1_carrierPhaseState, double f1_PseudorangeRateUncertainty, double f1_IFB, double f1_IFBUncertainty,
+        double f1_multipath, double f1_satTime, double f1_satTimeUncertainty, double f1_satIFB, double f1_satIFBUncertainty,
+        double f1_SNRdB, double f1_state, double f1_timeOffset) {
+
+            this.full = false;
+
             this.satellite = satellite;
             this.timestamp = timestamp;
-            this.freqBand = freqBand;
-            this.freq = freq;
-            this.cn0 = cn0;
+            this.f1_freqBand = f1_freqBand;
+            this.f1_codeType = f1_codeType;
+            this.f1_carrierPhase = f1_carrierPhase;
+            this.f1_pseudorangeRate = f1_pseudorangeRate;
+            this.f1_cn0 = f1_cn0;
+            this.f1_basebandCn0 = f1_basebandCn0;
+            this.f1_carrierPhaseUncertainty = f1_carrierPhaseUncertainty;
+            this.f1_carrierPhaseState = f1_carrierPhaseState;
+            this.f1_PseudorangeRateUncertainty = f1_PseudorangeRateUncertainty;
+            this.f1_IFB = f1_IFB;
+            this.f1_IFBUncertainty = f1_IFBUncertainty;
+            this.f1_multipath = f1_multipath;
+            this.f1_satTime = f1_satTime;
+            this.f1_satTimeUncertainty = f1_satTimeUncertainty;
+            this.f1_satIFB = f1_satIFB;
+            this.f1_satIFBUncertainty = f1_satIFBUncertainty;
+            this.f1_SNRdB = f1_SNRdB;
+            this.f1_state = f1_state;
+            this.f1_timeOffset = f1_timeOffset;
+        }
+
+        void addF2(String f2_freqBand, String f2_codeType, double f2_carrierPhase,
+       double f2_pseudorangeRate, double f2_cn0, double f2_basebandCn0, double f2_carrierPhaseUncertainty,
+       double f2_carrierPhaseState, double f2_PseudorangeRateUncertainty, double f2_IFB, double f2_IFBUncertainty,
+       double f2_multipath, double f2_satTime, double f2_satTimeUncertainty, double f2_satIFB, double f2_satIFBUncertainty,
+       double f2_SNRdB, double f2_state, double f2_timeOffset){
+            this.f2_freqBand = f2_freqBand;
+            this.f2_codeType = f2_codeType;
+            this.f2_carrierPhase = f2_carrierPhase;
+            this.f2_pseudorangeRate = f2_pseudorangeRate;
+            this.f2_cn0 = f2_cn0;
+            this.f2_basebandCn0 = f2_basebandCn0;
+            this.f2_carrierPhaseUncertainty = f2_carrierPhaseUncertainty;
+            this.f2_carrierPhaseState = f2_carrierPhaseState;
+            this.f2_PseudorangeRateUncertainty = f2_PseudorangeRateUncertainty;
+            this.f2_IFB = f2_IFB;
+            this.f2_IFBUncertainty = f2_IFBUncertainty;
+            this.f2_multipath = f2_multipath;
+            this.f2_satTime = f2_satTime;
+            this.f2_satTimeUncertainty = f2_satTimeUncertainty;
+            this.f2_satIFB = f2_satIFB;
+            this.f2_satIFBUncertainty = f2_satIFBUncertainty;
+            this.f2_SNRdB = f2_SNRdB;
+            this.f2_state = f2_state;
+            this.f2_timeOffset = f2_timeOffset;
+
+            this.full = true;
+        }
+
+        boolean isFull(){
+            return this.full;
         }
     }
 
@@ -122,32 +216,67 @@ public class MainActivity extends Activity {
                     value[chartLength - 1] = Double.NaN;
                 }
                 //initializations before Data gathering
-                //Map<String, Integer> map = new HashMap<>();
+                Map<String, Integer> incompleteSatellitePairs = new HashMap<>();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.getDefault());
                 String cn0_str = "";
+                double freqTol = 1E+7;
+
                 for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
-                    double cn0 = 0;
+                    // initialize all data that we care about
                     double freq = 0;
-                    double pseudorangeRate = 0;
+                    String codeType = "";
                     double deltaRangeMeters = 0;
+                    double pseudorangeRate = 0;
+                    double cn0 = 0;
+                    double basebandCn0 = 0;
                     double deltaRangeMetersUncertainty = 0;
+                    double deltaRangeState = 0;
+                    double pseudorangeRateUncertainty = 0;
+                    double IFB = 0;
+                    double IFB_Uncertainty = 0;
+                    double multipath = 0;
+                    double satTime = 0;
+                    double satTimeUncertainty = 0;
+                    double satIFB = 0;
+                    double satIFB_Uncertainty = 0;
+                    double SNR_dB = 0;
+                    double state = 0;
+                    double timeOffset = 0;
+                    String timeStamp = "";
+
                     LocalTime currentTime = LocalTime.now();;
                     String cn0Rounded = "";
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        cn0 = measurement.getBasebandCn0DbHz();
                         freq = measurement.getCarrierFrequencyHz();
-                        pseudorangeRate = measurement.getPseudorangeRateMetersPerSecond();
+                        codeType = measurement.getCodeType();
                         deltaRangeMeters = measurement.getAccumulatedDeltaRangeMeters();
+                        pseudorangeRate = measurement.getPseudorangeRateMetersPerSecond();
+                        cn0 = measurement.getCn0DbHz();
+                        basebandCn0 = measurement.getBasebandCn0DbHz();
                         deltaRangeMetersUncertainty = measurement.getAccumulatedDeltaRangeUncertaintyMeters();
+                        deltaRangeState = measurement.getAccumulatedDeltaRangeState();
+                        pseudorangeRateUncertainty = measurement.getPseudorangeRateUncertaintyMetersPerSecond();
+                        IFB = measurement.getFullInterSignalBiasNanos();
+                        IFB_Uncertainty = measurement.getFullInterSignalBiasUncertaintyNanos();
+                        multipath = measurement.getMultipathIndicator();
+                        satTime = measurement.getReceivedSvTimeNanos();
+                        satTimeUncertainty = measurement.getReceivedSvTimeUncertaintyNanos();
+                        satIFB = measurement.getSatelliteInterSignalBiasNanos();
+                        satIFB_Uncertainty = measurement.getSatelliteInterSignalBiasUncertaintyNanos();
+                        SNR_dB = measurement.getSnrInDb();
+                        state = measurement.getState();
+                        timeOffset = measurement.getTimeOffsetNanos();
+
 
                          currentTime = LocalTime.now();
 
+                         timeStamp = currentTime.format(formatter);
+
                         cn0Rounded = String.format("%.3f",cn0);
                     }
+
                     int constelNum = measurement.getConstellationType();
                     int Svid = measurement.getSvid();
-
-                    double freqTol = 1E+7;
 
                     String freqBand = "??";
 
@@ -155,6 +284,7 @@ public class MainActivity extends Activity {
 
                     String satellite = String.format(constellations[constelNum] + "%02d", Svid);
 
+                    // Labeling frequency bands based on frequencies, removing unneeded satellites
                     boolean keepSatellite = true;
                     if(constelNum == 2 || constelNum == 3 || constelNum == 7){
                         keepSatellite = false;
@@ -167,7 +297,7 @@ public class MainActivity extends Activity {
                             freqBand = "L5";
                         }
                     }
-                    else if(constelNum == 5){ //QZSS frequency labels
+                    else if(constelNum == 4){ //QZSS frequency labels
                         if(approx(freq, 1.58E+09,freqTol)){
                             freqBand = "L1";
                         }
@@ -175,7 +305,7 @@ public class MainActivity extends Activity {
                             freqBand = "L5";
                         }
                     }
-                    else if(constelNum == 6){ //BeiDou frequency labels
+                    else if(constelNum == 5){ //BeiDou frequency labels
                         if(approx(freq, 1.56E+09,freqTol)){
                             freqBand = "B1";
                         }
@@ -183,7 +313,7 @@ public class MainActivity extends Activity {
                             freqBand = "B2a";
                         }
                     }
-                    else if(constelNum == 7){ //Galileo frequency labels
+                    else if(constelNum == 6){ //Galileo frequency labels
                         if(approx(freq, 1.58E+09,freqTol)){
                             freqBand = "E1";
                         }
@@ -191,8 +321,7 @@ public class MainActivity extends Activity {
                             freqBand = "E5a";
                         }
                     }
-
-
+                    
                     // printing data to screen for debugging
                     cn0_str += satellite + ": " +
                             cn0Rounded + " dB-Hz" +
@@ -201,11 +330,11 @@ public class MainActivity extends Activity {
                             " Pseudorange: " + String.format("%.3f",pseudorangeRate) +
                             " DRM: " + String.format("%.3f",deltaRangeMeters) +
                             " DRMU: " + String.format("%.3f",deltaRangeMetersUncertainty) +
-                            " LocalTime: " + currentTime.format(formatter) +
+                            " LocalTime: " + timeStamp +
                             "\n";
                     disp_cn0.setText(cn0_str);
 
-
+                    // Initialize new satellites to null
                     if(!cn0Data.containsKey(satellite) && keepSatellite){ // Removes R S and I types
                         double[] newData = new double[chartLength];
                         Arrays.fill(newData, Double.NaN);
@@ -213,15 +342,42 @@ public class MainActivity extends Activity {
                     }
 
                     Objects.requireNonNull(cn0Data.get(satellite))[chartLength - 1] = cn0;
-                    System.out.println(satellite);
+                    /*
+                    try {
+                        Objects.requireNonNull(cn0Data.get(satellite))[chartLength - 1] = cn0;
+                    } catch (NullPointerException e) {
+                        // suppress or log minimally
+                        System.out.println("requireNonNull Problem");
+                    }
+                    */
 
-                    long now = System.currentTimeMillis(); // timestamp in ms
-                    exportList.add(new recordEntry(satellite, currentTime.format(formatter), freqBand, freq, cn0)); //store this measurement for CSV export
 
 
-                    plotData(cn0Data);
+                    //Created Record Entries for output csv file
+                    if(unFilledEntries.containsKey(satellite)){
+                        recordEntry entry = unFilledEntries.get(satellite);
+                        if(entry != null && timeStamp.equals(entry.timestamp)){
+                            // add all F2 values to entry
+                            entry.addF2(freqBand, codeType, deltaRangeMeters, pseudorangeRate, cn0, basebandCn0, deltaRangeMetersUncertainty,
+                            deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
+                            satIFB_Uncertainty, SNR_dB, state, timeOffset);
+                        }
+                        exportList.add(entry); // add to export list
+                        unFilledEntries.remove(satellite); // removes satellite from "unfilled entries" once 2nd occurance has been sensed
+                    }
+                    else{
+                        unFilledEntries.put(satellite,
+                                new recordEntry(satellite, timeStamp, freqBand, codeType, deltaRangeMeters, pseudorangeRate, cn0, basebandCn0, deltaRangeMetersUncertainty,
+                                        deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
+                                        satIFB_Uncertainty, SNR_dB, state, timeOffset)
+                        );
+                    }
+
+
+                    //plotData(cn0Data);
                 }
-                exportList.add(new recordEntry("END OF FOR", null, "", 0, 0));
+                // exportList.add(new recordEntry("END OF FOR", null, "", 0, 0));
+                incompleteSatellitePairs.clear();
             }
         });
     }
@@ -306,11 +462,37 @@ public class MainActivity extends Activity {
              OutputStreamWriter writer = new OutputStreamWriter(fos)) {
 
             // Header
-            writer.write("timestamp_ms,satellite,cn0_db_hz\n");
+            writer.write("satellite,timestamp," +
+                    "f1_freqBand,f1_codeType,f1_carrierPhase,f1_pseudorangeRate," +
+                    "f1_cn0,f1_basebandCn0,f1_carrierPhaseUncertainty," +
+                    "f1_carrierPhaseState,f1_PseudorangeRateUncertainty," +
+                    "f1_IFB,f1_IFBUncertainty,f1_multipath,f1_satTime," +
+                    "f1_satTimeUncertainty,f1_satIFB,f1_satIFBUncertainty," +
+                    "f1_SNRdB,f1_state,f1_timeOffset," +
+                    "f2_freqBand,f2_codeType,f2_carrierPhase,f2_pseudorangeRate," +
+                    "f2_cn0,f2_basebandCn0,f2_carrierPhaseUncertainty," +
+                    "f2_carrierPhaseState,f2_PseudorangeRateUncertainty," +
+                    "f2_IFB,f2_IFBUncertainty,f2_multipath,f2_satTime," +
+                    "f2_satTimeUncertainty,f2_satIFB,f2_satIFBUncertainty," +
+                    "f2_SNRdB,f2_state,f2_timeOffset" +
+                    "\n");
 
             // Rows
             for (recordEntry r : exportList) {
-                writer.write(r.satellite + "," + r.timestamp + "," + r.freqBand + "," + r.freq + "," + r.cn0 + "\n");
+                writer.write(r.satellite + "," + r.timestamp
+                        + "," + r.f1_freqBand + "," + r.f1_codeType  + "," + r.f1_carrierPhase  + "," + r.f1_pseudorangeRate
+                        + "," + r.f1_cn0  + "," + r.f1_basebandCn0  + "," + r.f1_carrierPhaseUncertainty
+                        + "," + r.f1_carrierPhaseState  + "," + r.f1_PseudorangeRateUncertainty
+                        + "," + r.f1_IFB  + "," + r.f1_IFBUncertainty  + "," + r.f1_multipath  + "," + r.f1_satTime
+                        + "," + r.f1_satTimeUncertainty  + "," + r.f1_satIFB  + "," + r.f1_satIFBUncertainty
+                        + "," + r.f1_SNRdB  + "," + r.f1_state  + "," + r.f1_timeOffset
+                        + "," + r. f2_freqBand + "," + r. f2_codeType  + "," + r. f2_carrierPhase  + "," + r. f2_pseudorangeRate
+                        + "," + r. f2_cn0  + "," + r. f2_basebandCn0  + "," + r. f2_carrierPhaseUncertainty
+                        + "," + r. f2_carrierPhaseState  + "," + r. f2_PseudorangeRateUncertainty
+                        + "," + r. f2_IFB  + "," + r. f2_IFBUncertainty  + "," + r. f2_multipath  + "," + r. f2_satTime
+                        + "," + r. f2_satTimeUncertainty  + "," + r. f2_satIFB  + "," + r. f2_satIFBUncertainty
+                        + "," + r. f2_SNRdB  + "," + r. f2_state  + "," + r. f2_timeOffset
+                        + "\n");
             }
 
             writer.flush();
