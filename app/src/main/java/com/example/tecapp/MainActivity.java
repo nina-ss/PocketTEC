@@ -1,5 +1,7 @@
 package com.example.tecapp;
 
+import android.content.ContentResolver;
+import android.content.Context;
 import android.graphics.Color;
 import android.util.Log;
 import android.os.Build;
@@ -21,6 +23,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresPermission;
 import androidx.core.app.ActivityCompat;
 
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileWriter;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -303,8 +309,8 @@ public class MainActivity extends Activity {
                     // initialize all data that we care about
                     double freq = 0;
                     String codeType = "";
-                    double deltaRangeMeters = 0;
-                    double pseudorangeRate = 0;
+                    double carrierPhase = 0;
+                    double dopplerShift = 0;
                     double cn0 = 0;
                     double basebandCn0 = 0;
                     double deltaRangeMetersUncertainty = 0;
@@ -327,8 +333,8 @@ public class MainActivity extends Activity {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         freq = measurement.getCarrierFrequencyHz();
                         codeType = measurement.getCodeType();
-                        deltaRangeMeters = measurement.getAccumulatedDeltaRangeMeters();
-                        pseudorangeRate = measurement.getPseudorangeRateMetersPerSecond();
+                        carrierPhase = measurement.getAccumulatedDeltaRangeMeters() * freq / 3e8; //carrierPhase (in radians) is equal to deltaRangeMeters * freq / speed_of_light
+                        dopplerShift = measurement.getPseudorangeRateMetersPerSecond();
                         cn0 = measurement.getCn0DbHz();
                         basebandCn0 = measurement.getBasebandCn0DbHz();
                         deltaRangeMetersUncertainty = measurement.getAccumulatedDeltaRangeUncertaintyMeters();
@@ -410,8 +416,8 @@ public class MainActivity extends Activity {
                             cn0Rounded + " dB-Hz" +
                             " Freqeuncy: " + freq +
                             " FreqBand: " + freqBand +
-                            " Pseudorange: " + String.format("%.3f",pseudorangeRate) +
-                            " DRM: " + String.format("%.3f",deltaRangeMeters) +
+                            " Pseudorange: " + String.format("%.3f",dopplerShift) +
+                            " DRM: " + String.format("%.3f",carrierPhase) +
                             " DRMU: " + String.format("%.3f",deltaRangeMetersUncertainty) +
                             " LocalTime: " + timeStamp +
                             "\n";
@@ -441,7 +447,7 @@ public class MainActivity extends Activity {
                         recordEntry entry = unFilledEntries.get(satellite);
                         if(entry != null && timeStamp.equals(entry.timestamp)){
                             // add all F2 values to entry
-                            entry.addF2(freqBand, freq, codeType, deltaRangeMeters, pseudorangeRate, cn0, basebandCn0, deltaRangeMetersUncertainty,
+                            entry.addF2(freqBand, freq, codeType, carrierPhase, dopplerShift, cn0, basebandCn0, deltaRangeMetersUncertainty,
                             deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
                             satIFB_Uncertainty, SNR_dB, state, timeOffset);
                         }
@@ -453,7 +459,7 @@ public class MainActivity extends Activity {
                     }
                     else{
                         unFilledEntries.put(satellite,
-                                new recordEntry(isF2, satellite, timeStamp, freqBand, freq, codeType, deltaRangeMeters, pseudorangeRate, cn0, basebandCn0, deltaRangeMetersUncertainty,
+                                new recordEntry(isF2, satellite, timeStamp, freqBand, freq, codeType, carrierPhase, dopplerShift, cn0, basebandCn0, deltaRangeMetersUncertainty,
                                         deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
                                         satIFB_Uncertainty, SNR_dB, state, timeOffset)
                         );
@@ -528,6 +534,84 @@ public class MainActivity extends Activity {
         chart.invalidate(); // refresh chart
 
     }
+
+    private void moveCSVToDownloads(Context context, String fileName) {
+        File sourceFile = new File(context.getFilesDir(), fileName);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // API 29+ - use MediaStore
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
+            values.put(MediaStore.Downloads.MIME_TYPE, "text/csv");
+            values.put(MediaStore.Downloads.IS_PENDING, 1);
+
+            ContentResolver resolver = context.getContentResolver();
+            Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+
+            try (InputStream in = new FileInputStream(sourceFile);
+                 OutputStream out = resolver.openOutputStream(uri)) {
+
+                byte[] buffer = new byte[1024];
+                int length;
+                while ((length = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, length);
+                }
+
+                values.clear();
+                values.put(MediaStore.Downloads.IS_PENDING, 0);
+                resolver.update(uri, values, null, null);
+
+                sourceFile.delete();
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+        } else {
+            // API 26-28 - write directly to Downloads folder
+            File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+            File destFile = new File(downloadsDir, fileName);
+
+            try (InputStream in = new FileInputStream(sourceFile);
+                 OutputStream out = new FileOutputStream(destFile)) {
+
+                byte[] buffer = new byte[1024];
+                int length;
+                while ((length = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, length);
+                }
+
+                sourceFile.delete();
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void writeCSV(Context context, List<String[]> data, String fileName, boolean appendMode) {
+        File file = new File(context.getFilesDir(), fileName);
+
+        try (FileWriter fw = new FileWriter(file);
+             BufferedWriter bw = new BufferedWriter(fw)) {
+
+            for (String[] row : data) {
+                bw.write(String.join(",", row));
+                bw.newLine();
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
+
+
+
     private void exportCsv() {
         if (exportList.isEmpty()) {
             Toast.makeText(this, "No data to export yet", Toast.LENGTH_SHORT).show();
@@ -554,13 +638,13 @@ public class MainActivity extends Activity {
 
             // Header
             writer.write("satellite,timestamp," +
-                    "f1_freqBand,f1_freq,f1_codeType,f1_carrierPhase,f1_pseudorangeRate," +
+                    "f1_freqBand,f1_freq,f1_codeType,f1_carrierPhase,f1_dopplerShift," +
                     "f1_cn0,f1_basebandCn0,f1_carrierPhaseUncertainty," +
                     "f1_carrierPhaseState,f1_PseudorangeRateUncertainty," +
                     "f1_IFB,f1_IFBUncertainty,f1_multipath,f1_satTime," +
                     "f1_satTimeUncertainty,f1_satIFB,f1_satIFBUncertainty," +
                     "f1_SNRdB,f1_state,f1_timeOffset," +
-                    "f2_freqBand,f2_freq,f2_codeType,f2_carrierPhase,f2_pseudorangeRate," +
+                    "f2_freqBand,f2_freq,f2_codeType,f2_carrierPhase,f2_dopplerShift," +
                     "f2_cn0,f2_basebandCn0,f2_carrierPhaseUncertainty," +
                     "f2_carrierPhaseState,f2_PseudorangeRateUncertainty," +
                     "f2_IFB,f2_IFBUncertainty,f2_multipath,f2_satTime," +
