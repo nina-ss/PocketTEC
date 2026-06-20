@@ -1,11 +1,18 @@
 package com.example.tecapp;
 
+import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
 import android.util.Log;
 import android.os.Build;
 import android.os.Bundle;
+
+import android.os.PowerManager;
+import android.provider.Settings;
+import android.net.Uri;
 
 import android.location.GnssMeasurementsEvent;
 import android.location.GnssMeasurement;
@@ -51,6 +58,8 @@ import java.util.Date;
 import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
 import android.os.Bundle;
 import android.os.Handler;
 
@@ -82,174 +91,21 @@ public class MainActivity extends Activity {
     int chartLength = 10;
 
     Map<String, recordEntry> unFilledEntries = new HashMap<>();
-    private List<recordEntry> exportList = new ArrayList<>(); //list for CSV export
     boolean isRecording = false;
     String fileName;
 
-    static class recordEntry {
-        String satellite = "??";
-        String timestamp = "??";
-        //f1 fields
-        String f1_freqBand = "??";
-        double f1_freq = -999;
-        String f1_codeType = "??";
-        double f1_carrierPhase = -999;
-        double f1_pseudorangeRate = -999;
-        double f1_cn0 = -999;
-        double f1_basebandCn0 = -999;
-        double f1_carrierPhaseUncertainty = -999;
-        double f1_carrierPhaseState = -999;
-        double f1_PseudorangeRateUncertainty = -999;
-        double f1_IFB = -999;
-        double f1_IFBUncertainty = -999;
-        double f1_multipath = -999;
-        double f1_satTime = -999;
-        double f1_satTimeUncertainty = -999;
-        double f1_satIFB = -999;
-        double f1_satIFBUncertainty = -999;
-        double f1_SNRdB = -999;
-        double f1_state = -999;
-        double f1_timeOffset = -999;
-
-        //f2 fields
-        String f2_freqBand = "??";
-        double f2_freq = -999;
-        String f2_codeType = "??";
-        double f2_carrierPhase = -999;
-        double f2_pseudorangeRate = -999;
-        double f2_cn0 = -999;
-        double f2_basebandCn0 = -999;
-        double f2_carrierPhaseUncertainty = -999;
-        double f2_carrierPhaseState = -999;
-        double f2_PseudorangeRateUncertainty = -999;
-        double f2_IFB = -999;
-        double f2_IFBUncertainty = -999;
-        double f2_multipath = -999;
-        double f2_satTime = -999;
-        double f2_satTimeUncertainty = -999;
-        double f2_satIFB = -999;
-        double f2_satIFBUncertainty = -999;
-        double f2_SNRdB = -999;
-        double f2_state = -999;
-        double f2_timeOffset = -999;
-        boolean F2_first;
-
-        double TEC;
-
-        recordEntry(boolean isF2, String satellite, String timestamp, String freqBand, double freq, String codeType, double carrierPhase,
-                    double pseudorangeRate, double cn0, double basebandCn0, double carrierPhaseUncertainty,
-                    double carrierPhaseState, double PseudorangeRateUncertainty, double IFB, double IFBUncertainty,
-                    double multipath, double satTime, double satTimeUncertainty, double satIFB, double satIFBUncertainty,
-                    double SNRdB, double state, double timeOffset) {
-            this.satellite = satellite;
-            this.timestamp = timestamp;
-            this.F2_first = isF2;
-            if (isF2) {
-                this.f2_freqBand = freqBand;
-                this.f2_freq = freq;
-                this.f2_codeType = codeType;
-                this.f2_carrierPhase = carrierPhase;
-                this.f2_pseudorangeRate = pseudorangeRate;
-                this.f2_cn0 = cn0;
-                this.f2_basebandCn0 = basebandCn0;
-                this.f2_carrierPhaseUncertainty = carrierPhaseUncertainty;
-                this.f2_carrierPhaseState = carrierPhaseState;
-                this.f2_PseudorangeRateUncertainty = PseudorangeRateUncertainty;
-                this.f2_IFB = IFB;
-                this.f2_IFBUncertainty = IFBUncertainty;
-                this.f2_multipath = multipath;
-                this.f2_satTime = satTime;
-                this.f2_satTimeUncertainty = satTimeUncertainty;
-                this.f2_satIFB = satIFB;
-                this.f2_satIFBUncertainty = satIFBUncertainty;
-                this.f2_SNRdB = SNRdB;
-                this.f2_state = state;
-                this.f2_timeOffset = timeOffset;
-            } else {
-
-                this.f1_freqBand = freqBand;
-                this.f1_freq = freq;
-                this.f1_codeType = codeType;
-                this.f1_carrierPhase = carrierPhase;
-                this.f1_pseudorangeRate = pseudorangeRate;
-                this.f1_cn0 = cn0;
-                this.f1_basebandCn0 = basebandCn0;
-                this.f1_carrierPhaseUncertainty = carrierPhaseUncertainty;
-                this.f1_carrierPhaseState = carrierPhaseState;
-                this.f1_PseudorangeRateUncertainty = PseudorangeRateUncertainty;
-                this.f1_IFB = IFB;
-                this.f1_IFBUncertainty = IFBUncertainty;
-                this.f1_multipath = multipath;
-                this.f1_satTime = satTime;
-                this.f1_satTimeUncertainty = satTimeUncertainty;
-                this.f1_satIFB = satIFB;
-                this.f1_satIFBUncertainty = satIFBUncertainty;
-                this.f1_SNRdB = SNRdB;
-                this.f1_state = state;
-                this.f1_timeOffset = timeOffset;
-            }
+    private BroadcastReceiver gnssReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            // This fires whenever the service sends new data
+            // You can update the chart or TextView here in the future
         }
-
-        void addF2(String freqBand, double freq, String codeType, double carrierPhase,
-                   double pseudorangeRate, double cn0, double basebandCn0, double carrierPhaseUncertainty,
-                   double carrierPhaseState, double PseudorangeRateUncertainty, double IFB, double IFBUncertainty,
-                   double multipath, double satTime, double satTimeUncertainty, double satIFB, double satIFBUncertainty,
-                   double SNRdB, double state, double timeOffset) {
-            if (!this.F2_first) {
-                this.f2_freqBand = freqBand;
-                this.f2_freq = freq;
-                this.f2_codeType = codeType;
-                this.f2_carrierPhase = carrierPhase;
-                this.f2_pseudorangeRate = pseudorangeRate;
-                this.f2_cn0 = cn0;
-                this.f2_basebandCn0 = basebandCn0;
-                this.f2_carrierPhaseUncertainty = carrierPhaseUncertainty;
-                this.f2_carrierPhaseState = carrierPhaseState;
-                this.f2_PseudorangeRateUncertainty = PseudorangeRateUncertainty;
-                this.f2_IFB = IFB;
-                this.f2_IFBUncertainty = IFBUncertainty;
-                this.f2_multipath = multipath;
-                this.f2_satTime = satTime;
-                this.f2_satTimeUncertainty = satTimeUncertainty;
-                this.f2_satIFB = satIFB;
-                this.f2_satIFBUncertainty = satIFBUncertainty;
-                this.f2_SNRdB = SNRdB;
-                this.f2_state = state;
-                this.f2_timeOffset = timeOffset;
-            } else {
-                this.f1_freqBand = freqBand;
-                this.f1_freq = freq;
-                this.f1_codeType = codeType;
-                this.f1_carrierPhase = carrierPhase;
-                this.f1_pseudorangeRate = pseudorangeRate;
-                this.f1_cn0 = cn0;
-                this.f1_basebandCn0 = basebandCn0;
-                this.f1_carrierPhaseUncertainty = carrierPhaseUncertainty;
-                this.f1_carrierPhaseState = carrierPhaseState;
-                this.f1_PseudorangeRateUncertainty = PseudorangeRateUncertainty;
-                this.f1_IFB = IFB;
-                this.f1_IFBUncertainty = IFBUncertainty;
-                this.f1_multipath = multipath;
-                this.f1_satTime = satTime;
-                this.f1_satTimeUncertainty = satTimeUncertainty;
-                this.f1_satIFB = satIFB;
-                this.f1_satIFBUncertainty = satIFBUncertainty;
-                this.f1_SNRdB = SNRdB;
-                this.f1_state = state;
-                this.f1_timeOffset = timeOffset;
-            }
-
-        }
-
-        void calcTEC() {
-            this.TEC = (f1_carrierPhase * f2_freq - f2_carrierPhase * f1_freq) * (3e8 / 40.3) * (f1_freq * f2_freq) / (f1_freq * f1_freq - f2_freq * f2_freq) * 1e-16;
-        }
-
-    }
+    };
 
     @RequiresPermission(Manifest.permission.ACCESS_FINE_LOCATION)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -262,6 +118,8 @@ public class MainActivity extends Activity {
 
         plotData(cn0Data);
 
+        // Toggle Button Actions
+
         Button exportButton = findViewById(R.id.btn_export_csv);
         exportButton.setOnClickListener(v -> {
             GradientDrawable buttonBackground = (GradientDrawable) exportButton.getBackground();
@@ -272,25 +130,27 @@ public class MainActivity extends Activity {
                 exportButton.setText("End Recording and Export CSV");
                 exportButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.end_record_resized, 0, 0, 0);
 
-                // create new file to append to
                 String dateAndTime = new SimpleDateFormat("yyyy:MM:dd:HH:mm:ss", Locale.getDefault())
                         .format(new Date());
-
                 fileName = "TECAPP_" + dateAndTime + ".csv";
-                createFileInInternalStorage(fileName);
-                appendToFileInInternalStorage(fileName, null, true);
 
-            } else { // IF NOT RECORDING
+                // Start the foreground service instead of writing directly
+                Intent intent = new Intent(this, GnssRecordingService.class);
+                intent.setAction(GnssRecordingService.ACTION_START);
+                intent.putExtra(GnssRecordingService.EXTRA_FILENAME, fileName);
+                ContextCompat.startForegroundService(this, intent);
 
-                moveCSVToDownloads(this, fileName);
+            } else {
+
+                // Stop the foreground service — it handles the CSV export internally
+                Intent intent = new Intent(this, GnssRecordingService.class);
+                intent.setAction(GnssRecordingService.ACTION_STOP);
+                startService(intent);
+
                 buttonBackground.setColor(Color.parseColor("#825681"));
                 exportButton.setText("START RECORD");
                 exportButton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.start_record_resized, 0, 0, 0);
-
-
             }
-
-
         });
 
         // Request runtime permission if not granted
@@ -302,183 +162,30 @@ public class MainActivity extends Activity {
         }
         // Display CN0
         // Register GNSS measurement callback
-        locationManager.registerGnssMeasurementsCallback(new GnssMeasurementsEvent.Callback() {
-            @Override
-            public void onGnssMeasurementsReceived(@NonNull GnssMeasurementsEvent eventArgs) {
 
-                //left shift so graph changes with time
-                for (double[] value : cn0Data.values()) {
-                    for (int i = 0; i < value.length - 1; i++) {
-                        value[i] = value[i + 1];
-                    }
-                    value[chartLength - 1] = Double.NaN;
-                }
-                //initializations before Data gathering
-                Map<String, Integer> incompleteSatellitePairs = new HashMap<>();
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.getDefault());
-                String cn0_str = "";
-                double freqTol = 1E+7;
+    }
 
-                for (GnssMeasurement measurement : eventArgs.getMeasurements()) {
-                    // initialize all data that we care about
-                    double freq = 0;
-                    String codeType = "";
-                    double carrierPhase = 0;
-                    double dopplerShift = 0;
-                    double cn0 = 0;
-                    double basebandCn0 = 0;
-                    double deltaRangeMetersUncertainty = 0;
-                    double deltaRangeState = 0;
-                    double pseudorangeRateUncertainty = 0;
-                    double IFB = 0;
-                    double IFB_Uncertainty = 0;
-                    double multipath = 0;
-                    double satTime = 0;
-                    double satTimeUncertainty = 0;
-                    double satIFB = 0;
-                    double satIFB_Uncertainty = 0;
-                    double SNR_dB = 0;
-                    double state = 0;
-                    double timeOffset = 0;
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(gnssReceiver, new IntentFilter(GnssRecordingService.ACTION_DATA),
+                    RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(gnssReceiver, new IntentFilter(GnssRecordingService.ACTION_DATA));
+        }
+    }
 
-                    double TEC = 0;
-                    String timeStamp = "";
-
-                    LocalTime currentTime = LocalTime.now();
-                    ;
-                    String cn0Rounded = "";
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        freq = measurement.getCarrierFrequencyHz();
-                        codeType = measurement.getCodeType();
-                        carrierPhase = measurement.getAccumulatedDeltaRangeMeters() * freq / 3e8; //carrierPhase (in radians) is equal to deltaRangeMeters * freq / speed_of_light
-                        dopplerShift = measurement.getPseudorangeRateMetersPerSecond();
-                        cn0 = measurement.getCn0DbHz();
-                        basebandCn0 = measurement.getBasebandCn0DbHz();
-                        deltaRangeMetersUncertainty = measurement.getAccumulatedDeltaRangeUncertaintyMeters();
-                        deltaRangeState = measurement.getAccumulatedDeltaRangeState();
-                        pseudorangeRateUncertainty = measurement.getPseudorangeRateUncertaintyMetersPerSecond();
-                        IFB = measurement.getFullInterSignalBiasNanos();
-                        IFB_Uncertainty = measurement.getFullInterSignalBiasUncertaintyNanos();
-                        multipath = measurement.getMultipathIndicator();
-                        satTime = measurement.getReceivedSvTimeNanos();
-                        satTimeUncertainty = measurement.getReceivedSvTimeUncertaintyNanos();
-                        satIFB = measurement.getSatelliteInterSignalBiasNanos();
-                        satIFB_Uncertainty = measurement.getSatelliteInterSignalBiasUncertaintyNanos();
-                        SNR_dB = measurement.getSnrInDb();
-                        state = measurement.getState();
-                        timeOffset = measurement.getTimeOffsetNanos();
-
-
-                        currentTime = LocalTime.now();
-
-                        timeStamp = currentTime.format(formatter);
-
-                        cn0Rounded = String.format("%.3f", cn0);
-
-                    }
-
-                    int constelNum = measurement.getConstellationType();
-                    int Svid = measurement.getSvid();
-
-                    String freqBand = "??";
-
-                    char[] constellations = {'?', 'G', 'S', 'R', 'J', 'C', 'E', 'I'};
-
-                    String satellite = String.format(constellations[constelNum] + "%02d", Svid);
-
-                    // Labeling frequency bands based on frequencies, removing unneeded satellites
-                    boolean keepSatellite = true;
-                    boolean isF2 = false;
-                    if (constelNum == 2 || constelNum == 3 || constelNum == 7) {
-                        keepSatellite = false;
-                    } else if (constelNum == 1) { //GPS frequency labels
-                        if (approx(freq, 1.58E+09, freqTol)) {
-                            freqBand = "L1";
-                        } else if (approx(freq, 1.18E+09, freqTol)) {
-                            freqBand = "L5";
-                            isF2 = true;
-                        }
-                    } else if (constelNum == 4) { //QZSS frequency labels
-                        if (approx(freq, 1.58E+09, freqTol)) {
-                            freqBand = "L1";
-                        } else if (approx(freq, 1.18E+09, freqTol)) {
-                            freqBand = "L5";
-                            isF2 = true;
-                        }
-                    } else if (constelNum == 5) { //BeiDou frequency labels
-                        if (approx(freq, 1.56E+09, freqTol)) {
-                            freqBand = "B1";
-                        } else if (approx(freq, 1.18E+09, freqTol)) {
-                            freqBand = "B2a";
-                            isF2 = true;
-                        }
-                    } else if (constelNum == 6) { //Galileo frequency labels
-                        if (approx(freq, 1.58E+09, freqTol)) {
-                            freqBand = "E1";
-                        } else if (approx(freq, 1.18E+09, freqTol)) {
-                            freqBand = "E5a";
-                            isF2 = true;
-                        }
-                    }
-
-                    // printing data to screen for debugging
-                    cn0_str += satellite + ": " +
-                            cn0Rounded + " dB-Hz" +
-                            " Freqeuncy: " + freq +
-                            " FreqBand: " + freqBand +
-                            " Pseudorange: " + String.format("%.3f", dopplerShift) +
-                            " DRM: " + String.format("%.3f", carrierPhase) +
-                            " DRMU: " + String.format("%.3f", deltaRangeMetersUncertainty) +
-                            " LocalTime: " + timeStamp +
-                            "\n";
-                    disp_cn0.setText("Real-Time Data Preview: \n" + cn0_str);
-
-                    // Initialize new satellites to null
-                    if (!cn0Data.containsKey(satellite) && keepSatellite) { // Removes R S and I types
-                        double[] newData = new double[chartLength];
-                        Arrays.fill(newData, Double.NaN);
-                        cn0Data.put(satellite, newData);
-                    }
-
-                    Objects.requireNonNull(cn0Data.get(satellite))[chartLength - 1] = cn0;
-
-                    //Created Record Entries for output csv file
-                    if (unFilledEntries.containsKey(satellite)) {
-                        recordEntry entry = unFilledEntries.get(satellite);
-                        if (entry != null && timeStamp.equals(entry.timestamp)) {
-                            // add all F2 values to entry
-                            entry.addF2(freqBand, freq, codeType, carrierPhase, dopplerShift, cn0, basebandCn0, deltaRangeMetersUncertainty,
-                                    deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
-                                    satIFB_Uncertainty, SNR_dB, state, timeOffset);
-                            entry.calcTEC();
-                        }
-
-                        //appendToFileInInternalStorage(fileName, entry,false);
-                        if (isRecording) {
-                            exportList.add(entry); // add to export list
-                            appendToFileInInternalStorage(fileName, entry, false);
-                        }
-                        unFilledEntries.remove(satellite); // removes satellite from "unfilled entries" once 2nd occurance has been sensed
-                    } else {
-                        unFilledEntries.put(satellite,
-                                new recordEntry(isF2, satellite, timeStamp, freqBand, freq, codeType, carrierPhase, dopplerShift, cn0, basebandCn0, deltaRangeMetersUncertainty,
-                                        deltaRangeState, pseudorangeRateUncertainty, IFB, IFB_Uncertainty, multipath, satTime, satTimeUncertainty, satIFB,
-                                        satIFB_Uncertainty, SNR_dB, state, timeOffset)
-                        );
-                    }
-
-
-                    //plotData(cn0Data);
-                }
-                // exportList.add(new recordEntry("END OF FOR", null, "", 0, 0));
-                incompleteSatellitePairs.clear();
-            }
-        });
+    @Override
+    protected void onPause() {
+        super.onPause();
+        unregisterReceiver(gnssReceiver);
     }
 
     private boolean approx(double val, double target, double tol) {
         return (Math.abs(val - target)) <= tol;
     }
+
 
     private void setupChart() {
         chart.getDescription().setEnabled(false);
@@ -538,127 +245,5 @@ public class MainActivity extends Activity {
         chart.invalidate(); // refresh chart
 
     }
-
-    private void createFileInInternalStorage(String fileName) {
-        File file = new File(getFilesDir(), fileName);
-
-        try {
-            if (file.createNewFile()) {
-                Log.d(TAG, "File created: " + file.getAbsolutePath());
-            } else {
-                Log.d(TAG, "File already exists: " + file.getAbsolutePath());
-            }
-        } catch (IOException e) {
-            Log.e(TAG, "Error creating file", e);
-        }
-    }
-
-    private void appendToFileInInternalStorage(String fileName, recordEntry r, boolean appendTitle) {
-        File file = new File(getFilesDir(), fileName);
-
-        if (!file.exists()) {
-            Log.e(TAG, "File does not exist: " + fileName);
-            return;
-        }
-
-        try (FileWriter fw = new FileWriter(file, true);
-             BufferedWriter bw = new BufferedWriter(fw)) {
-
-            if (appendTitle) {
-                bw.write("satellite,timestamp,TEC," +
-                        "f1_freqBand,f1_freq,f1_codeType,f1_carrierPhase,f1_dopplerShift," +
-                        "f1_cn0,f1_basebandCn0,f1_carrierPhaseUncertainty," +
-                        "f1_carrierPhaseState,f1_PseudorangeRateUncertainty," +
-                        "f1_IFB,f1_IFBUncertainty,f1_multipath,f1_satTime," +
-                        "f1_satTimeUncertainty,f1_satIFB,f1_satIFBUncertainty," +
-                        "f1_SNRdB,f1_state,f1_timeOffset," +
-                        "f2_freqBand,f2_freq,f2_codeType,f2_carrierPhase,f2_dopplerShift," +
-                        "f2_cn0,f2_basebandCn0,f2_carrierPhaseUncertainty," +
-                        "f2_carrierPhaseState,f2_PseudorangeRateUncertainty," +
-                        "f2_IFB,f2_IFBUncertainty,f2_multipath,f2_satTime," +
-                        "f2_satTimeUncertainty,f2_satIFB,f2_satIFBUncertainty," +
-                        "f2_SNRdB,f2_state,f2_timeOffset" +
-                        "\n");
-            } else {
-                bw.write(r.satellite + "," + r.timestamp + "," + r.TEC
-                        + "," + r.f1_freqBand + "," + r.f1_freq + "," + r.f1_codeType + "," + r.f1_carrierPhase + "," + r.f1_pseudorangeRate
-                        + "," + r.f1_cn0 + "," + r.f1_basebandCn0 + "," + r.f1_carrierPhaseUncertainty
-                        + "," + r.f1_carrierPhaseState + "," + r.f1_PseudorangeRateUncertainty
-                        + "," + r.f1_IFB + "," + r.f1_IFBUncertainty + "," + r.f1_multipath + "," + r.f1_satTime
-                        + "," + r.f1_satTimeUncertainty + "," + r.f1_satIFB + "," + r.f1_satIFBUncertainty
-                        + "," + r.f1_SNRdB + "," + r.f1_state + "," + r.f1_timeOffset
-                        + "," + r.f2_freqBand + "," + r.f2_freq + "," + r.f2_codeType + "," + r.f2_carrierPhase + "," + r.f2_pseudorangeRate
-                        + "," + r.f2_cn0 + "," + r.f2_basebandCn0 + "," + r.f2_carrierPhaseUncertainty
-                        + "," + r.f2_carrierPhaseState + "," + r.f2_PseudorangeRateUncertainty
-                        + "," + r.f2_IFB + "," + r.f2_IFBUncertainty + "," + r.f2_multipath + "," + r.f2_satTime
-                        + "," + r.f2_satTimeUncertainty + "," + r.f2_satIFB + "," + r.f2_satIFBUncertainty
-                        + "," + r.f2_SNRdB + "," + r.f2_state + "," + r.f2_timeOffset
-                        + "\n");
-            }
-
-        } catch (IOException e) {
-            Log.e(TAG, "Error appending to file", e);
-        }
-    }
-
-    private void moveCSVToDownloads(Context context, String fileName) {
-        File sourceFile = new File(context.getFilesDir(), fileName);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // API 29+ - use MediaStore
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
-            values.put(MediaStore.Downloads.MIME_TYPE, "text/csv");
-            values.put(MediaStore.Downloads.IS_PENDING, 1);
-
-            ContentResolver resolver = context.getContentResolver();
-            Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-
-            try (InputStream in = new FileInputStream(sourceFile);
-                 OutputStream out = resolver.openOutputStream(uri)) {
-
-                byte[] buffer = new byte[1024];
-                int length;
-                while ((length = in.read(buffer)) > 0) {
-                    out.write(buffer, 0, length);
-                }
-
-                values.clear();
-                values.put(MediaStore.Downloads.IS_PENDING, 0);
-                resolver.update(uri, values, null, null);
-
-                sourceFile.delete();
-
-                Toast.makeText(this,
-                        "CSV saved:\n" + sourceFile.getAbsolutePath(),
-                        Toast.LENGTH_LONG).show();
-
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
-        } else {
-            // API 26-28 - write directly to Downloads folder
-            File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-            File destFile = new File(downloadsDir, fileName);
-
-            try (InputStream in = new FileInputStream(sourceFile);
-                 OutputStream out = new FileOutputStream(destFile)) {
-
-                byte[] buffer = new byte[1024];
-                int length;
-                while ((length = in.read(buffer)) > 0) {
-                    out.write(buffer, 0, length);
-                }
-
-                sourceFile.delete();
-
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
 }
-
-
 
