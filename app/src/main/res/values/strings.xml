@@ -1,3 +1,335 @@
 <resources>
-    <string name="app_name">TECapp</string>
+    <string name="app_name">IonoWatch</string>
+    <string name="start_record">Start recording</string>
+    <string name="stop_record">Stop &amp; export CSV</string>
+    <string name="preview_no_permission">Allow precise location access to see live satellites.\nTap Start recording to grant it, or see Setup (top right).</string>
+    <string name="preview_waiting">Waiting for GNSS measurements…\nGo outdoors with a clear view of the sky.</string>
+    <string name="chart_no_data">Signal strength will appear here once satellites are found.</string>
+    <string name="chart_no_tec">No TEC yet. It needs both bands (e.g. L1 + L5) with continuously tracked carrier phase.</string>
+    <string name="card_satellites">Diagnostics</string>
+    <string name="card_chart">Plots</string>
+    <string name="plot_mode_cn0">C/N0</string>
+    <string name="plot_mode_tec">TEC</string>
+    <string name="plot_units_cn0">C/N0 in dB-Hz · last 10 s</string>
+    <string name="plot_mode_el">El</string>
+    <string name="plot_mode_az">Az</string>
+    <string name="plot_units_el">Elevation in degrees (0 = horizon, 90 = overhead) · last 30 min</string>
+    <string name="plot_units_az">Azimuth in degrees (0 = north, 90 = east) · last 30 min</string>
+    <string name="chart_no_position">Waiting for satellite positions. They need a GPS fix and orbit data, which can take a few minutes outdoors.</string>
+    <string name="plot_units_tec">Relative TEC in TECU, each arc starts at 0 · last 5 min</string>
+    <string name="chart_now">now</string>
+    <string name="view_table">Table</string>
+    <string name="view_sky">Sky</string>
+    <string name="sky_waiting">Waiting for satellite positions…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_gps">GPS</string>
+    <string name="filter_galileo">Galileo</string>
+    <string name="filter_beidou">BeiDou</string>
+    <string name="filter_qzss">QZSS</string>
+    <string name="preview_none_for_filter">No satellites from this constellation in view.</string>
+    <string name="satellite_all">All satellites ▾</string>
+    <string name="satellite_one">%1$s ▾</string>
+    <string name="satellite_all_menu">All satellites</string>
+    <string name="satellite_picker_description">Show one satellite or all</string>
+    <string name="satellite_none_in_view">No satellites in view yet.</string>
+    <string name="satellite_not_in_view">%1$s isn\'t in view right now.</string>
+    <string name="status_searching">Searching for satellites…</string>
+    <string name="status_no_permission">Location permission needed</string>
+    <string name="status_unsupported">Raw GNSS not supported on this device</string>
+    <plurals name="status_live">
+        <item quantity="one">Live · %1$d satellite · %2$s UTC</item>
+        <item quantity="other">Live · %1$d satellites · %2$s UTC</item>
+    </plurals>
+    <string name="status_waiting">● Recording · waiting for satellites…</string>
+    <plurals name="status_recording">
+        <item quantity="one">● Recording · %1$d satellite · %2$s UTC</item>
+        <item quantity="other">● Recording · %1$d satellites · %2$s UTC</item>
+    </plurals>
+    <string name="location_permission_required">Precise location permission is required to record raw GNSS data. See Setup (top right) for how to allow it.</string>
+    <string name="notif_channel_name">GNSS Recording</string>
+    <string name="notif_recording">Recording GNSS data…</string>
+    <string name="notif_stop">Stop Recording</string>
+    <string name="export_ok">Saved to Documents/IonoWatch: %1$s (exact, approximate and no-location versions)</string>
+    <string name="export_failed">Export to Documents failed; the recording is kept in app storage and will be retried next time.</string>
+    <string name="error_create_file">Could not create the recording file.</string>
+    <string name="error_gnss_unsupported">This device does not support raw GNSS measurements.</string>
+    <plurals name="recovered_recordings">
+        <item quantity="one">Recovered %1$d earlier recording to Documents/IonoWatch.</item>
+        <item quantity="other">Recovered %1$d earlier recordings to Documents/IonoWatch.</item>
+    </plurals>
+
+    <!-- Setup & help screen -->
+    <string name="setup">How to use</string>
+    <string name="help_title">How to use this app</string>
+    <string name="help_done">Done</string>
+    <string name="status_ok">✓ %1$s</string>
+    <string name="status_bad">✗ %1$s</string>
+
+    <string name="beta_notice">Beta version: results may contain errors, and features and file formats may still change.</string>
+
+    <string name="help_privacy_title">Your data and privacy</string>
+    <string name="help_privacy_body"><b>IonoWatch never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and IonoWatch doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/IonoWatch. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. You can attach a recording with only an approximate location or none, and encrypt it so that only the IonoWatch team can open it.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
+
+    <string name="help_permissions_title">Permissions</string>
+    <string name="help_permissions_intro">If you tapped \"Don\'t allow\" by mistake, Android may not ask again. You can change it any time in Settings.</string>
+
+    <string name="help_location_heading">Precise location</string>
+    <string name="help_location_allowed">Allowed (precise)</string>
+    <string name="help_location_approximate">Only approximate location allowed</string>
+    <string name="help_location_denied">Not allowed</string>
+    <string name="help_location_body">Required. Raw satellite measurements are enough to work out where the phone is, so Android treats them as location data and only gives them to apps with precise location access. Without it the app can\'t see any satellites, so it can\'t measure TEC either. Approximate location isn\'t enough.\n\nYour location stays on your phone: IonoWatch has no internet access. Each recording is saved with your exact position, plus an approximate (rounded to about 11 km) and a no-location version, so you can choose what to share.\n\n\"Allow only while using the app\" is enough, including for recording in the background: a recording you start keeps running when you switch to other apps or turn the screen off.\n\nSettings > Apps > IonoWatch > Permissions > Location > \"Allow only while using the app\", and turn on \"Use precise location\".</string>
+    <string name="help_open_app_settings">Open app settings</string>
+
+    <string name="help_location_on_heading">Device location</string>
+    <string name="help_location_on_ok">Turned on</string>
+    <string name="help_location_on_off">Turned off</string>
+    <string name="help_location_on_body">The phone\'s location switch must be on, or the GNSS chip stays off. Swipe down twice from the top of the screen and tap Location, or use the button.</string>
+    <string name="help_open_location_settings">Open location settings</string>
+
+    <string name="help_notifications_heading">Notifications</string>
+    <string name="help_notifications_ok">Allowed</string>
+    <string name="help_notifications_denied">Not allowed</string>
+    <string name="help_notifications_body">Recommended. While recording, the app shows a notification with a Stop button, so you can see that it\'s still running with the screen off. Recording works without it, but you won\'t see that notification.\n\nSettings > Apps > IonoWatch > Notifications > allow.</string>
+    <string name="help_open_notification_settings">Open notification settings</string>
+
+    <string name="help_full_gnss_title">Full GNSS measurements</string>
+    <string name="help_full_gnss_why">To save battery, many phones switch satellite tracking on and off many times a second (\"duty cycling\"). Each gap resets the carrier phase, and TEC is computed from carrier phase on two frequencies, so duty cycling leaves gaps (empty cells) in the TEC column and breaks the TEC curve into short pieces.</string>
+    <string name="help_full_tracking_auto">Android 12+: requested automatically while recording</string>
+    <string name="help_full_tracking_manual">Android 11: turn on the setting below</string>
+    <string name="help_full_gnss_how_heading">Turn on \"Force full GNSS measurements\" (recommended on every phone)</string>
+    <string name="help_full_gnss_steps">1. Settings > About phone > tap \"Build number\" 7 times until it says you\'re a developer.\n2. Settings > System > Developer options.\n3. Turn on \"Force full GNSS measurements\".\n\nThis also keeps tracking continuous for the live view before you start recording. It uses a bit more battery while the app is listening to satellites.</string>
+    <string name="help_open_developer_options">Open developer options</string>
+    <string name="help_developer_options_locked">Developer options are off: tap \"Build number\" 7 times first.</string>
+
+    <string name="help_files_title">Your recordings</string>
+    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in its own folder in Documents/IonoWatch (Files app → Internal storage → Documents → IonoWatch), in three versions:\n\n• IONOWATCH_yyyy-MM-dd_HH-mm-ss.csv: everything, including your exact location\n• …_coarse.csv: location rounded to about 11 km\n• …_nolocation.csv: no location\n\nEach comes with a compressed .csv.gz copy, about 4–5× smaller, for sharing.\n\nTo find them, open the Files app (\"Files by Google\" on Pixel) > Browse > Internal storage > Documents > IonoWatch, or tap the button below.</string>
+    <string name="help_open_downloads">Open recordings folder</string>
+    <string name="help_folder_location">Recordings are in Documents/IonoWatch: open the Files app, then Internal storage → Documents → IonoWatch.</string>
+    <string name="help_files_transfer">To copy files to a computer, plug in the phone by USB and choose \"File transfer\", or share them from the Files app (email, Drive, etc.). Timestamps in the file are UTC.</string>
+    <string name="help_cant_open">Couldn\'t open that screen on this phone.</string>
+
+    <!-- Contact -->
+    <!-- Contact form. Point this at a page YOU control (e.g. a redirect on your own site) so the
+         form behind it can be changed later without an app update. Empty = not set up yet. -->
+    <string name="contact_email" translatable="false">ionowatch@protonmail.com</string>
+    <string name="contact_email_us">Email us</string>
+    <string name="contact_subject">IonoWatch feedback</string>
+    <string name="contact_template">Hi,\n\n[Your question, feedback or issue here]\n\n\n---\nApp version: %1$s\nAndroid: %2$s (API %3$d)\nPhone: %4$s</string>
+    <string name="contact_attachment_line">Attached recording: %1$s</string>
+    <string name="contact_button">Contact us</string>
+    <string name="contact_screen_title">Contact us</string>
+    <string name="contact_privacy_short">The app never sends anything by itself: an email only leaves your phone when you press send in your email app. We then receive your email address, your message and anything you attached. Encrypted recordings can only be opened by the IonoWatch team.</string>
+    <string name="contact_no_email_app">No email app found. The address was copied: %1$s</string>
+    <string name="contact_title">Questions, feedback and sharing your data</string>
+    <string name="contact_body">Questions, a bug, feedback, or would you like help interpreting your results? Email us.\n\nWe\'d also love to see your recordings, whether to help you make sense of them, to track down a bug, or simply as feedback. Sharing is always your choice: you can leave your location out, and encrypt the file so only the IonoWatch team can read it.</string>
+    <string name="contact_share_recording">Share a recording</string>
+    <string name="contact_share_hint">\"Share a recording\" lets you choose how much location to include and whether to encrypt it, then opens your email app (or Drive, messaging…) with the compact file attached and our address filled in. For very long recordings that are too big for email, share them via Drive instead.</string>
+    <string name="share_pick_recording">Which recording?</string>
+    <string name="share_no_recordings">No recordings found. Recordings made before this version, or after reinstalling the app, can be shared from the Files app (Documents/IonoWatch).</string>
+    <string name="share_pick_variant">Location in %1$s</string>
+    <string name="share_coarse_location">Approximate location, rounded to about 11 km (recommended)</string>
+    <string name="share_without_location">No location</string>
+    <string name="share_with_location">Exact location (to a few meters)</string>
+    <string name="share_encrypt_title">Encrypt before sharing?</string>
+    <string name="share_encrypt">Encrypt so only the IonoWatch team can open it (recommended for email)</string>
+    <string name="share_dont_encrypt">Don\'t encrypt</string>
+    <string name="share_encrypt_failed">Couldn\'t encrypt the recording. Nothing was shared.</string>
+    <string name="share_missing_variant">That version of the recording wasn\'t found.</string>
+    <string name="share_chooser">Share recording</string>
+
+    <!-- "?" screen: how TEC works + CSV columns -->
+    <string name="learn_button">What it does</string>
+    <string name="learn_title">What does this app do?</string>
+    <string name="learn_tab_tec">How TEC works</string>
+    <string name="learn_tab_csv">CSV columns</string>
+
+    <string name="tec_iono_title">What is the ionosphere?</string>
+    <string name="tec_iono_body">The ionosphere is a partially ionized layer of the atmosphere, from about 60 to 1000 km altitude, where the Sun\'s extreme ultraviolet (EUV) and X-ray radiation strips electrons from gas atoms. The free electrons are most concentrated around 250–400 km. Their density changes with time of day, season, latitude, the 11-year solar cycle and space weather.</string>
+
+    <string name="tec_gnss_title">GNSS signals and TEC</string>
+    <string name="tec_gnss_body">GNSS satellites (GPS, Galileo, BeiDou, GLONASS, QZSS) orbit about 20 000 km or more above the Earth and continuously broadcast radio signals on several frequencies. A receiver, like your phone, measures its distance to each satellite to triangulate its precise location. On the way down, the signals get affected the ionosphere, whose refractive index is proportional to the local electron density.\n\nTEC (Total Electron Content) is the number of free electrons along that path, between the satellite and the receiver, in a column with a 1 m² cross-section. It is usually measured in TECU (TEC units), with 1 TECU = 10¹⁶ electrons/m².</string>
+    <string name="diagram_sat">GNSS satellite</string>
+    <string name="diagram_sat_alt">≈20 000 km</string>
+    <string name="diagram_iono">ionosphere ≈60–1000 km</string>
+    <string name="diagram_earth">Earth</string>
+    <string name="diagram_rx">phone</string>
+    <string name="diagram_tec"> TEC: electrons along this path</string>
+    <string name="diagram_signal">f1 + f2 signals</string>
+    <string name="diagram_not_to_scale"> </string>
+    <string name="diagram_description">Diagram: a GNSS satellite sends signals to a phone on the ground. The part of the signal path inside the ionosphere is highlighted; TEC counts the electrons along it.</string>
+
+    <string name="tec_cp_pr_title">Pseudorange vs carrier-phase TEC</string>
+    <string name="tec_cp_pr_body">TEC can be computed from either the carrier phase of the incoming wave or from the timing information encoded in it (\"code\" or \"pseudorange\"). Carrier-phase TEC is <b>precise</b> but <b>relative</b>. Pseudorange TEC is <b>noisy</b> but <b>absolute</b>. Generally, the pseudorange TEC is used as an absolute anchor for the relative carrier-phase TEC. The pseudorange TEC from a single phone is usually too noisy to use and requires additional bias correction to be meaningful (satellite and receiver biases). This app focuses on relative carrier-phase TEC, which can give a detailed picture of how the ionosphere responds to disturbances, from geomagnetic storms to local events such as earthquakes or rocket launches.</string>
+
+    <string name="tec_calc_title">How TEC is computed</string>
+    <string name="tec_calc_body">The ionosphere is a dispersive medium, meaning it affects different wave frequencies differently. Using signals from the same satellite on two frequencies, the ionospheric delay (or TEC) can be computed using either the carrier phase (CP) or the pseudorange (PR):</string>
+    <string name="tec_calc_formula">"CP TEC = (Φ1 − Φ2) · K
+PR TEC = (P2 − P1) · K
+
+K = f1²·f2² / (40.3·(f1² − f2²)·10¹⁶)
+
+f1 = higher freq. (L1/E1/B1), Hz
+f2 = lower freq. (L5/E5a/B2a), Hz
+Φ = carrier phase (m)
+  = carrierPhase (cycles) × c / f
+P = pseudorange (m)"</string>
+    <string name="tec_calc_note">The order flips because the ionosphere delays the code but advances the phase.</string>
+
+
+    <string name="tec_slips_title">Cycle slips and loss of lock</string>
+    <string name="tec_slips_body">Losing track of the satellite signal restarts the carrier-phase ambiguity count with a new offset. This is called \"loss of lock\" and looks like two continuous data arcs separated by an arbitrary offset with a gap in-between (empty TEC cells). A cycle slip is a sudden jump of the TEC up or down with no associated physical phenomenon to justify it. When the phone flags a slip (carrierPhaseState includes 4), the app leaves TEC empty for that epoch, so it looks like a short gap plus a jump. Unflagged slips appear as a jump within a continuous arc, as in the plot. Losses of lock and cycle slips are more frequent in dense urban environments.</string>
+
+    <string name="tec_elevation_title">TEC and satellite elevation</string>
+    <string name="tec_elevation_body">The line-of-sight to a satellite at low elevation crosses more ionosphere, resulting in a higher TEC. Even with a constant ionosphere, TEC drops as the satellite rises and grows as it sets.</string>
+
+    <string name="tec_daily_title">The daily cycle</string>
+    <string name="tec_daily_body">Ionospheric electrons are generated by solar EUV (extreme ultraviolet) radiation: TEC rises after sunrise, peaks early afternoon and decays at night.</string>
+
+    <string name="tec_multipath_title">Multipath</string>
+    <string name="tec_multipath_case_a">A · Likely multipath</string>
+    <string name="tec_multipath_case_b">B · Likely ionospheric</string>
+    <string name="tec_multipath_body">Unlike specialized GNSS receivers, smartphones usually have a linearly polarized antenna that does not discriminate between direct and reflected signals. If the environment is rich in reflective surfaces, the TEC can feature wave structures whose period depends on the geometry of the reflective environment. Multipath is small in carrier-phase TEC (usually a fraction of a TECU) but much larger in pseudorange TEC. One way to tell ionospheric waves from multipath-induced waves is to compare with the signal strength (C/N0). If the waves result from multipath, a similar wave pattern should be visible in the C/N0 of at least one band (not necessarily both).</string>
+
+    <string name="plot_minutes">minutes</string>
+    <string name="plot_hours">hours</string>
+    <string name="plot_local_hour">local time (h)</string>
+    <string name="plot_tecu">TECU</string>
+    <string name="plot_elevation_deg">elevation (°)</string>
+    <string name="plot_tec_one_sat">TEC, one satellite</string>
+    <string name="plot_lock_lost">loss of lock</string>
+    <string name="plot_new_offset">new arc, new offset</string>
+    <string name="plot_slip_step">cycle slip: jump within an arc</string>
+    <string name="plot_pr_tec">PR TEC</string>
+    <string name="plot_cp_tec">CP TEC</string>
+    <string name="plot_cp_leveled">CP leveled to PR</string>
+    <string name="plot_pr_note">PR: absolute but noisy</string>
+    <string name="plot_cp_note">CP: precise, unknown offset</string>
+    <string name="plot_tec_short">TEC</string>
+    <string name="plot_f1_cn0">f1 C/N0</string>
+    <string name="plot_f2_cn0">f2 C/N0</string>
+    <string name="plot_cn0_dbhz">C/N0 (dB-Hz)</string>
+    <string name="plot_waves_in_cn0">same waves in f1 C/N0</string>
+    <string name="plot_cn0_flat">C/N0 flat on both bands</string>
+    <string name="plot_slant_tec">slant TEC</string>
+    <string name="plot_vertical_tec">vertical TEC</string>
+    <string name="plot_elevation">elevation</string>
+    <string name="plot_rising">rising: TEC ↓</string>
+    <string name="plot_setting">setting: TEC ↑</string>
+    <string name="plot_sunrise">sunrise</string>
+    <string name="plot_sunset">sunset</string>
+    <string name="plot_peak">peak ≈ 14 h</string>
+
+    <string name="csv_intro_title">Reading the file</string>
+    <string name="csv_intro_body">Each row is one satellite at one receiver epoch (about once per second). The two signals used for TEC are side by side: columns starting with f1_ are the higher frequency (L1/E1/B1), and f2_ the lower (L5/E5a/B2a).\n\n• An empty cell means the value is unavailable. If a satellite has only one band this epoch, the other band\'s columns are all empty.\n• Large or small numbers may be written in scientific notation, e.g. 1.57542E9 = 1 575 420 000.\n• Times are UTC. Most values come directly from Android\'s GnssMeasurement API, which has the full definitions.</string>
+
+    <string name="csv_files_title">The versions of a recording</string>
+    <string name="csv_files_body">Each recording is saved in its own folder in Documents/IonoWatch, in three versions:\n\n• <b>IONOWATCH_….csv</b>: all columns, including your exact location.\n• <b>…_coarse.csv</b>: latitude and longitude rounded to 0.1° (about 11 km), altitude to 100 m, azimuth and elevation to whole degrees, and no locationAccuracy.\n• <b>…_nolocation.csv</b>: the same, but with no latitude, longitude or altitude at all.\n\nThe coarse and no-location versions also leave out the raw measurements that would let a specialist recompute your position precisely: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. TEC, prTEC, C/N0 and the tracking state are kept.\n\nEach version also comes as <b>.csv.gz</b>: the identical CSV compressed with gzip. It isn\'t human-readable, but it\'s about 4–5× smaller, so it\'s best for sharing. Most computers open them with a double-click.\n\nRecordings shared encrypted (<b>.enc</b>) can only be opened by the IonoWatch team.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
+    <string name="csv_files_code">"import pandas as pd
+
+df = pd.read_csv(\"IONOWATCH_…_coarse.csv.gz\",
+                 parse_dates=[\"timestamp\"])
+
+g05 = df[df.satellite == \"G05\"]
+g05.plot(x=\"timestamp\", y=\"TEC\")"</string>
+    <string name="csv_files_other">Other tools: MATLAB f = gunzip(\"file.csv.gz\"); T = readtable(f{1}), R read.csv(gzfile(\"file.csv.gz\")), Excel: decompress first, then open the .csv.</string>
+
+    <string name="csv_row_title">Satellite and TEC</string>
+    <string-array name="csv_row_columns">
+        <item>satellite</item>
+        <item>Satellite ID: a letter for the constellation, then its number. G = GPS, E = Galileo, C = BeiDou, J = QZSS. Example: G05.</item>
+        <item>timestamp</item>
+        <item>Time of this epoch in UTC, yyyy-MM-dd HH:mm:ss.SSS, from the GNSS receiver clock. All satellites in the same epoch share it. If the receiver hasn\'t resolved GPS time yet, the phone\'s clock is used (and gpsTimeNanos is empty).</item>
+        <item>TEC</item>
+        <item>Relative slant TEC in TECU, computed from f1_ and f2_ carrier phase (see \"How TEC works\"). It has an unknown constant offset per tracking arc. Empty if either band is missing or its phase isn\'t continuously tracked.</item>
+    </string-array>
+
+    <string name="csv_signal_title">Per signal: f1_… and f2_…</string>
+    <string name="csv_signal_intro">These 21 columns appear twice, once with the f1_ prefix and once with f2_.</string>
+    <string-array name="csv_signal_columns">
+        <item>freqBand</item>
+        <item>Band name: L1, L5 (GPS, QZSS), E1, E5a (Galileo), B1I, B1C, B2a (BeiDou).</item>
+        <item>freq</item>
+        <item>Carrier frequency in Hz, e.g. 1.57542E9 for L1. If the phone doesn\'t report it, the constellation\'s primary frequency is assumed.</item>
+        <item>codeType</item>
+        <item>Which signal component was tracked, as a RINEX code letter. For example, C = GPS L1 C/A, Q = L5 pilot, I = data, X = data + pilot combined.</item>
+        <item>carrierPhase</item>
+        <item>Carrier phase in cycles = accumulated delta range (m) × freq ÷ speed of light. It starts from an arbitrary value when lock is acquired, so only its changes matter. Multiply by 299 792 458 ÷ freq for meters (Φ in the TEC formula). Meaningful only when carrierPhaseState says it\'s valid.</item>
+        <item>dopplerShift</item>
+        <item>Pseudorange rate in m/s (how fast the distance to the satellite changes; positive = moving away). To get the Doppler shift in Hz: −dopplerShift × freq ÷ 299 792 458.</item>
+        <item>cn0</item>
+        <item>Carrier-to-noise density at the antenna, in dB-Hz. Signal strength: roughly 15–25 is weak, 30–40 is good, above 45 is strong.</item>
+        <item>basebandCn0</item>
+        <item>Carrier-to-noise density at baseband (after the phone\'s RF chain), in dB-Hz. Android 11+, if the chipset reports it.</item>
+        <item>carrierPhaseUncertainty</item>
+        <item>1-sigma uncertainty of the accumulated delta range, in meters.</item>
+        <item>carrierPhaseState</item>
+        <item>Bit flags for the carrier phase. Add up the values set: 1 = valid, 2 = reset (lock lost, count restarted), 4 = cycle slip, 8 = half-cycle resolved, 16 = half-cycle reported. TEC needs 1 set and 2 and 4 clear. For example 17 = valid, no slip; 0 = no phase.</item>
+        <item>PseudorangeRateUncertainty</item>
+        <item>1-sigma uncertainty of the pseudorange rate (dopplerShift), in m/s.</item>
+        <item>IFB</item>
+        <item>Full inter-signal bias in ns: the delay of this signal relative to GPS L1 C/A, including receiver and satellite parts. Android 11+, if reported.</item>
+        <item>IFBUncertainty</item>
+        <item>1-sigma uncertainty of IFB, in ns.</item>
+        <item>multipath</item>
+        <item>Multipath (reflected signal) indicator: 0 = unknown, 1 = detected, 2 = not detected.</item>
+        <item>satTime</item>
+        <item>Received satellite time in ns (the time the satellite sent the signal, as decoded by the phone). Its range depends on what has been decoded: see the state column. Used with the receiver time to compute the pseudorange.</item>
+        <item>satTimeUncertainty</item>
+        <item>1-sigma uncertainty of satTime, in ns.</item>
+        <item>satIFB</item>
+        <item>Satellite part of the inter-signal bias, in ns, from broadcast corrections. Android 11+, if reported.</item>
+        <item>satIFBUncertainty</item>
+        <item>1-sigma uncertainty of satIFB, in ns.</item>
+        <item>SNRdB</item>
+        <item>Signal-to-noise ratio in dB, after correlation, if the chipset reports it.</item>
+        <item>state</item>
+        <item>Bit flags for how far tracking has progressed, added together. Common ones: 1 = code lock, 2 = bit sync, 4 = subframe sync, 8 = time of week decoded, 16 = millisecond ambiguous, 32 = symbol sync, 1024 = Galileo E1BC code lock, 16384 = time of week known. When 8 or 16384 is set and 16 is not, satTime is a full time of week.</item>
+        <item>timeOffset</item>
+        <item>Offset in ns between when this signal was measured and the epoch time. Usually 0.</item>
+        <item>agcDb</item>
+        <item>Automatic gain control level in dB, for this signal\'s band. The phone turns its gain down when there is more power in the band, so a sudden drop alongside lower cn0 points to interference or jamming rather than the ionosphere.</item>
+    </string-array>
+
+    <string name="csv_end_title">Time, satellite position, pseudorange TEC, your location</string>
+    <string-array name="csv_end_columns">
+        <item>gpsTimeNanos</item>
+        <item>Receiver time of the epoch in ns since the GPS epoch (1980-01-06 00:00:00), = TimeNanos − FullBiasNanos − BiasNanos. GPS time has no leap seconds, so it\'s 18 s ahead of UTC. Empty until the receiver has resolved GPS time.</item>
+        <item>azimuth</item>
+        <item>Direction to the satellite in degrees: 0 = north, 90 = east, clockwise. From the phone\'s latest satellite status. Empty if unknown.</item>
+        <item>elevation</item>
+        <item>Height of the satellite above the horizon in degrees: 0 = horizon, 90 = straight up. Use it to judge the elevation effect on TEC. Empty if unknown.</item>
+        <item>prTEC</item>
+        <item>Pseudorange (code) TEC in TECU, from the difference of the f2 and f1 pseudoranges. Absolute but noisy (often several to tens of TECU from second to second), and offset by the satellite and receiver inter-signal biases, which are not corrected. Empty unless both bands have a fully decoded satellite time (state includes 8 or 16384, not 16).</item>
+        <item>latitude, longitude</item>
+        <item>Your phone\'s position in degrees (WGS 84), from its latest GPS fix, on every row. Empty until the first fix. Rounded in _coarse files, absent from _nolocation files.</item>
+        <item>altitude</item>
+        <item>Height in meters above the WGS 84 ellipsoid (not above sea level; the two differ by up to ±100 m). Rounded in _coarse files, absent from _nolocation files.</item>
+        <item>locationAccuracy</item>
+        <item>Estimated horizontal accuracy of the fix in meters (68 % confidence). Only in the full file.</item>
+    </string-array>
+
+    <string name="csv_clock_title">Receiver clock</string>
+    <string name="csv_clock_intro">The phone\'s raw GNSS clock for the epoch, unchanged (Android GnssClock), repeated on every row of that epoch. gpsTimeNanos is computed from these. Empty cells: not reported.</string>
+    <string-array name="csv_clock_columns">
+        <item>clockTimeNanos</item>
+        <item>The receiver\'s internal clock in ns. Arbitrary start; only differences between epochs matter.</item>
+        <item>clockTimeUncertaintyNanos</item>
+        <item>1-sigma uncertainty of clockTimeNanos, in ns.</item>
+        <item>clockFullBiasNanos, clockBiasNanos</item>
+        <item>Difference between the receiver clock and GPS time, in ns (whole part and sub-ns part). GPS time = clockTimeNanos − clockFullBiasNanos − clockBiasNanos.</item>
+        <item>clockBiasUncertaintyNanos</item>
+        <item>1-sigma uncertainty of the clock bias, in ns.</item>
+        <item>clockDriftNanosPerSecond, clockDriftUncertaintyNanosPerSecond</item>
+        <item>How fast the receiver clock drifts from GPS time, in ns per second, and its uncertainty.</item>
+        <item>clockLeapSecond</item>
+        <item>GPS − UTC leap seconds, if the phone reports it (18 since 2017).</item>
+        <item>clockDiscontinuityCount</item>
+        <item>Increases whenever the receiver clock jumps (e.g. a restart). A change means every carrier-phase arc breaks, so TEC offsets change for all satellites at once.</item>
+        <item>clockElapsedRealtimeNanos, clockElapsedRealtimeUncertaintyNanos</item>
+        <item>Time of the epoch on the phone\'s boot clock (Android elapsedRealtime), in ns, and its uncertainty. Lines GNSS data up with other phone sensors.</item>
+        <item>isbReferenceConstellation, isbReferenceCarrierFrequencyHz, isbReferenceCodeType</item>
+        <item>The signal that the inter-signal biases (IFB, satIFB) are relative to. Constellation: 1 = GPS, 3 = GLONASS, 4 = QZSS, 5 = BeiDou, 6 = Galileo. Usually GPS L1 C/A.</item>
+        <item>isFullTracking</item>
+        <item>1 if the chip was in full-tracking mode (all signals tracked continuously, no duty cycling), 0 if not. Android 14+.</item>
+    </string-array>
 </resources>

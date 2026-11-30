@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/help_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/help_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_help_done"
+            style="@style/PillButton"
+            android:text="@string/help_done" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Privacy -->
+            <LinearLayout style="@style/HelpCard">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/help_privacy_title" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/help_privacy_body" />
+            </LinearLayout>
+
+            <!-- Permissions -->
+            <LinearLayout style="@style/HelpCard">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/help_permissions_title" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/help_permissions_intro" />
+
+                <TextView
+                    style="@style/HelpHeading"
+                    android:text="@string/help_location_heading" />
+
+                <TextView
+                    android:id="@+id/status_location"
+                    style="@style/HelpStatus" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:text="@string/help_location_body" />
+
+                <Button
+                    android:id="@+id/btn_app_settings"
+                    style="@style/HelpAction"
+                    android:text="@string/help_open_app_settings" />
+
+                <TextView
+                    style="@style/HelpHeading"
+                    android:text="@string/help_location_on_heading" />
+
+                <TextView
+                    android:id="@+id/status_location_on"
+                    style="@style/HelpStatus" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:text="@string/help_location_on_body" />
+
+                <Button
+                    android:id="@+id/btn_location_settings"
+                    style="@style/HelpAction"
+                    android:text="@string/help_open_location_settings" />
+
+                <TextView
+                    style="@style/HelpHeading"
+                    android:text="@string/help_notifications_heading" />
+
+                <TextView
+                    android:id="@+id/status_notifications"
+                    style="@style/HelpStatus" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:text="@string/help_notifications_body" />
+
+                <Button
+                    android:id="@+id/btn_notification_settings"
+                    style="@style/HelpAction"
+                    android:text="@string/help_open_notification_settings" />
+            </LinearLayout>
+
+            <!-- Full GNSS measurements -->
+            <LinearLayout style="@style/HelpCard">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/help_full_gnss_title" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/help_full_gnss_why" />
+
+                <TextView
+                    android:id="@+id/status_full_tracking"
+                    style="@style/HelpStatus" />
+
+                <TextView
+                    style="@style/HelpHeading"
+                    android:text="@string/help_full_gnss_how_heading" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:text="@string/help_full_gnss_steps" />
+
+                <Button
+                    android:id="@+id/btn_developer_options"
+                    style="@style/HelpAction"
+                    android:text="@string/help_open_developer_options" />
+            </LinearLayout>
+
+            <!-- Recordings -->
+            <LinearLayout style="@style/HelpCard">
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:text="@string/help_files_title" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/help_files_body" />
+
+                <Button
+                    android:id="@+id/btn_open_downloads"
+                    style="@style/HelpAction"
+                    android:text="@string/help_open_downloads" />
+
+                <TextView
+                    style="@style/HelpBody"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/help_files_transfer" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

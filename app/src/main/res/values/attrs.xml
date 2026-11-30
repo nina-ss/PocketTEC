@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ExamplePlotView">
+        <!-- Which illustrative plot to draw. -->
+        <attr name="example" format="enum">
+            <enum name="cp_pr" value="0" />
+            <enum name="slip" value="1" />
+            <enum name="elevation" value="2" />
+            <enum name="daily" value="3" />
+            <enum name="multipath" value="4" />
+            <enum name="iono_waves" value="5" />
+        </attr>
+    </declare-styleable>
+</resources>

@@ -16,7 +16,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }  // add jitpack
+        // MPAndroidChart is only published on JitPack.
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeGroup("com.github.PhilJay") }
+        }
     }
 }
 

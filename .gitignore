@@ -13,3 +13,19 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Build outputs
+/app/release/
+*.apk
+*.aab
+
+# Per-user IDE state
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/copilot*.xml
+/.idea/appInsightsSettings.xml
+
+# Never commit private keys (tools/ionowatch_crypto.py keeps them in ~/IonoWatch-keys)
+*private_key*
+*.key
+IonoWatch-keys/

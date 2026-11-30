@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="screen_background">#0D1A42</color>
+    <color name="surface">#17275A</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A9B4D6</color>
+    <color name="chart_grid">#2A3B73</color>
+    <color name="recording">#FF6B7A</color>
+    <color name="secondary_button">#2A3B73</color>
+    <color name="secondary_button_pressed">#3A4D8C</color>
+    <color name="status_ok">#9ECE6A</color>
+    <color name="beta">#E0AF68</color>
+    <color name="record_idle">#825681</color>
+    <color name="record_active">#C24158</color>
 </resources>

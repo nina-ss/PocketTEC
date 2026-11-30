@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/learn_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/learn_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_learn_done"
+            style="@style/PillButton"
+            android:text="@string/help_done" />
+    </LinearLayout>
+
+    <!-- Tabs -->
+    <RadioGroup
+        android:id="@+id/learn_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:checkedButton="@+id/tab_tec"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/tab_tec"
+            style="@style/Segment"
+            android:text="@string/learn_tab_tec" />
+
+        <RadioButton
+            android:id="@+id/tab_csv"
+            style="@style/Segment"
+            android:layout_marginEnd="0dp"
+            android:text="@string/learn_tab_csv" />
+    </RadioGroup>
+
+    <ScrollView
+        android:id="@+id/learn_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- How TEC works -->
+            <LinearLayout
+                android:id="@+id/page_tec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_iono_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_iono_body" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_gnss_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_gnss_body" />
+                    <com.example.tecapp.GnssDiagramView
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_cp_pr_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_cp_pr_body" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="cp_pr" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_calc_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_calc_body" />
+                    <TextView style="@style/HelpFormula" android:text="@string/tec_calc_formula" />
+                    <TextView style="@style/HelpBody" android:text="@string/tec_calc_note" />
+                </LinearLayout>
+
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_slips_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_slips_body" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="slip" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_elevation_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_elevation_body" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="elevation" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_daily_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_daily_body" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="daily" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/tec_multipath_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/tec_multipath_body" />
+                    <TextView style="@style/HelpHeading" android:text="@string/tec_multipath_case_a" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="multipath" />
+                    <TextView style="@style/HelpHeading" android:text="@string/tec_multipath_case_b" />
+                    <com.example.tecapp.ExamplePlotView style="@style/ExamplePlot" app:example="iono_waves" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- CSV columns (advanced) -->
+            <LinearLayout
+                android:id="@+id/page_csv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_intro_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_intro_body" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_files_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_files_body" />
+                    <TextView style="@style/HelpFormula" android:text="@string/csv_files_code" />
+                    <TextView style="@style/HelpBody" android:text="@string/csv_files_other" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/csv_row_columns"
+                    style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_row_title" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/csv_signal_columns"
+                    style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_signal_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_signal_intro" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/csv_end_columns"
+                    style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_end_title" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/csv_clock_columns"
+                    style="@style/HelpCard">
+                    <TextView style="@style/CardTitle" android:text="@string/csv_clock_title" />
+                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_clock_intro" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+</LinearLayout>
