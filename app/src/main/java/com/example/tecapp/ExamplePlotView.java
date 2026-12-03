@@ -23,7 +23,7 @@ public class ExamplePlotView extends View {
 
     static final int CP_PR = 0, SLIP = 1, ELEVATION = 2, DAILY = 3, MULTIPATH = 4, IONO_WAVES = 5;
 
-    private static final int BLUE = 0xFF7AA2F7, GREEN = 0xFF9ECE6A, ORANGE = 0xFFFF9E64;
+    private final int blue, green, orange;
 
     private static final class Series {
         final float[] x, y; // NaN in y breaks the line
@@ -72,6 +72,9 @@ public class ExamplePlotView extends View {
 
     public ExamplePlotView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        blue = context.getColor(R.color.plot_blue);
+        green = context.getColor(R.color.plot_green);
+        orange = context.getColor(R.color.plot_orange);
         gridPaint.setStrokeWidth(dp(1));
         gridPaint.setColor(context.getColor(R.color.chart_grid));
         textPaint.setColor(context.getColor(R.color.text_secondary));
@@ -79,7 +82,7 @@ public class ExamplePlotView extends View {
         linePaint.setStyle(Paint.Style.STROKE);
         linePaint.setStrokeWidth(dp(2));
         linePaint.setStrokeJoin(Paint.Join.ROUND);
-        bandPaint.setColor(0x1FFFFFFF);
+        bandPaint.setColor(context.getColor(R.color.plot_band));
         notePaint.setColor(context.getColor(R.color.text_primary));
         notePaint.setTextSize(sp(11));
         notePaint.setStrokeWidth(dp(1));
@@ -121,9 +124,9 @@ public class ExamplePlotView extends View {
         }
         float offset = (float) (sumDiff / n);
         for (int i = 0; i < n; i++) leveled[i] = cp[i] + offset;
-        series.add(new Series(x, pr, ORANGE, false, false, s(R.string.plot_pr_tec)));
-        series.add(new Series(x, cp, BLUE, false, false, s(R.string.plot_cp_tec)));
-        series.add(new Series(x, leveled, GREEN, true, false, s(R.string.plot_cp_leveled)));
+        series.add(new Series(x, pr, orange, false, false, s(R.string.plot_pr_tec)));
+        series.add(new Series(x, cp, blue, false, false, s(R.string.plot_cp_tec)));
+        series.add(new Series(x, leveled, green, true, false, s(R.string.plot_cp_leveled)));
         notes.add(new Note(1, 45, Float.NaN, Float.NaN, s(R.string.plot_pr_note), Paint.Align.LEFT));
         notes.add(new Note(1, -3, Float.NaN, Float.NaN, s(R.string.plot_cp_note), Paint.Align.LEFT));
     }
@@ -141,7 +144,7 @@ public class ExamplePlotView extends View {
             else if (i < 30) y[i] = Float.NaN;
             else y[i] = tec - 6 + (i >= 45 ? 9 : 0);
         }
-        series.add(new Series(x, y, BLUE, false, false, s(R.string.plot_tec_one_sat)));
+        series.add(new Series(x, y, blue, false, false, s(R.string.plot_tec_one_sat)));
         bands.add(new Band(25.5f, 29.5f, s(R.string.plot_lock_lost)));
         notes.add(new Note(31, 3, 31, 6.2f, s(R.string.plot_new_offset), Paint.Align.LEFT));
         notes.add(new Note(47, 20, 45, 12, s(R.string.plot_slip_step), Paint.Align.CENTER));
@@ -160,9 +163,9 @@ public class ExamplePlotView extends View {
             slant[i] = vtec * mapping(el[i]);
             vert[i] = vtec;
         }
-        series.add(new Series(x, slant, BLUE, false, false, s(R.string.plot_slant_tec)));
-        series.add(new Series(x, vert, GREEN, true, false, s(R.string.plot_vertical_tec)));
-        series.add(new Series(x, el, ORANGE, true, true, s(R.string.plot_elevation)));
+        series.add(new Series(x, slant, blue, false, false, s(R.string.plot_slant_tec)));
+        series.add(new Series(x, vert, green, true, false, s(R.string.plot_vertical_tec)));
+        series.add(new Series(x, el, orange, true, true, s(R.string.plot_elevation)));
         notes.add(new Note(0.6f, 37, Float.NaN, Float.NaN, s(R.string.plot_rising), Paint.Align.LEFT));
         notes.add(new Note(5.4f, 37, Float.NaN, Float.NaN, s(R.string.plot_setting), Paint.Align.RIGHT));
     }
@@ -177,7 +180,7 @@ public class ExamplePlotView extends View {
             float d = (x[i] - 14) / 4.5f;
             y[i] = 6 + 19 * (float) Math.exp(-d * d);
         }
-        series.add(new Series(x, y, GREEN, false, false, s(R.string.plot_vertical_tec)));
+        series.add(new Series(x, y, green, false, false, s(R.string.plot_vertical_tec)));
         bands.add(new Band(6, 6, s(R.string.plot_sunrise)));
         bands.add(new Band(18, 18, s(R.string.plot_sunset)));
         notes.add(new Note(14, 26.5f, Float.NaN, Float.NaN, s(R.string.plot_peak), Paint.Align.CENTER));
@@ -202,9 +205,9 @@ public class ExamplePlotView extends View {
                     + (float) r.nextGaussian() * 0.5f;
             cn2[i] = 31 + (float) r.nextGaussian() * 0.5f;
         }
-        series.add(new Series(x, tec, BLUE, false, false, s(R.string.plot_tec_short)));
-        series.add(new Series(x, cn1, ORANGE, false, true, s(R.string.plot_f1_cn0)));
-        series.add(new Series(x, cn2, GREEN, false, true, s(R.string.plot_f2_cn0)));
+        series.add(new Series(x, tec, blue, false, false, s(R.string.plot_tec_short)));
+        series.add(new Series(x, cn1, orange, false, true, s(R.string.plot_f1_cn0)));
+        series.add(new Series(x, cn2, green, false, true, s(R.string.plot_f2_cn0)));
         notes.add(new Note(20, 0.75f, Float.NaN, Float.NaN,
                 s(multipath ? R.string.plot_waves_in_cn0 : R.string.plot_cn0_flat), Paint.Align.CENTER));
     }

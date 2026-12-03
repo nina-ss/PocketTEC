@@ -2,7 +2,7 @@ package com.example.tecapp;
 
 import android.location.GnssMeasurement;
 
-/** One satellite signal on one frequency band, at one epoch. Unavailable values stay at the sentinels. */
+/** One satellite signal on one frequency band, at one epoch. */
 final class SignalMeasurement {
 
     static final double MISSING = -999;
@@ -123,8 +123,6 @@ final class SignalMeasurement {
         csv(sb, timeOffset);
         csv(sb, agcDb);
     }
-
-    // Missing values are written as empty fields, which pandas, MATLAB and Excel all read as missing.
 
     /** Appends ",value", or just "," if the value is missing. */
     static void csv(StringBuilder sb, double value) {

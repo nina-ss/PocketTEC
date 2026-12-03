@@ -23,6 +23,12 @@
             android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
+
+        <!-- Light/dark toggle; the label names the mode it switches to. -->
+        <Button
+            android:id="@+id/btn_theme"
+            style="@style/PillButton"
+            android:text="@string/theme_to_dark" />
     </LinearLayout>
 
     <TextView
@@ -277,7 +283,7 @@
         android:stateListAnimator="@null"
         android:text="@string/start_record"
         android:textAllCaps="false"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/on_accent"
         android:textSize="16sp"
         android:textStyle="bold" />
 

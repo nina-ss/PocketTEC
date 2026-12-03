@@ -1,7 +1,6 @@
 package com.example.tecapp;
 
 import android.Manifest;
-import android.app.Activity;
 import android.provider.DocumentsContract;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -18,7 +17,7 @@ import android.widget.Toast;
  * Setup & help: permission/location status with shortcuts to the right Settings pages, how to
  * enable full GNSS measurements, and where recordings are saved. Statuses refresh on return.
  */
-public class HelpActivity extends Activity {
+public class HelpActivity extends ThemedActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

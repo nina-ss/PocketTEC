@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">IonoWatch</string>
+    <string name="theme_to_dark">Dark mode</string>
+    <string name="theme_to_light">Light mode</string>
     <string name="start_record">Start recording</string>
     <string name="stop_record">Stop &amp; export CSV</string>
     <string name="preview_no_permission">Allow precise location access to see live satellites.\nTap Start recording to grant it, or see Setup (top right).</string>

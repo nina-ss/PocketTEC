@@ -19,7 +19,8 @@ public class SkyPlotView extends View {
     /** Constellation prefixes in legend order, with their names and colors. */
     private static final char[] PREFIXES = {'G', 'E', 'C', 'J'};
     private static final String[] NAMES = {"GPS", "Galileo", "BeiDou", "QZSS"};
-    private static final int[] COLORS = {0xFF7AA2F7, 0xFF9ECE6A, 0xFFFF9E64, 0xFFBB9AF7};
+    private final int[] colors;
+    private final int otherColor;
 
     private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -35,6 +36,9 @@ public class SkyPlotView extends View {
 
     public SkyPlotView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        colors = new int[]{context.getColor(R.color.plot_blue), context.getColor(R.color.plot_green),
+                context.getColor(R.color.plot_orange), context.getColor(R.color.plot_purple)};
+        otherColor = context.getColor(R.color.text_primary);
         gridPaint.setStyle(Paint.Style.STROKE);
         gridPaint.setStrokeWidth(dp(1));
         gridPaint.setColor(context.getColor(R.color.chart_grid));
@@ -126,7 +130,7 @@ public class SkyPlotView extends View {
         float dot = dp(4);
         for (int i = 0; i < PREFIXES.length; i++) {
             if (filter != 0 && filter != PREFIXES[i]) continue;
-            satPaint.setColor(COLORS[i]);
+            satPaint.setColor(colors[i]);
             canvas.drawCircle(x + dot, y - dot, dot, satPaint);
             x += dot * 2 + dp(4);
             canvas.drawText(NAMES[i], x, y, legendPaint);
@@ -134,9 +138,9 @@ public class SkyPlotView extends View {
         }
     }
 
-    private static int colorFor(char prefix) {
-        for (int i = 0; i < PREFIXES.length; i++) if (PREFIXES[i] == prefix) return COLORS[i];
-        return 0xFFFFFFFF;
+    private int colorFor(char prefix) {
+        for (int i = 0; i < PREFIXES.length; i++) if (PREFIXES[i] == prefix) return colors[i];
+        return otherColor;
     }
 
     private float dp(float v) {

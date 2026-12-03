@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Light mode (the default). Dark mode overrides these in values-night/colors.xml. -->
 <resources>
-    <color name="screen_background">#0D1A42</color>
-    <color name="surface">#17275A</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#A9B4D6</color>
-    <color name="chart_grid">#2A3B73</color>
-    <color name="recording">#FF6B7A</color>
-    <color name="secondary_button">#2A3B73</color>
-    <color name="secondary_button_pressed">#3A4D8C</color>
-    <color name="status_ok">#9ECE6A</color>
-    <color name="beta">#E0AF68</color>
+    <color name="screen_background">#EEF1F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1A1F36</color>
+    <color name="text_secondary">#5A6380</color>
+    <color name="chart_grid">#DCE1EE</color>
+    <color name="recording">#D7263D</color>
+    <color name="secondary_button">#E3E7F2</color>
+    <color name="secondary_button_pressed">#CFD5E6</color>
+    <color name="status_ok">#3D7F1F</color>
+    <color name="beta">#9A5F00</color>
     <color name="record_idle">#825681</color>
     <color name="record_active">#C24158</color>
+    <!-- Text on the purple/red buttons, in both modes. -->
+    <color name="on_accent">#FFFFFF</color>
+
+    <!-- Plot series and diagram colors. -->
+    <color name="plot_blue">#2E6FD9</color>
+    <color name="plot_orange">#D96400</color>
+    <color name="plot_green">#4C8A12</color>
+    <color name="plot_red">#D92D5C</color>
+    <color name="plot_purple">#8A45E0</color>
+    <color name="plot_cyan">#0088B0</color>
+    <color name="plot_yellow">#A67500</color>
+    <color name="plot_teal">#0F8C73</color>
+    <color name="plot_band">#14000000</color>
+    <color name="diagram_earth">#C8D2EA</color>
+    <color name="diagram_satellite">#5A6380</color>
 </resources>

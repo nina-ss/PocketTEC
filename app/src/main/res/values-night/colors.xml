@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode. -->
+<resources>
+    <color name="screen_background">#0D1A42</color>
+    <color name="surface">#17275A</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A9B4D6</color>
+    <color name="chart_grid">#2A3B73</color>
+    <color name="recording">#FF6B7A</color>
+    <color name="secondary_button">#2A3B73</color>
+    <color name="secondary_button_pressed">#3A4D8C</color>
+    <color name="status_ok">#9ECE6A</color>
+    <color name="beta">#E0AF68</color>
+
+    <color name="plot_blue">#7AA2F7</color>
+    <color name="plot_orange">#FF9E64</color>
+    <color name="plot_green">#9ECE6A</color>
+    <color name="plot_red">#F7768E</color>
+    <color name="plot_purple">#BB9AF7</color>
+    <color name="plot_cyan">#2AC3DE</color>
+    <color name="plot_yellow">#E0AF68</color>
+    <color name="plot_teal">#73DACA</color>
+    <color name="plot_band">#1FFFFFFF</color>
+    <color name="diagram_earth">#22336A</color>
+    <color name="diagram_satellite">#C0CAF5</color>
+</resources>

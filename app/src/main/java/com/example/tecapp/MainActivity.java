@@ -1,7 +1,6 @@
 package com.example.tecapp;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -46,7 +45,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-public class MainActivity extends Activity {
+public class MainActivity extends ThemedActivity {
 
     /** Permission request made on launch, for the live view only. */
     private static final int REQ_LOCATION = 1233;
@@ -71,11 +70,8 @@ public class MainActivity extends Activity {
     /** Plots card modes. */
     private static final int PLOT_CN0 = 0, PLOT_TEC = 1, PLOT_ELEVATION = 2, PLOT_AZIMUTH = 3;
     private int plotMode = PLOT_CN0;
-    /** Bright series colors that read well on the dark card. */
-    private static final int[] COLORS = {
-            0xFF7AA2F7, 0xFFFF9E64, 0xFF9ECE6A, 0xFFF7768E,
-            0xFFBB9AF7, 0xFF2AC3DE, 0xFFE0AF68, 0xFF73DACA
-    };
+    /** Series colors (light or dark set, from the color resources). */
+    private int[] seriesColors;
 
     private LineChart chart;
     private TextView statusText;
@@ -173,6 +169,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        seriesColors = new int[]{
+                getColor(R.color.plot_blue), getColor(R.color.plot_orange), getColor(R.color.plot_green),
+                getColor(R.color.plot_red), getColor(R.color.plot_purple), getColor(R.color.plot_cyan),
+                getColor(R.color.plot_yellow), getColor(R.color.plot_teal)};
         EdgeToEdge.apply(this, findViewById(R.id.main));
 
         chart = findViewById(R.id.lineChart);
@@ -185,6 +185,10 @@ public class MainActivity extends Activity {
         satelliteButton = findViewById(R.id.btn_satellite);
         satelliteButton.setOnClickListener(v -> showSatellitePicker());
         recordButton = findViewById(R.id.btn_record);
+        Button themeButton = findViewById(R.id.btn_theme);
+        boolean dark = isDark(this);
+        themeButton.setText(dark ? R.string.theme_to_light : R.string.theme_to_dark);
+        themeButton.setOnClickListener(v -> setDark(!dark));
 
         locationManager = getSystemService(LocationManager.class);
         if (savedInstanceState != null) {
@@ -606,7 +610,7 @@ public class MainActivity extends Activity {
         List<LegendEntry> legendEntries = new ArrayList<>();
         int colorIndex = 0;
         for (Map.Entry<String, Map<Integer, List<Entry>>> sat : series.entrySet()) {
-            int color = COLORS[colorIndex++ % COLORS.length];
+            int color = seriesColors[colorIndex++ % seriesColors.length];
             for (List<Entry> entries : sat.getValue().values()) {
                 LineDataSet dataSet = new LineDataSet(entries, sat.getKey());
                 dataSet.setLineWidth(2f);

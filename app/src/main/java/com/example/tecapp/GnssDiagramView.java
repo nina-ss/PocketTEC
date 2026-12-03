@@ -16,9 +16,7 @@ import android.view.View;
  */
 public class GnssDiagramView extends View {
 
-    private static final int SIGNAL = 0xFF7AA2F7, PATH_IN_IONO = 0xFFFF9E64;
-    private static final int IONO_OUTER = 0x267AA2F7, IONO_PEAK = 0x337AA2F7;
-    private static final int EARTH = 0xFF22336A, SATELLITE = 0xFFC0CAF5, PANEL = 0xFF7AA2F7;
+    private final int signal, pathInIono, ionoOuter, ionoPeak, earth, satellite, surface;
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -28,6 +26,13 @@ public class GnssDiagramView extends View {
 
     public GnssDiagramView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        signal = context.getColor(R.color.plot_blue);
+        pathInIono = context.getColor(R.color.plot_orange);
+        ionoOuter = (signal & 0x00FFFFFF) | 0x26000000; // the signal blue, faint
+        ionoPeak = (signal & 0x00FFFFFF) | 0x33000000;
+        earth = context.getColor(R.color.diagram_earth);
+        satellite = context.getColor(R.color.diagram_satellite);
+        surface = context.getColor(R.color.surface);
         stroke.setStyle(Paint.Style.STROKE);
         label.setColor(context.getColor(R.color.text_secondary));
         label.setTextSize(sp(10));
@@ -46,17 +51,17 @@ public class GnssDiagramView extends View {
         float cx = w / 2, groundTop = h - dp(30), r = 2.2f * w, cy = groundTop + r;
         float ionoLow = r + dp(34), ionoPeakLow = r + dp(52), ionoPeakHigh = r + dp(72), ionoHigh = r + dp(96);
 
-        fill.setColor(IONO_OUTER);
+        fill.setColor(ionoOuter);
         canvas.drawCircle(cx, cy, ionoHigh, fill);
-        fill.setColor(IONO_PEAK);
+        fill.setColor(ionoPeak);
         canvas.drawCircle(cx, cy, ionoPeakHigh, fill);
-        fill.setColor(getContext().getColor(R.color.surface));
+        fill.setColor(surface);
         canvas.drawCircle(cx, cy, ionoPeakLow, fill);
-        fill.setColor(IONO_OUTER);
+        fill.setColor(ionoOuter);
         canvas.drawCircle(cx, cy, ionoPeakLow, fill);
-        fill.setColor(getContext().getColor(R.color.surface));
+        fill.setColor(surface);
         canvas.drawCircle(cx, cy, ionoLow, fill);
-        fill.setColor(EARTH);
+        fill.setColor(earth);
         canvas.drawCircle(cx, cy, r, fill);
 
         // Phone on the ground, satellite in the top right.
@@ -64,7 +69,7 @@ public class GnssDiagramView extends View {
         float sx = w * 0.8f, sy = dp(30);
 
         // Signal path: full line, then the stretch inside the ionosphere highlighted.
-        stroke.setColor(SIGNAL);
+        stroke.setColor(signal);
         stroke.setStrokeWidth(dp(1.5f));
         stroke.setPathEffect(new DashPathEffect(new float[]{dp(5), dp(4)}, 0));
         canvas.drawLine(sx, sy, px, py, stroke);
@@ -73,7 +78,7 @@ public class GnssDiagramView extends View {
         float tOut = exitT(px, py, sx, sy, cx, cy, ionoHigh);
         float ax = px + tIn * (sx - px), ay = py + tIn * (sy - py);
         float bx = px + tOut * (sx - px), by = py + tOut * (sy - py);
-        stroke.setColor(PATH_IN_IONO);
+        stroke.setColor(pathInIono);
         stroke.setStrokeWidth(dp(4));
         stroke.setStrokeCap(Paint.Cap.ROUND);
         canvas.drawLine(ax, ay, bx, by, stroke);
@@ -111,22 +116,22 @@ public class GnssDiagramView extends View {
 
     private void drawSatellite(Canvas canvas, float x, float y) {
         float body = dp(7), panelW = dp(14), panelH = dp(6);
-        fill.setColor(PANEL);
+        fill.setColor(signal);
         rect.set(x - body - panelW, y - panelH / 2, x - body, y + panelH / 2);
         canvas.drawRect(rect, fill);
         rect.set(x + body, y - panelH / 2, x + body + panelW, y + panelH / 2);
         canvas.drawRect(rect, fill);
-        fill.setColor(SATELLITE);
+        fill.setColor(satellite);
         rect.set(x - body, y - body, x + body, y + body);
         canvas.drawRoundRect(rect, dp(2), dp(2), fill);
     }
 
     private void drawPhone(Canvas canvas, float x, float y) {
         float pw = dp(9), ph = dp(16);
-        fill.setColor(SATELLITE);
+        fill.setColor(satellite);
         rect.set(x - pw / 2, y - ph, x + pw / 2, y);
         canvas.drawRoundRect(rect, dp(2), dp(2), fill);
-        fill.setColor(EARTH);
+        fill.setColor(earth);
         rect.set(x - pw / 2 + dp(1.5f), y - ph + dp(2.5f), x + pw / 2 - dp(1.5f), y - dp(3));
         canvas.drawRect(rect, fill);
     }

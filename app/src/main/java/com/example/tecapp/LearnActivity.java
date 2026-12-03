@@ -1,6 +1,5 @@
 package com.example.tecapp;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +12,7 @@ import android.widget.TextView;
  * The "?" screen: one tab explains how TEC is computed from carrier phase and how to read it,
  * the other (advanced) describes every column of the exported CSV.
  */
-public class LearnActivity extends Activity {
+public class LearnActivity extends ThemedActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
