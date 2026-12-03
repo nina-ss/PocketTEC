@@ -69,22 +69,18 @@
                     style="@style/HelpAction"
                     android:text="@string/contact_share_recording" />
 
-                <TextView
-                    style="@style/HelpBody"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/contact_share_hint" />
             </LinearLayout>
 
             <LinearLayout style="@style/HelpCard">
 
                 <TextView
                     style="@style/CardTitle"
-                    android:text="@string/help_privacy_title" />
+                    android:text="@string/about_title" />
 
                 <TextView
                     style="@style/HelpBody"
                     android:layout_marginTop="0dp"
-                    android:text="@string/contact_privacy_short" />
+                    android:text="@string/about_body" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

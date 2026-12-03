@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">PocketTEC</string>
+    <string name="app_title">PocketTEC (beta)</string>
     <string name="theme_to_dark">Dark mode</string>
     <string name="theme_to_light">Light mode</string>
     <string name="start_record">Start recording</string>
@@ -67,7 +68,6 @@
     <string name="status_ok">✓ %1$s</string>
     <string name="status_bad">✗ %1$s</string>
 
-    <string name="beta_notice">Beta version: results may contain errors, and features and file formats may still change.</string>
 
     <string name="help_privacy_title">Your data and privacy</string>
     <string name="help_privacy_body"><b>PocketTEC never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and PocketTEC doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/PocketTEC. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. When you share a recording, you can choose to remove your location from the copy you send.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
@@ -121,12 +121,12 @@
     <string name="contact_button">Contact us</string>
     <string name="recordings_button">Recordings</string>
     <string name="contact_screen_title">Contact us</string>
-    <string name="contact_privacy_short">The app never sends anything by itself: an email only leaves your phone when you press send in your email app. We then receive your email address, your message and anything you attached.</string>
+    <string name="about_title">About us</string>
+    <string name="about_body">PocketTEC is an app made by a team of graduate and undergraduate students at the Center for Space Physics of Boston University. We built it to promote citizen science applied to space weather, to benefit amateurs and researchers alike!</string>
     <string name="contact_no_email_app">No email app found. The address was copied: %1$s</string>
-    <string name="contact_title">Questions, feedback and sharing your data</string>
-    <string name="contact_body">Questions, a bug, feedback, or would you like help interpreting your results? Email us.\n\nWe\'d also love to see your recordings, whether to help you make sense of them, to track down a bug, or simply as feedback. Sharing is always your choice, and you can leave your location out.</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_body">Questions, a bug, feedback, or help interpreting your results? Email us!</string>
     <string name="contact_share_recording">Share a recording</string>
-    <string name="contact_share_hint">\"Share a recording\" lets you choose whether to include your location, then opens your email app (or Drive, messaging…) with a compressed copy attached and our address filled in. Without location, the copy leaves out your position and the raw measurements it could be recomputed from; the recording on your phone is unchanged. For very long recordings that are too big for email, share them via Drive instead.</string>
     <string name="share_pick_recording">Which recording?</string>
     <string name="share_no_recordings">No recordings found. Recordings made before this version, or after reinstalling the app, can be shared from the Files app (Documents/PocketTEC).</string>
     <string name="share_pick_location">Location in %1$s</string>

@@ -10,7 +10,6 @@
     <color name="secondary_button">#2A3B73</color>
     <color name="secondary_button_pressed">#3A4D8C</color>
     <color name="status_ok">#9ECE6A</color>
-    <color name="beta">#E0AF68</color>
 
     <color name="plot_blue">#7AA2F7</color>
     <color name="plot_orange">#FF9E64</color>

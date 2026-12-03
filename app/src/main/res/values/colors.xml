@@ -10,7 +10,6 @@
     <color name="secondary_button">#E3E7F2</color>
     <color name="secondary_button_pressed">#CFD5E6</color>
     <color name="status_ok">#3D7F1F</color>
-    <color name="beta">#9A5F00</color>
     <color name="record_idle">#825681</color>
     <color name="record_active">#C24158</color>
     <!-- Text on the purple/red buttons, in both modes. -->
