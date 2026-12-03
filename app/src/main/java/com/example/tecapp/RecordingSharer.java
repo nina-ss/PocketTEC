@@ -4,9 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
-import android.content.ContentResolver;
 import android.content.ContentUris;
-import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
@@ -14,60 +12,49 @@ import android.provider.MediaStore;
 import android.util.Log;
 import android.widget.Toast;
 
-import java.io.ByteArrayOutputStream;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
-import java.security.PublicKey;
 import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.zip.GZIPOutputStream;
 
 /**
- * "Share a recording": pick one of this app's exported recordings, choose how much location it
- * keeps, optionally encrypt it for the IonoWatch team, and hand the compact file to Android's
- * share sheet with the team's email address pre-filled. The app itself sends nothing.
+ * "Share a recording": pick one of this app's recordings, choose whether to keep the location,
+ * and hand a gzipped copy to Android's share sheet with the team's email address pre-filled.
+ * The copy is made in the app's private cache (see {@link ShareProvider}), so a no-location
+ * version is never saved with the recordings. The app itself sends nothing.
  */
 final class RecordingSharer {
 
     private static final String TAG = "RecordingSharer";
+    private static final String NO_LOCATION_SUFFIX = "_nolocation";
 
-    /** A file in MediaStore. */
-    static final class StoredFile {
-        final Uri uri;
-        final String name;
-
-        StoredFile(Uri uri, String name) {
-            this.uri = uri;
-            this.name = name;
-        }
-    }
-
-    /** One recording, with the compact (.csv.gz) file of each variant that exists. */
+    /** A saved recording (a CSV in Documents/IonoWatch). */
     static final class Recording {
+        final Uri uri;
         final String baseName; // e.g. IONOWATCH_2026-11-28_11-36-51
-        String relativePath;   // e.g. Documents/IonoWatch/IONOWATCH_2026-11-28_11-36-51/
-        final Map<RecordingExporter.Variant, StoredFile> files = new EnumMap<>(RecordingExporter.Variant.class);
 
-        Recording(String baseName) {
+        Recording(Uri uri, String baseName) {
+            this.uri = uri;
             this.baseName = baseName;
         }
 
         /** "2026-11-28 11:36:51" from the file name. */
         String label() {
-            String s = baseName.startsWith(GnssRecordingService.FILE_PREFIX)
-                    ? baseName.substring(GnssRecordingService.FILE_PREFIX.length()) : baseName;
+            String s = baseName.substring(GnssRecordingService.FILE_PREFIX.length());
             int split = s.indexOf('_');
             return split < 0 ? s : s.substring(0, split) + " " + s.substring(split + 1).replace('-', ':');
         }
     }
-
-    private static final RecordingExporter.Variant[] VARIANT_ORDER = {
-            RecordingExporter.Variant.COARSE, RecordingExporter.Variant.NO_LOCATION, RecordingExporter.Variant.FULL};
 
     private RecordingSharer() {}
 
@@ -84,95 +71,67 @@ final class RecordingSharer {
         for (int i = 0; i < labels.length; i++) labels[i] = recordings.get(i).label();
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.share_pick_recording)
-                .setItems(labels, (d, which) -> pickVariant(activity, recordings.get(which)))
+                .setItems(labels, (d, which) -> pickLocation(activity, recordings.get(which)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    private static void pickVariant(Activity activity, Recording r) {
+    private static void pickLocation(Activity activity, Recording r) {
         String[] options = {
-                activity.getString(R.string.share_coarse_location),
-                activity.getString(R.string.share_without_location),
-                activity.getString(R.string.share_with_location)};
+                activity.getString(R.string.share_with_location),
+                activity.getString(R.string.share_without_location)};
         new AlertDialog.Builder(activity)
-                .setTitle(activity.getString(R.string.share_pick_variant, r.label()))
-                .setItems(options, (d, which) -> {
-                    StoredFile file = r.files.get(VARIANT_ORDER[which]);
-                    if (file == null) {
-                        Toast.makeText(activity, R.string.share_missing_variant, Toast.LENGTH_LONG).show();
-                    } else {
-                        pickEncryption(activity, r, file);
-                    }
-                })
+                .setTitle(activity.getString(R.string.share_pick_location, r.label()))
+                .setItems(options, (d, which) -> prepareThenShare(activity, r, which == 1))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    private static void pickEncryption(Activity activity, Recording r, StoredFile file) {
-        PublicKey key = teamPublicKey(activity);
-        if (key == null) {
-            // No team key built into this version: share as is.
-            share(activity, r, file, false);
-            return;
-        }
-        String[] options = {
-                activity.getString(R.string.share_encrypt),
-                activity.getString(R.string.share_dont_encrypt)};
-        new AlertDialog.Builder(activity)
-                .setTitle(R.string.share_encrypt_title)
-                .setItems(options, (d, which) -> {
-                    if (which == 0) encryptThenShare(activity, r, file, key);
-                    else share(activity, r, file, false);
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
-    }
-
-    /** Saves an encrypted copy next to the recording, then shares it. Runs off the UI thread. */
-    private static void encryptThenShare(Activity activity, Recording r, StoredFile file, PublicKey key) {
-        ContentResolver resolver = activity.getContentResolver();
+    /** Writes the gzipped share copy to the cache off the UI thread, then shares it. */
+    private static void prepareThenShare(Activity activity, Recording r, boolean dropLocation) {
         new Thread(() -> {
-            String name = file.name + RecordingEncryptor.EXTENSION;
-            Uri out = null;
-            try {
-                ContentValues values = new ContentValues();
-                values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-                values.put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream");
-                values.put(MediaStore.MediaColumns.RELATIVE_PATH, r.relativePath);
-                values.put(MediaStore.MediaColumns.IS_PENDING, 1);
-                out = resolver.insert(GnssRecordingService.COLLECTION, values);
-                if (out == null) throw new IOException("MediaStore insert failed");
-                try (InputStream in = resolver.openInputStream(file.uri);
-                     OutputStream os = resolver.openOutputStream(out)) {
-                    if (in == null || os == null) throw new IOException("could not open streams");
-                    RecordingEncryptor.encrypt(key, file.name, in, os);
+            File dir = ShareProvider.dir(activity);
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) //noinspection ResultOfMethodCallIgnored
+                f.delete();
+            File out = new File(dir, r.baseName + (dropLocation ? NO_LOCATION_SUFFIX : "") + ".csv.gz");
+            try (InputStream in = activity.getContentResolver().openInputStream(r.uri);
+                 OutputStream gz = new GZIPOutputStream(new FileOutputStream(out), 64 * 1024)) {
+                if (in == null) throw new IOException("could not open " + r.uri);
+                if (dropLocation) {
+                    Writer w = new BufferedWriter(new OutputStreamWriter(gz, StandardCharsets.UTF_8), 64 * 1024);
+                    LocationFilter.write(new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)), w);
+                    w.flush();
+                } else {
+                    byte[] buf = new byte[64 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) gz.write(buf, 0, n);
                 }
-                values.clear();
-                values.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                resolver.update(out, values, null, null);
-                StoredFile encrypted = new StoredFile(out, name);
-                activity.runOnUiThread(() -> share(activity, r, encrypted, true));
-            } catch (IOException | GeneralSecurityException | RuntimeException e) {
-                Log.e(TAG, "Encryption failed", e);
-                if (out != null) resolver.delete(out, null, null);
+            } catch (IOException | RuntimeException e) {
+                Log.e(TAG, "Could not prepare " + out.getName(), e);
+                //noinspection ResultOfMethodCallIgnored
+                out.delete();
                 activity.runOnUiThread(() ->
-                        Toast.makeText(activity, R.string.share_encrypt_failed, Toast.LENGTH_LONG).show());
+                        Toast.makeText(activity, R.string.share_failed, Toast.LENGTH_LONG).show());
+                return;
             }
-        }, "EncryptRecording").start();
+            activity.runOnUiThread(() -> share(activity, out));
+        }, "PrepareShare").start();
     }
 
-    private static void share(Activity activity, Recording r, StoredFile file, boolean encrypted) {
+    private static void share(Activity activity, File file) {
+        Uri uri = ShareProvider.uriFor(activity, file);
         Intent send = new Intent(Intent.ACTION_SEND)
-                .setType(encrypted ? "application/octet-stream" : "application/gzip")
-                .putExtra(Intent.EXTRA_STREAM, file.uri)
+                .setType("application/gzip")
+                .putExtra(Intent.EXTRA_STREAM, uri)
                 // Same message as "Email us", plus a line naming the attachment.
                 .putExtra(Intent.EXTRA_EMAIL, new String[]{ContactEmail.address(activity)})
                 .putExtra(Intent.EXTRA_SUBJECT, ContactEmail.subject(activity))
-                .putExtra(Intent.EXTRA_TEXT, ContactEmail.body(activity, file.name))
-                .putExtra(Intent.EXTRA_TITLE, file.name)
+                .putExtra(Intent.EXTRA_TEXT, ContactEmail.body(activity, file.getName()))
+                .putExtra(Intent.EXTRA_TITLE, file.getName())
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         // ClipData lets the share sheet itself read the file's name and size for its preview.
-        send.setClipData(ClipData.newUri(activity.getContentResolver(), file.name, file.uri));
+        send.setClipData(ClipData.newUri(activity.getContentResolver(), file.getName(), uri));
         try {
             activity.startActivity(Intent.createChooser(send, activity.getString(R.string.share_chooser)));
         } catch (ActivityNotFoundException e) {
@@ -180,45 +139,26 @@ final class RecordingSharer {
         }
     }
 
-    /** The team's public key built into the app, or null if this build has none. */
-    static PublicKey teamPublicKey(Activity activity) {
-        try (InputStream in = activity.getResources().openRawResource(R.raw.ionowatch_public_key)) {
-            ByteArrayOutputStream buf = new ByteArrayOutputStream();
-            byte[] b = new byte[4096];
-            int n;
-            while ((n = in.read(b)) > 0) buf.write(b, 0, n);
-            return RecordingEncryptor.parsePublicKey(buf.toString(StandardCharsets.US_ASCII.name()));
-        } catch (IOException e) {
-            return null;
-        }
-    }
-
     /**
-     * This app's compact exports in Documents/IonoWatch, newest first. Android only lists files the
-     * app created itself (no storage permission needed), so recordings from before a reinstall
-     * don't appear; they can still be shared from the Files app.
+     * This app's recordings in Documents/IonoWatch, newest first. Android only lists files the app
+     * created itself (no storage permission needed), so recordings from before a reinstall don't
+     * appear; they can still be shared from the Files app.
      */
     static List<Recording> list(Activity activity) {
-        Map<String, Recording> byBase = new LinkedHashMap<>();
-        String[] projection = {MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME,
-                MediaStore.MediaColumns.RELATIVE_PATH};
-        String selection = MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND "
+        List<Recording> recordings = new ArrayList<>();
+        String[] projection = {MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME};
+        String selection = MediaStore.MediaColumns.RELATIVE_PATH + " = ? AND "
                 + MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?";
-        String[] args = {GnssRecordingService.EXPORT_DIR + "%", GnssRecordingService.FILE_PREFIX + "%.csv.gz"};
+        String[] args = {GnssRecordingService.EXPORT_DIR, GnssRecordingService.FILE_PREFIX + "%.csv"};
         try (Cursor c = activity.getContentResolver().query(GnssRecordingService.COLLECTION,
                 projection, selection, args, MediaStore.MediaColumns.DISPLAY_NAME + " DESC")) {
-            if (c == null) return new ArrayList<>();
+            if (c == null) return recordings;
             while (c.moveToNext()) {
-                String name = c.getString(1);
-                Uri uri = ContentUris.withAppendedId(GnssRecordingService.COLLECTION, c.getLong(0));
-                String stem = name.substring(0, name.length() - ".csv.gz".length());
-                RecordingExporter.Variant variant = RecordingExporter.Variant.ofStem(stem);
-                String base = stem.substring(0, stem.length() - variant.suffix.length());
-                Recording r = byBase.computeIfAbsent(base, Recording::new);
-                r.relativePath = c.getString(2);
-                r.files.put(variant, new StoredFile(uri, name));
+                String base = c.getString(1).substring(0, c.getString(1).length() - ".csv".length());
+                recordings.add(new Recording(
+                        ContentUris.withAppendedId(GnssRecordingService.COLLECTION, c.getLong(0)), base));
             }
         }
-        return new ArrayList<>(byBase.values());
+        return recordings;
     }
 }

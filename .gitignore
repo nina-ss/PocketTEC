@@ -25,7 +25,3 @@ local.properties
 /.idea/copilot*.xml
 /.idea/appInsightsSettings.xml
 
-# Never commit private keys (tools/ionowatch_crypto.py keeps them in ~/IonoWatch-keys)
-*private_key*
-*.key
-IonoWatch-keys/

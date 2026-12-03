@@ -53,6 +53,13 @@
             android:exported="false"
             android:foregroundServiceType="location" />
 
+        <!-- Lends the temporary share copy to the app picked in the share sheet (see ShareProvider). -->
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
     </application>
 
 </manifest>

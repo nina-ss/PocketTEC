@@ -51,7 +51,7 @@
     <string name="notif_channel_name">GNSS Recording</string>
     <string name="notif_recording">Recording GNSS data…</string>
     <string name="notif_stop">Stop Recording</string>
-    <string name="export_ok">Saved to Documents/IonoWatch: %1$s (exact, approximate and no-location versions)</string>
+    <string name="export_ok">Saved to Documents/IonoWatch: %1$s</string>
     <string name="export_failed">Export to Documents failed; the recording is kept in app storage and will be retried next time.</string>
     <string name="error_create_file">Could not create the recording file.</string>
     <string name="error_gnss_unsupported">This device does not support raw GNSS measurements.</string>
@@ -70,7 +70,7 @@
     <string name="beta_notice">Beta version: results may contain errors, and features and file formats may still change.</string>
 
     <string name="help_privacy_title">Your data and privacy</string>
-    <string name="help_privacy_body"><b>IonoWatch never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and IonoWatch doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/IonoWatch. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. You can attach a recording with only an approximate location or none, and encrypt it so that only the IonoWatch team can open it.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
+    <string name="help_privacy_body"><b>IonoWatch never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and IonoWatch doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/IonoWatch. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. When you share a recording, you can choose to remove your location from the copy you send.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
 
     <string name="help_permissions_title">Permissions</string>
     <string name="help_permissions_intro">If you tapped \"Don\'t allow\" by mistake, Android may not ask again. You can change it any time in Settings.</string>
@@ -104,7 +104,7 @@
     <string name="help_developer_options_locked">Developer options are off: tap \"Build number\" 7 times first.</string>
 
     <string name="help_files_title">Your recordings</string>
-    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in its own folder in Documents/IonoWatch (Files app → Internal storage → Documents → IonoWatch), in three versions:\n\n• IONOWATCH_yyyy-MM-dd_HH-mm-ss.csv: everything, including your exact location\n• …_coarse.csv: location rounded to about 11 km\n• …_nolocation.csv: no location\n\nEach comes with a compressed .csv.gz copy, about 4–5× smaller, for sharing.\n\nTo find them, open the Files app (\"Files by Google\" on Pixel) > Browse > Internal storage > Documents > IonoWatch, or tap the button below.</string>
+    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in Documents/IonoWatch as IONOWATCH_yyyy-MM-dd_HH-mm-ss.csv, with every column including your exact location.\n\nTo open the folder, tap \"Recordings\" on the main screen or the button below. You can also find it in the Files app (\"Files by Google\" on Pixel): Browse > Internal storage > Documents > IonoWatch.</string>
     <string name="help_open_downloads">Open recordings folder</string>
     <string name="help_folder_location">Recordings are in Documents/IonoWatch: open the Files app, then Internal storage → Documents → IonoWatch.</string>
     <string name="help_files_transfer">To copy files to a computer, plug in the phone by USB and choose \"File transfer\", or share them from the Files app (email, Drive, etc.). Timestamps in the file are UTC.</string>
@@ -119,24 +119,20 @@
     <string name="contact_template">Hi,\n\n[Your question, feedback or issue here]\n\n\n---\nApp version: %1$s\nAndroid: %2$s (API %3$d)\nPhone: %4$s</string>
     <string name="contact_attachment_line">Attached recording: %1$s</string>
     <string name="contact_button">Contact us</string>
+    <string name="recordings_button">Recordings</string>
     <string name="contact_screen_title">Contact us</string>
-    <string name="contact_privacy_short">The app never sends anything by itself: an email only leaves your phone when you press send in your email app. We then receive your email address, your message and anything you attached. Encrypted recordings can only be opened by the IonoWatch team.</string>
+    <string name="contact_privacy_short">The app never sends anything by itself: an email only leaves your phone when you press send in your email app. We then receive your email address, your message and anything you attached.</string>
     <string name="contact_no_email_app">No email app found. The address was copied: %1$s</string>
     <string name="contact_title">Questions, feedback and sharing your data</string>
-    <string name="contact_body">Questions, a bug, feedback, or would you like help interpreting your results? Email us.\n\nWe\'d also love to see your recordings, whether to help you make sense of them, to track down a bug, or simply as feedback. Sharing is always your choice: you can leave your location out, and encrypt the file so only the IonoWatch team can read it.</string>
+    <string name="contact_body">Questions, a bug, feedback, or would you like help interpreting your results? Email us.\n\nWe\'d also love to see your recordings, whether to help you make sense of them, to track down a bug, or simply as feedback. Sharing is always your choice, and you can leave your location out.</string>
     <string name="contact_share_recording">Share a recording</string>
-    <string name="contact_share_hint">\"Share a recording\" lets you choose how much location to include and whether to encrypt it, then opens your email app (or Drive, messaging…) with the compact file attached and our address filled in. For very long recordings that are too big for email, share them via Drive instead.</string>
+    <string name="contact_share_hint">\"Share a recording\" lets you choose whether to include your location, then opens your email app (or Drive, messaging…) with a compressed copy attached and our address filled in. Without location, the copy leaves out your position and the raw measurements it could be recomputed from; the recording on your phone is unchanged. For very long recordings that are too big for email, share them via Drive instead.</string>
     <string name="share_pick_recording">Which recording?</string>
     <string name="share_no_recordings">No recordings found. Recordings made before this version, or after reinstalling the app, can be shared from the Files app (Documents/IonoWatch).</string>
-    <string name="share_pick_variant">Location in %1$s</string>
-    <string name="share_coarse_location">Approximate location, rounded to about 11 km (recommended)</string>
-    <string name="share_without_location">No location</string>
-    <string name="share_with_location">Exact location (to a few meters)</string>
-    <string name="share_encrypt_title">Encrypt before sharing?</string>
-    <string name="share_encrypt">Encrypt so only the IonoWatch team can open it (recommended for email)</string>
-    <string name="share_dont_encrypt">Don\'t encrypt</string>
-    <string name="share_encrypt_failed">Couldn\'t encrypt the recording. Nothing was shared.</string>
-    <string name="share_missing_variant">That version of the recording wasn\'t found.</string>
+    <string name="share_pick_location">Location in %1$s</string>
+    <string name="share_without_location">Remove my location</string>
+    <string name="share_failed">Couldn\'t prepare the recording. Nothing was shared.</string>
+    <string name="share_with_location">Keep my location</string>
     <string name="share_chooser">Share recording</string>
 
     <!-- "?" screen: how TEC works + CSV columns -->
@@ -224,11 +220,11 @@ P = pseudorange (m)"</string>
     <string name="csv_intro_title">Reading the file</string>
     <string name="csv_intro_body">Each row is one satellite at one receiver epoch (about once per second). The two signals used for TEC are side by side: columns starting with f1_ are the higher frequency (L1/E1/B1), and f2_ the lower (L5/E5a/B2a).\n\n• An empty cell means the value is unavailable. If a satellite has only one band this epoch, the other band\'s columns are all empty.\n• Large or small numbers may be written in scientific notation, e.g. 1.57542E9 = 1 575 420 000.\n• Times are UTC. Most values come directly from Android\'s GnssMeasurement API, which has the full definitions.</string>
 
-    <string name="csv_files_title">The versions of a recording</string>
-    <string name="csv_files_body">Each recording is saved in its own folder in Documents/IonoWatch, in three versions:\n\n• <b>IONOWATCH_….csv</b>: all columns, including your exact location.\n• <b>…_coarse.csv</b>: latitude and longitude rounded to 0.1° (about 11 km), altitude to 100 m, azimuth and elevation to whole degrees, and no locationAccuracy.\n• <b>…_nolocation.csv</b>: the same, but with no latitude, longitude or altitude at all.\n\nThe coarse and no-location versions also leave out the raw measurements that would let a specialist recompute your position precisely: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. TEC, prTEC, C/N0 and the tracking state are kept.\n\nEach version also comes as <b>.csv.gz</b>: the identical CSV compressed with gzip. It isn\'t human-readable, but it\'s about 4–5× smaller, so it\'s best for sharing. Most computers open them with a double-click.\n\nRecordings shared encrypted (<b>.enc</b>) can only be opened by the IonoWatch team.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
+    <string name="csv_files_title">Recordings and shared copies</string>
+    <string name="csv_files_body">Each recording is saved in Documents/IonoWatch as <b>IONOWATCH_….csv</b>, with every column, including your exact location.\n\n\"Share a recording\" (Contact us) sends a compressed copy, <b>.csv.gz</b>: the identical CSV compressed with gzip, about 4–5× smaller. Most computers open it with a double-click. If you choose to remove your location, the copy is named <b>…_nolocation.csv.gz</b> and leaves out latitude, longitude, altitude and locationAccuracy, plus the raw measurements that would let a specialist recompute your position: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. Azimuth and elevation are rounded to whole degrees. TEC, prTEC, C/N0 and the tracking state are kept. This copy is only made for sharing and isn\'t saved with your recordings.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
     <string name="csv_files_code">"import pandas as pd
 
-df = pd.read_csv(\"IONOWATCH_…_coarse.csv.gz\",
+df = pd.read_csv(\"IONOWATCH_….csv\",
                  parse_dates=[\"timestamp\"])
 
 g05 = df[df.satellite == \"G05\"]
@@ -303,11 +299,11 @@ g05.plot(x=\"timestamp\", y=\"TEC\")"</string>
         <item>prTEC</item>
         <item>Pseudorange (code) TEC in TECU, from the difference of the f2 and f1 pseudoranges. Absolute but noisy (often several to tens of TECU from second to second), and offset by the satellite and receiver inter-signal biases, which are not corrected. Empty unless both bands have a fully decoded satellite time (state includes 8 or 16384, not 16).</item>
         <item>latitude, longitude</item>
-        <item>Your phone\'s position in degrees (WGS 84), from its latest GPS fix, on every row. Empty until the first fix. Rounded in _coarse files, absent from _nolocation files.</item>
+        <item>Your phone\'s position in degrees (WGS 84), from its latest GPS fix, on every row. Empty until the first fix. Removed when you share without location.</item>
         <item>altitude</item>
-        <item>Height in meters above the WGS 84 ellipsoid (not above sea level; the two differ by up to ±100 m). Rounded in _coarse files, absent from _nolocation files.</item>
+        <item>Height in meters above the WGS 84 ellipsoid (not above sea level; the two differ by up to ±100 m). Removed when you share without location.</item>
         <item>locationAccuracy</item>
-        <item>Estimated horizontal accuracy of the fix in meters (68 % confidence). Only in the full file.</item>
+        <item>Estimated horizontal accuracy of the fix in meters (68 % confidence). Removed when you share without location.</item>
     </string-array>
 
     <string name="csv_clock_title">Receiver clock</string>

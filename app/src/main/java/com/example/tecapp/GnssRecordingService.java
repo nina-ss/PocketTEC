@@ -28,31 +28,23 @@ import android.provider.MediaStore;
 import android.util.Log;
 import android.widget.Toast;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Writer;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executor;
-import java.util.zip.GZIPOutputStream;
 
 /**
  * Foreground service that records GNSS measurements to a CSV file and, when recording stops,
- * exports it to Documents/IonoWatch in three versions (full, coarse location, no location),
- * each as plain and gzipped CSV. GNSS callbacks and file I/O run on a background thread.
+ * saves it to Documents/IonoWatch. GNSS callbacks and file I/O run on a background
+ * thread.
  */
 public class GnssRecordingService extends Service {
 
@@ -317,58 +309,32 @@ public class GnssRecordingService extends Service {
     // -------------------------------------------------------------------------
 
     /**
-     * Exports a recording to Documents/IonoWatch/<name>/ as six files (full, coarse location and
-     * no location, each plain and gzipped) and deletes the internal copy. All or nothing: on
-     * failure, every partial file is removed and the internal copy is kept for a retry.
+     * Copies a recording to Documents/IonoWatch/<name>.csv and deletes the internal copy.
+     * On failure the partial file is removed and the internal copy is kept for a retry.
      */
     private boolean exportRecording(File file) {
-        String base = file.getName().replaceFirst("\\.csv$", "");
-        String folder = EXPORT_DIR + base + "/";
-
         ContentResolver resolver = getContentResolver();
-        List<Uri> uris = new ArrayList<>();
-        List<Writer> opened = new ArrayList<>();
-        Map<RecordingExporter.Variant, List<Writer>> outputs = new LinkedHashMap<>();
-        try {
-            for (RecordingExporter.Variant variant : RecordingExporter.Variant.values()) {
-                List<Writer> writers = new ArrayList<>();
-                for (boolean gz : new boolean[]{false, true}) {
-                    String name = base + variant.suffix + (gz ? ".csv.gz" : ".csv");
-                    ContentValues values = new ContentValues();
-                    values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-                    values.put(MediaStore.MediaColumns.MIME_TYPE, gz ? "application/gzip" : "text/csv");
-                    values.put(MediaStore.MediaColumns.RELATIVE_PATH, folder);
-                    values.put(MediaStore.MediaColumns.IS_PENDING, 1);
-                    Uri uri = resolver.insert(COLLECTION, values);
-                    if (uri == null) throw new IOException("MediaStore insert failed for " + name);
-                    uris.add(uri);
-                    OutputStream out = resolver.openOutputStream(uri);
-                    if (out == null) throw new IOException("openOutputStream returned null for " + name);
-                    if (gz) out = new GZIPOutputStream(out, 64 * 1024);
-                    Writer w = new BufferedWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8), 64 * 1024);
-                    opened.add(w);
-                    writers.add(w);
-                }
-                outputs.put(variant, writers);
-            }
-            try (BufferedReader in = new BufferedReader(new FileReader(file))) {
-                RecordingExporter.export(in, outputs);
-            }
-            for (Writer w : opened) w.close();
-            opened.clear();
-        } catch (IOException e) {
-            Log.e(TAG, "Export failed for " + file.getName(), e);
-            for (Writer w : opened) {
-                try { w.close(); } catch (IOException ignored) { }
-            }
-            for (Uri uri : uris) resolver.delete(uri, null, null);
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME, file.getName());
+        values.put(MediaStore.MediaColumns.MIME_TYPE, "text/csv");
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH, EXPORT_DIR);
+        values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri uri = resolver.insert(COLLECTION, values);
+        if (uri == null) {
+            Log.e(TAG, "MediaStore insert failed for " + file.getName());
             return false;
         }
-        for (Uri uri : uris) {
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.MediaColumns.IS_PENDING, 0);
-            resolver.update(uri, values, null, null);
+        try (OutputStream out = resolver.openOutputStream(uri)) {
+            if (out == null) throw new IOException("openOutputStream returned null");
+            Files.copy(file.toPath(), out);
+        } catch (IOException e) {
+            Log.e(TAG, "Export failed for " + file.getName(), e);
+            resolver.delete(uri, null, null);
+            return false;
         }
+        values.clear();
+        values.put(MediaStore.MediaColumns.IS_PENDING, 0);
+        resolver.update(uri, values, null, null);
         if (!file.delete()) Log.w(TAG, "Could not delete " + file);
         return true;
     }

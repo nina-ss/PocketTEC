@@ -2,7 +2,7 @@ package com.example.tecapp;
 
 import android.os.Bundle;
 
-/** Contact the team by email, and share a recording (with a choice of location and encryption). */
+/** Contact the team by email, and share a recording (with or without location). */
 public class ContactActivity extends ThemedActivity {
 
     @Override

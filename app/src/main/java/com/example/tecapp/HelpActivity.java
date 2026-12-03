@@ -1,6 +1,7 @@
 package com.example.tecapp;
 
 import android.Manifest;
+import android.app.Activity;
 import android.provider.DocumentsContract;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -48,7 +49,7 @@ public class HelpActivity extends ThemedActivity {
             }
         });
 
-        findViewById(R.id.btn_open_downloads).setOnClickListener(v -> openRecordingsFolder());
+        findViewById(R.id.btn_open_downloads).setOnClickListener(v -> openRecordingsFolder(this));
 
     }
 
@@ -97,16 +98,17 @@ public class HelpActivity extends ThemedActivity {
     }
 
     /** Opens Documents/IonoWatch in the phone's file manager. */
-    private void openRecordingsFolder() {
+    /** Opens Documents/IonoWatch in the Files app, or says where it is if that fails. */
+    static void openRecordingsFolder(Activity activity) {
         Uri folder = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents",
                 "primary:" + GnssRecordingService.EXPORT_DIR.replaceAll("/$", ""));
         Intent intent = new Intent(Intent.ACTION_VIEW)
                 .setDataAndType(folder, DocumentsContract.Document.MIME_TYPE_DIR)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
-            startActivity(intent);
+            activity.startActivity(intent);
         } catch (ActivityNotFoundException | SecurityException e) {
-            Toast.makeText(this, R.string.help_folder_location, Toast.LENGTH_LONG).show();
+            Toast.makeText(activity, R.string.help_folder_location, Toast.LENGTH_LONG).show();
         }
     }
 

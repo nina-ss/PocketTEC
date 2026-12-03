@@ -235,6 +235,7 @@ public class MainActivity extends ThemedActivity {
                 v -> startActivity(new Intent(this, HelpActivity.class)));
         findViewById(R.id.btn_learn).setOnClickListener(
                 v -> startActivity(new Intent(this, LearnActivity.class)));
+        findViewById(R.id.btn_recordings).setOnClickListener(v -> HelpActivity.openRecordingsFolder(this));
         findViewById(R.id.btn_contact).setOnClickListener(
                 v -> startActivity(new Intent(this, ContactActivity.class)));
 

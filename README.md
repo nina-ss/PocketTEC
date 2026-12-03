@@ -22,50 +22,29 @@ measurements** for the same effect.
 
 ## Output files
 
-Each recording is exported to its own folder, `Documents/IonoWatch/IONOWATCH_<date>_<time>/`, in three versions:
+Each recording is saved to `Documents/IonoWatch/` as `IONOWATCH_<date>_<time>.csv`, with every column including the exact receiver location.
 
-| File | Contents |
-| --- | --- |
-| `IONOWATCH_<date>_<time>.csv` | All columns, including the exact receiver location |
-| `…_coarse.csv` | `latitude`/`longitude` rounded to 0.1° (~11 km), `altitude` to 100 m, `azimuth`/`elevation` to whole degrees; no `locationAccuracy`; precise-ranging columns removed (see below) |
-| `…_nolocation.csv` | Like `_coarse`, but with no `latitude`, `longitude` or `altitude` at all |
-| `….csv.gz` (one for each) | The identical CSV, gzip-compressed (~4–5× smaller) for sharing |
+"Share a recording" (Contact us) sends a gzip-compressed copy (`….csv.gz`, ~4–5× smaller), made in
+the app's cache only for sharing. If the user removes their location, the copy is
+`…_nolocation.csv.gz`: it drops `latitude`, `longitude`, `altitude` and `locationAccuracy`, plus the
+raw measurements that allow the position to be recomputed: `f*_satTime` and `f*_satTimeUncertainty`
+(full pseudoranges, a few meters), and `f*_dopplerShift`, `f*_PseudorangeRateUncertainty`,
+`f*_carrierPhase` and `f*_carrierPhaseUncertainty` (Doppler and carrier-phase positioning, roughly
+tens of meters to a few km). `azimuth`/`elevation` are rounded to whole degrees. `TEC`, `prTEC`,
+C/N0 and tracking state are kept. Whole-degree azimuth/elevation and the set of visible satellites
+still constrain the location to a region (tens to hundreds of km).
 
-The coarse and no-location versions also drop the raw measurements that allow the position to be
-recomputed precisely: `f*_satTime` and `f*_satTimeUncertainty` (full pseudoranges, a few meters), and
-`f*_dopplerShift`, `f*_PseudorangeRateUncertainty`, `f*_carrierPhase` and `f*_carrierPhaseUncertainty`
-(Doppler and carrier-phase positioning, roughly tens of meters to a few km). `TEC`, `prTEC`, C/N0 and tracking state are
-kept. Whole-degree azimuth/elevation and the set of visible satellites still constrain the location
-to a region (tens to hundreds of km).
-
-The `.csv.gz` files open directly in pandas (compression is inferred from the extension):
+Both `.csv` and `.csv.gz` open directly in pandas (compression is inferred from the extension):
 
 ```python
 import pandas as pd
 
-df = pd.read_csv("IONOWATCH_2026-11-28_13-12-33_coarse.csv.gz", parse_dates=["timestamp"])
+df = pd.read_csv("IONOWATCH_2026-11-28_13-12-33.csv", parse_dates=["timestamp"])
 df[df.satellite == "G05"].plot(x="timestamp", y="TEC")
 ```
 
-Elsewhere: `gunzip file.csv.gz` on the command line, `f = gunzip("file.csv.gz"); T = readtable(f{1});` in MATLAB,
-`read.csv(gzfile("file.csv.gz"))` in R.
-
-## Encrypted recordings
-
-Users can share a recording encrypted so only the IonoWatch team can read it (`….csv.gz.enc`).
-The app holds only the team's RSA-4096 **public** key (`app/src/main/res/raw/ionowatch_public_key.pem`);
-each file gets a fresh AES-256-GCM key, wrapped with RSA-OAEP (SHA-256). The format is described in
-`RecordingEncryptor.java`.
-
-```sh
-pip install cryptography
-python3 tools/ionowatch_crypto.py keygen      # once: private key -> ~/IonoWatch-keys/, public key -> app
-python3 tools/ionowatch_crypto.py decrypt IONOWATCH_…_coarse.csv.gz.enc   # -> IONOWATCH_…_coarse.csv.gz
-```
-
-Until `keygen` has been run and the app rebuilt, the placeholder key file disables the option. Back
-up the private key and its passphrase: without them, encrypted recordings can't be recovered. The
-private key must never be committed (`.gitignore` blocks `*private_key*`).
+For `.csv.gz` elsewhere: `gunzip file.csv.gz` on the command line, `f = gunzip("file.csv.gz"); T = readtable(f{1});`
+in MATLAB, `read.csv(gzfile("file.csv.gz"))` in R.
 
 ## CSV format
 
@@ -81,9 +60,9 @@ One row per satellite per receiver epoch (≈1 Hz). Only GPS, QZSS, Galileo and 
 | `gpsTimeNanos` | Epoch as GPS time in ns since 1980-01-06 (empty before the receiver has GPS time) |
 | `azimuth`, `elevation` | Satellite direction in degrees (0° az = north, clockwise; 90° el = zenith), from the phone's GNSS chip using broadcast orbits. Approximate; empty until the phone has a fix and orbit data |
 | `prTEC` | Pseudorange (code) TEC in TECU (see below); empty unless both bands have a fully decoded satellite time |
-| `latitude`, `longitude` | Receiver position in degrees (WGS 84) from the phone's latest GPS fix, on every row; empty before the first fix. Not in `_nolocation` files |
-| `altitude` | Receiver height in m above the WGS 84 ellipsoid (not mean sea level). Not in `_nolocation` files |
-| `locationAccuracy` | Estimated horizontal accuracy of the fix in m (68 %). Not in `_nolocation` files |
+| `latitude`, `longitude` | Receiver position in degrees (WGS 84) from the phone's latest GPS fix, on every row; empty before the first fix. Not in `_nolocation` copies |
+| `altitude` | Receiver height in m above the WGS 84 ellipsoid (not mean sea level). Not in `_nolocation` copies |
+| `locationAccuracy` | Estimated horizontal accuracy of the fix in m (68 %). Not in `_nolocation` copies |
 
 Per-signal fields: `freqBand, freq, codeType, carrierPhase` (cycles), `dopplerShift`
 (pseudorange rate, m/s), `cn0, basebandCn0` (dB-Hz), `carrierPhaseUncertainty` (m),

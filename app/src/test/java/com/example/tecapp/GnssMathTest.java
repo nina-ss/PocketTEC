@@ -260,21 +260,7 @@ public class GnssMathTest {
         assertTrue(RecordEntry.csvHeader().startsWith("satellite,timestamp,TEC,f1_freqBand"));
     }
 
-    // ---------------------------------------------------------------- export
-
-    private static java.util.Map<RecordingExporter.Variant, String> exportAll(String csv) throws java.io.IOException {
-        java.util.Map<RecordingExporter.Variant, java.util.List<java.io.Writer>> outputs = new java.util.LinkedHashMap<>();
-        java.util.Map<RecordingExporter.Variant, java.io.StringWriter> sw = new java.util.LinkedHashMap<>();
-        for (RecordingExporter.Variant v : RecordingExporter.Variant.values()) {
-            java.io.StringWriter w = new java.io.StringWriter();
-            sw.put(v, w);
-            outputs.put(v, java.util.Collections.singletonList(w));
-        }
-        RecordingExporter.export(new java.io.BufferedReader(new java.io.StringReader(csv)), outputs);
-        java.util.Map<RecordingExporter.Variant, String> out = new java.util.LinkedHashMap<>();
-        for (java.util.Map.Entry<RecordingExporter.Variant, java.io.StringWriter> e : sw.entrySet()) out.put(e.getKey(), e.getValue().toString());
-        return out;
-    }
+    // ---------------------------------------------------------------- sharing without location
 
     private static java.util.Map<String, String> row(String fileText) {
         String[] lines = fileText.split("\n");
@@ -287,7 +273,7 @@ public class GnssMathTest {
     }
 
     @Test
-    public void exportWritesFullCoarseAndNoLocationVariants() throws java.io.IOException {
+    public void locationFilterDropsLocationAndKeepsTec() throws java.io.IOException {
         RecordEntry e = new RecordEntry("G05", "2026-01-01 00:00:00.000", 1);
         SignalMeasurement l1 = signal(GnssMath.Band.L1, 40, true, 10);
         l1.satTime = 123456789;
@@ -297,112 +283,25 @@ public class GnssMathTest {
         e.setPosition(new SatPosition("G05", 123.6f, 45.4f));
         e.setReceiverLocation(42.3719, -71.1024, 12.5, 3.0);
         String csv = RecordEntry.csvHeader() + "\n" + e.toCsvRow() + "\n";
-        java.util.Map<RecordingExporter.Variant, String> out = exportAll(csv);
 
-        assertEquals(csv, out.get(RecordingExporter.Variant.FULL));
-
-        java.util.Map<String, String> coarse = row(out.get(RecordingExporter.Variant.COARSE));
-        assertEquals("42.4", coarse.get("latitude"));
-        assertEquals("-71.1", coarse.get("longitude"));
-        assertEquals("0", coarse.get("altitude"));
-        assertEquals("124", coarse.get("azimuth"));
-        assertEquals("45", coarse.get("elevation"));
-        assertFalse(coarse.containsKey("locationAccuracy"));
-        for (String c : RecordingExporter.PRECISE_RANGING_COLUMNS) assertFalse(c, coarse.containsKey(c));
-        assertTrue(coarse.containsKey("TEC"));
-        assertTrue(coarse.containsKey("f1_cn0"));
-        assertTrue(coarse.containsKey("f1_carrierPhaseState"));
-
-        java.util.Map<String, String> noLoc = row(out.get(RecordingExporter.Variant.NO_LOCATION));
-        for (String c : new String[]{"latitude", "longitude", "altitude", "locationAccuracy"}) assertFalse(c, noLoc.containsKey(c));
-        for (String c : RecordingExporter.PRECISE_RANGING_COLUMNS) assertFalse(c, noLoc.containsKey(c));
+        java.io.StringWriter out = new java.io.StringWriter();
+        LocationFilter.write(new java.io.BufferedReader(new java.io.StringReader(csv)), out);
+        java.util.Map<String, String> noLoc = row(out.toString());
+        for (String c : LocationFilter.DROPPED_COLUMNS) assertFalse(c, noLoc.containsKey(c));
         assertEquals("124", noLoc.get("azimuth"));
-        assertFalse(out.get(RecordingExporter.Variant.NO_LOCATION).contains("42.37"));
-        assertFalse(out.get(RecordingExporter.Variant.NO_LOCATION).contains("-321.5"));
+        assertEquals("45", noLoc.get("elevation"));
+        assertTrue(noLoc.containsKey("TEC"));
+        assertTrue(noLoc.containsKey("f1_cn0"));
+        assertTrue(noLoc.containsKey("f1_carrierPhaseState"));
+        assertFalse(out.toString().contains("42.37"));
+        assertFalse(out.toString().contains("-321.5"));
     }
 
     @Test
-    public void roundingKeepsEmptyAndAvoidsNegativeZero() {
-        assertEquals("", RecordingExporter.roundTo("", 0.1, "%.1f"));
-        assertEquals("0.0", RecordingExporter.roundTo("-0.04", 0.1, "%.1f"));
-        assertEquals("-0.1", RecordingExporter.roundTo("-0.06", 0.1, "%.1f"));
-        assertEquals("200", RecordingExporter.roundTo("151", 100, "%.0f"));
-    }
-
-    @Test
-    public void variantIsRecognisedFromFileStem() {
-        assertSame(RecordingExporter.Variant.COARSE, RecordingExporter.Variant.ofStem("IONOWATCH_2026-01-01_00-00-00_coarse"));
-        assertSame(RecordingExporter.Variant.NO_LOCATION, RecordingExporter.Variant.ofStem("IONOWATCH_2026-01-01_00-00-00_nolocation"));
-        assertSame(RecordingExporter.Variant.FULL, RecordingExporter.Variant.ofStem("IONOWATCH_2026-01-01_00-00-00"));
-    }
-
-    // ---------------------------------------------------------------- encryption
-
-    /** Mirror of tools/ionowatch_crypto.py decrypt, to check the format round-trips. */
-    private static byte[] decryptForTest(byte[] blob, java.security.PrivateKey priv, String[] nameOut) throws Exception {
-        java.io.DataInputStream in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(blob));
-        byte[] magic = new byte[RecordingEncryptor.MAGIC.length];
-        in.readFully(magic);
-        assertTrue(java.util.Arrays.equals(RecordingEncryptor.MAGIC, magic));
-        assertEquals(RecordingEncryptor.VERSION, in.readUnsignedByte());
-        in.readFully(new byte[8]);
-        byte[] name = new byte[in.readUnsignedShort()];
-        in.readFully(name);
-        nameOut[0] = new String(name, java.nio.charset.StandardCharsets.UTF_8);
-        byte[] wrapped = new byte[in.readUnsignedShort()];
-        in.readFully(wrapped);
-        byte[] nonce = new byte[12];
-        in.readFully(nonce);
-        int headerLen = blob.length - in.available();
-        javax.crypto.Cipher rsa = javax.crypto.Cipher.getInstance("RSA/ECB/OAEPPadding");
-        rsa.init(javax.crypto.Cipher.DECRYPT_MODE, priv, new javax.crypto.spec.OAEPParameterSpec("SHA-256", "MGF1",
-                java.security.spec.MGF1ParameterSpec.SHA256, javax.crypto.spec.PSource.PSpecified.DEFAULT));
-        byte[] aes = rsa.doFinal(wrapped);
-        javax.crypto.Cipher gcm = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
-        gcm.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(aes, "AES"),
-                new javax.crypto.spec.GCMParameterSpec(128, nonce));
-        gcm.updateAAD(java.util.Arrays.copyOf(blob, headerLen));
-        return gcm.doFinal(blob, headerLen, blob.length - headerLen);
-    }
-
-    @Test
-    public void encryptionRoundTripsAndDetectsTampering() throws Exception {
-        java.security.KeyPairGenerator kpg = java.security.KeyPairGenerator.getInstance("RSA");
-        kpg.initialize(3072);
-        java.security.KeyPair kp = kpg.generateKeyPair();
-        String pem = "-----BEGIN PUBLIC KEY-----\n"
-                + java.util.Base64.getMimeEncoder(64, "\n".getBytes()).encodeToString(kp.getPublic().getEncoded())
-                + "\n-----END PUBLIC KEY-----\n";
-        java.security.PublicKey pub = RecordingEncryptor.parsePublicKey(pem);
-        assertTrue(pub != null);
-
-        byte[] plain = new byte[200_000];
-        new java.util.Random(7).nextBytes(plain);
-        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
-        RecordingEncryptor.encrypt(pub, "IONOWATCH_x_coarse.csv.gz", new java.io.ByteArrayInputStream(plain), out);
-        byte[] blob = out.toByteArray();
-
-        String[] name = new String[1];
-        assertTrue(java.util.Arrays.equals(plain, decryptForTest(blob, kp.getPrivate(), name)));
-        assertEquals("IONOWATCH_x_coarse.csv.gz", name[0]);
-
-        blob[blob.length - 100] ^= 1;
-        try {
-            decryptForTest(blob, kp.getPrivate(), name);
-            throw new AssertionError("tampered file decrypted");
-        } catch (javax.crypto.AEADBadTagException expected) {
-            // GCM authentication caught the change
-        }
-    }
-
-    @Test
-    public void placeholderOrWeakKeyIsRejected() throws Exception {
-        assertNull(RecordingEncryptor.parsePublicKey("NOT CONFIGURED"));
-        java.security.KeyPairGenerator kpg = java.security.KeyPairGenerator.getInstance("RSA");
-        kpg.initialize(1024);
-        String weak = "-----BEGIN PUBLIC KEY-----\n"
-                + java.util.Base64.getEncoder().encodeToString(kpg.generateKeyPair().getPublic().getEncoded())
-                + "\n-----END PUBLIC KEY-----";
-        assertNull(RecordingEncryptor.parsePublicKey(weak));
+    public void wholeDegreesKeepsEmptyAndAvoidsNegativeZero() {
+        assertEquals("", LocationFilter.wholeDegrees(""));
+        assertEquals("0", LocationFilter.wholeDegrees("-0.4"));
+        assertEquals("-1", LocationFilter.wholeDegrees("-0.6"));
+        assertEquals("360", LocationFilter.wholeDegrees("359.5"));
     }
 }
