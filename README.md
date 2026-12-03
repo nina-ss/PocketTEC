@@ -3,6 +3,12 @@
 Android app for recording raw dual-frequency GNSS measurements and computing relative
 Total Electron Content (TEC).
 
+## Download
+
+**[Download the latest APK](https://github.com/nina-ss/PocketTEC/releases)** (Android 12+), or see
+**[nina-ss.github.io/PocketTEC](https://nina-ss.github.io/PocketTEC/)** for install steps and the
+Google Play beta sign-up.
+
 ## Requirements
 
 - Android 12 (API 31) or newer
