@@ -7,7 +7,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.tecapp"
+        applicationId = "io.github.nina_ss.pockettec"
         // API 31 (Android 12): full GNSS tracking can be requested per app, without developer options.
         minSdk = 31
         targetSdk = 36
