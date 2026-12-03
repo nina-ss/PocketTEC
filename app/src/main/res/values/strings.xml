@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">IonoWatch</string>
+    <string name="app_name">PocketTEC</string>
     <string name="theme_to_dark">Dark mode</string>
     <string name="theme_to_light">Light mode</string>
     <string name="start_record">Start recording</string>
@@ -51,13 +51,13 @@
     <string name="notif_channel_name">GNSS Recording</string>
     <string name="notif_recording">Recording GNSS data…</string>
     <string name="notif_stop">Stop Recording</string>
-    <string name="export_ok">Saved to Documents/IonoWatch: %1$s</string>
+    <string name="export_ok">Saved to Documents/PocketTEC: %1$s</string>
     <string name="export_failed">Export to Documents failed; the recording is kept in app storage and will be retried next time.</string>
     <string name="error_create_file">Could not create the recording file.</string>
     <string name="error_gnss_unsupported">This device does not support raw GNSS measurements.</string>
     <plurals name="recovered_recordings">
-        <item quantity="one">Recovered %1$d earlier recording to Documents/IonoWatch.</item>
-        <item quantity="other">Recovered %1$d earlier recordings to Documents/IonoWatch.</item>
+        <item quantity="one">Recovered %1$d earlier recording to Documents/PocketTEC.</item>
+        <item quantity="other">Recovered %1$d earlier recordings to Documents/PocketTEC.</item>
     </plurals>
 
     <!-- Setup & help screen -->
@@ -70,7 +70,7 @@
     <string name="beta_notice">Beta version: results may contain errors, and features and file formats may still change.</string>
 
     <string name="help_privacy_title">Your data and privacy</string>
-    <string name="help_privacy_body"><b>IonoWatch never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and IonoWatch doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/IonoWatch. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. When you share a recording, you can choose to remove your location from the copy you send.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
+    <string name="help_privacy_body"><b>PocketTEC never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and PocketTEC doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/PocketTEC. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. When you share a recording, you can choose to remove your location from the copy you send.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
 
     <string name="help_permissions_title">Permissions</string>
     <string name="help_permissions_intro">If you tapped \"Don\'t allow\" by mistake, Android may not ask again. You can change it any time in Settings.</string>
@@ -79,7 +79,7 @@
     <string name="help_location_allowed">Allowed (precise)</string>
     <string name="help_location_approximate">Only approximate location allowed</string>
     <string name="help_location_denied">Not allowed</string>
-    <string name="help_location_body">Required. Raw satellite measurements are enough to work out where the phone is, so Android treats them as location data and only gives them to apps with precise location access. Without it the app can\'t see any satellites, so it can\'t measure TEC either. Approximate location isn\'t enough.\n\nYour location stays on your phone: IonoWatch has no internet access. Each recording is saved with your exact position, plus an approximate (rounded to about 11 km) and a no-location version, so you can choose what to share.\n\n\"Allow only while using the app\" is enough, including for recording in the background: a recording you start keeps running when you switch to other apps or turn the screen off.\n\nSettings > Apps > IonoWatch > Permissions > Location > \"Allow only while using the app\", and turn on \"Use precise location\".</string>
+    <string name="help_location_body">Required. Raw satellite measurements are enough to work out where the phone is, so Android treats them as location data and only gives them to apps with precise location access. Without it the app can\'t see any satellites, so it can\'t measure TEC either. Approximate location isn\'t enough.\n\nYour location stays on your phone: PocketTEC has no internet access. Each recording is saved with your exact position, plus an approximate (rounded to about 11 km) and a no-location version, so you can choose what to share.\n\n\"Allow only while using the app\" is enough, including for recording in the background: a recording you start keeps running when you switch to other apps or turn the screen off.\n\nSettings > Apps > PocketTEC > Permissions > Location > \"Allow only while using the app\", and turn on \"Use precise location\".</string>
     <string name="help_open_app_settings">Open app settings</string>
 
     <string name="help_location_on_heading">Device location</string>
@@ -91,7 +91,7 @@
     <string name="help_notifications_heading">Notifications</string>
     <string name="help_notifications_ok">Allowed</string>
     <string name="help_notifications_denied">Not allowed</string>
-    <string name="help_notifications_body">Recommended. While recording, the app shows a notification with a Stop button, so you can see that it\'s still running with the screen off. Recording works without it, but you won\'t see that notification.\n\nSettings > Apps > IonoWatch > Notifications > allow.</string>
+    <string name="help_notifications_body">Recommended. While recording, the app shows a notification with a Stop button, so you can see that it\'s still running with the screen off. Recording works without it, but you won\'t see that notification.\n\nSettings > Apps > PocketTEC > Notifications > allow.</string>
     <string name="help_open_notification_settings">Open notification settings</string>
 
     <string name="help_full_gnss_title">Full GNSS measurements</string>
@@ -104,18 +104,18 @@
     <string name="help_developer_options_locked">Developer options are off: tap \"Build number\" 7 times first.</string>
 
     <string name="help_files_title">Your recordings</string>
-    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in Documents/IonoWatch as IONOWATCH_yyyy-MM-dd_HH-mm-ss.csv, with every column including your exact location.\n\nTo open the folder, tap \"Recordings\" on the main screen or the button below. You can also find it in the Files app (\"Files by Google\" on Pixel): Browse > Internal storage > Documents > IonoWatch.</string>
+    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in Documents/PocketTEC as POCKETTEC_yyyy-MM-dd_HH-mm-ss.csv, with every column including your exact location.\n\nTo open the folder, tap \"Recordings\" on the main screen or the button below. You can also find it in the Files app (\"Files by Google\" on Pixel): Browse > Internal storage > Documents > PocketTEC.</string>
     <string name="help_open_downloads">Open recordings folder</string>
-    <string name="help_folder_location">Recordings are in Documents/IonoWatch: open the Files app, then Internal storage → Documents → IonoWatch.</string>
+    <string name="help_folder_location">Recordings are in Documents/PocketTEC: open the Files app, then Internal storage → Documents → PocketTEC.</string>
     <string name="help_files_transfer">To copy files to a computer, plug in the phone by USB and choose \"File transfer\", or share them from the Files app (email, Drive, etc.). Timestamps in the file are UTC.</string>
     <string name="help_cant_open">Couldn\'t open that screen on this phone.</string>
 
     <!-- Contact -->
     <!-- Contact form. Point this at a page YOU control (e.g. a redirect on your own site) so the
          form behind it can be changed later without an app update. Empty = not set up yet. -->
-    <string name="contact_email" translatable="false">ionowatch@protonmail.com</string>
+    <string name="contact_email" translatable="false">pockettec@protonmail.com</string>
     <string name="contact_email_us">Email us</string>
-    <string name="contact_subject">IonoWatch feedback</string>
+    <string name="contact_subject">PocketTEC feedback</string>
     <string name="contact_template">Hi,\n\n[Your question, feedback or issue here]\n\n\n---\nApp version: %1$s\nAndroid: %2$s (API %3$d)\nPhone: %4$s</string>
     <string name="contact_attachment_line">Attached recording: %1$s</string>
     <string name="contact_button">Contact us</string>
@@ -128,7 +128,7 @@
     <string name="contact_share_recording">Share a recording</string>
     <string name="contact_share_hint">\"Share a recording\" lets you choose whether to include your location, then opens your email app (or Drive, messaging…) with a compressed copy attached and our address filled in. Without location, the copy leaves out your position and the raw measurements it could be recomputed from; the recording on your phone is unchanged. For very long recordings that are too big for email, share them via Drive instead.</string>
     <string name="share_pick_recording">Which recording?</string>
-    <string name="share_no_recordings">No recordings found. Recordings made before this version, or after reinstalling the app, can be shared from the Files app (Documents/IonoWatch).</string>
+    <string name="share_no_recordings">No recordings found. Recordings made before this version, or after reinstalling the app, can be shared from the Files app (Documents/PocketTEC).</string>
     <string name="share_pick_location">Location in %1$s</string>
     <string name="share_without_location">Remove my location</string>
     <string name="share_failed">Couldn\'t prepare the recording. Nothing was shared.</string>
@@ -221,10 +221,10 @@ P = pseudorange (m)"</string>
     <string name="csv_intro_body">Each row is one satellite at one receiver epoch (about once per second). The two signals used for TEC are side by side: columns starting with f1_ are the higher frequency (L1/E1/B1), and f2_ the lower (L5/E5a/B2a).\n\n• An empty cell means the value is unavailable. If a satellite has only one band this epoch, the other band\'s columns are all empty.\n• Large or small numbers may be written in scientific notation, e.g. 1.57542E9 = 1 575 420 000.\n• Times are UTC. Most values come directly from Android\'s GnssMeasurement API, which has the full definitions.</string>
 
     <string name="csv_files_title">Recordings and shared copies</string>
-    <string name="csv_files_body">Each recording is saved in Documents/IonoWatch as <b>IONOWATCH_….csv</b>, with every column, including your exact location.\n\n\"Share a recording\" (Contact us) sends a compressed copy, <b>.csv.gz</b>: the identical CSV compressed with gzip, about 4–5× smaller. Most computers open it with a double-click. If you choose to remove your location, the copy is named <b>…_nolocation.csv.gz</b> and leaves out latitude, longitude, altitude and locationAccuracy, plus the raw measurements that would let a specialist recompute your position: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. Azimuth and elevation are rounded to whole degrees. TEC, prTEC, C/N0 and the tracking state are kept. This copy is only made for sharing and isn\'t saved with your recordings.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
+    <string name="csv_files_body">Each recording is saved in Documents/PocketTEC as <b>POCKETTEC_….csv</b>, with every column, including your exact location.\n\n\"Share a recording\" (Contact us) sends a compressed copy, <b>.csv.gz</b>: the identical CSV compressed with gzip, about 4–5× smaller. Most computers open it with a double-click. If you choose to remove your location, the copy is named <b>…_nolocation.csv.gz</b> and leaves out latitude, longitude, altitude and locationAccuracy, plus the raw measurements that would let a specialist recompute your position: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. Azimuth and elevation are rounded to whole degrees. TEC, prTEC, C/N0 and the tracking state are kept. This copy is only made for sharing and isn\'t saved with your recordings.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
     <string name="csv_files_code">"import pandas as pd
 
-df = pd.read_csv(\"IONOWATCH_….csv\",
+df = pd.read_csv(\"POCKETTEC_….csv\",
                  parse_dates=[\"timestamp\"])
 
 g05 = df[df.satellite == \"G05\"]

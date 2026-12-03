@@ -97,8 +97,7 @@ public class HelpActivity extends ThemedActivity {
                 Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0;
     }
 
-    /** Opens Documents/IonoWatch in the phone's file manager. */
-    /** Opens Documents/IonoWatch in the Files app, or says where it is if that fails. */
+    /** Opens Documents/PocketTEC in the Files app, or says where it is if that fails. */
     static void openRecordingsFolder(Activity activity) {
         Uri folder = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents",
                 "primary:" + GnssRecordingService.EXPORT_DIR.replaceAll("/$", ""));

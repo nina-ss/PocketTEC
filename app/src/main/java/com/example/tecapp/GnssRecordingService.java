@@ -43,7 +43,7 @@ import java.util.concurrent.Executor;
 
 /**
  * Foreground service that records GNSS measurements to a CSV file and, when recording stops,
- * saves it to Documents/IonoWatch. GNSS callbacks and file I/O run on a background
+ * saves it to Documents/PocketTEC. GNSS callbacks and file I/O run on a background
  * thread.
  */
 public class GnssRecordingService extends Service {
@@ -58,12 +58,12 @@ public class GnssRecordingService extends Service {
     private static final String CHANNEL_ID = "gnss_recording_channel";
     private static final int NOTIF_ID = 1;
     private static final String TAG = "GnssRecordingService";
-    static final String FILE_PREFIX = "IONOWATCH_";
+    static final String FILE_PREFIX = "POCKETTEC_";
     /**
-     * Exported recordings go to Documents/IonoWatch/<recording name>/. (Not Downloads: the Files
-     * app's Downloads screen hides the IonoWatch level and shows one tab per recording folder.)
+     * Recordings are saved to Documents/PocketTEC/. (Not Downloads: the Files app's Downloads
+     * screen hides the PocketTEC level and shows one tab per folder.)
      */
-    static final String EXPORT_DIR = Environment.DIRECTORY_DOCUMENTS + "/IonoWatch/";
+    static final String EXPORT_DIR = Environment.DIRECTORY_DOCUMENTS + "/PocketTEC/";
     /** MediaStore collection for any file type in shared storage (Documents isn't a media folder). */
     static final Uri COLLECTION = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
     private static final DateTimeFormatter FILE_NAME_FORMAT =
@@ -309,7 +309,7 @@ public class GnssRecordingService extends Service {
     // -------------------------------------------------------------------------
 
     /**
-     * Copies a recording to Documents/IonoWatch/<name>.csv and deletes the internal copy.
+     * Copies a recording to Documents/PocketTEC/<name>.csv and deletes the internal copy.
      * On failure the partial file is removed and the internal copy is kept for a retry.
      */
     private boolean exportRecording(File file) {

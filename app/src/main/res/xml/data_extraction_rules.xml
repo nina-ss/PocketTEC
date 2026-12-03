@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nothing to back up: recordings are exported to Documents/IonoWatch and the app keeps no settings. -->
+<!-- Nothing to back up: recordings are exported to Documents/PocketTEC and the app keeps no settings. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" path="." />

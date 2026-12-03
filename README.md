@@ -1,7 +1,7 @@
-# IonoWatch
+# PocketTEC
 
 Android app for recording raw dual-frequency GNSS measurements and computing relative
-Total Electron Content (TEC). Formerly "TECapp"; written by Maxwell and YoAn. Contact: ionowatch@protonmail.com.
+Total Electron Content (TEC). Formerly "IonoWatch" and "TECapp"; written by Maxwell and YoAn. Contact: pockettec@protonmail.com.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Total Electron Content (TEC). Formerly "TECapp"; written by Maxwell and YoAn. Co
 
 Press **Start recording**. Recording continues in a foreground service (with a notification)
 while the screen is off. Press **Stop & export CSV**, or **Stop Recording** in the notification,
-to save the recording to **Documents/IonoWatch** (see Output files).
+to save the recording to **Documents/PocketTEC** (see Output files).
 If the app is killed mid-recording, the partial file is exported the next time you record.
 
 While recording, the app asks the GNSS chip for continuous ("full") tracking so carrier phase
@@ -22,7 +22,7 @@ measurements** for the same effect.
 
 ## Output files
 
-Each recording is saved to `Documents/IonoWatch/` as `IONOWATCH_<date>_<time>.csv`, with every column including the exact receiver location.
+Each recording is saved to `Documents/PocketTEC/` as `POCKETTEC_<date>_<time>.csv`, with every column including the exact receiver location.
 
 "Share a recording" (Contact us) sends a gzip-compressed copy (`….csv.gz`, ~4–5× smaller), made in
 the app's cache only for sharing. If the user removes their location, the copy is
@@ -39,7 +39,7 @@ Both `.csv` and `.csv.gz` open directly in pandas (compression is inferred from 
 ```python
 import pandas as pd
 
-df = pd.read_csv("IONOWATCH_2026-11-28_13-12-33.csv", parse_dates=["timestamp"])
+df = pd.read_csv("POCKETTEC_2026-11-28_13-12-33.csv", parse_dates=["timestamp"])
 df[df.satellite == "G05"].plot(x="timestamp", y="TEC")
 ```
 

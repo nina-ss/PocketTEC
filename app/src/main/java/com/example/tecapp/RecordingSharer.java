@@ -38,10 +38,10 @@ final class RecordingSharer {
     private static final String TAG = "RecordingSharer";
     private static final String NO_LOCATION_SUFFIX = "_nolocation";
 
-    /** A saved recording (a CSV in Documents/IonoWatch). */
+    /** A saved recording (a CSV in Documents/PocketTEC). */
     static final class Recording {
         final Uri uri;
-        final String baseName; // e.g. IONOWATCH_2026-11-28_11-36-51
+        final String baseName; // e.g. POCKETTEC_2026-11-28_11-36-51
 
         Recording(Uri uri, String baseName) {
             this.uri = uri;
@@ -140,7 +140,7 @@ final class RecordingSharer {
     }
 
     /**
-     * This app's recordings in Documents/IonoWatch, newest first. Android only lists files the app
+     * This app's recordings in Documents/PocketTEC, newest first. Android only lists files the app
      * created itself (no storage permission needed), so recordings from before a reinstall don't
      * appear; they can still be shared from the Files app.
      */
