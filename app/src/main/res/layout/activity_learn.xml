@@ -126,7 +126,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- CSV columns (advanced) -->
+            <!-- Recording format: CSV columns (advanced) -->
             <LinearLayout
                 android:id="@+id/page_csv"
                 android:layout_width="match_parent"
@@ -137,13 +137,6 @@
                 <LinearLayout style="@style/HelpCard">
                     <TextView style="@style/CardTitle" android:text="@string/csv_intro_title" />
                     <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_intro_body" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/HelpCard">
-                    <TextView style="@style/CardTitle" android:text="@string/csv_files_title" />
-                    <TextView style="@style/HelpBody" android:layout_marginTop="0dp" android:text="@string/csv_files_body" />
-                    <TextView style="@style/HelpFormula" android:text="@string/csv_files_code" />
-                    <TextView style="@style/HelpBody" android:text="@string/csv_files_other" />
                 </LinearLayout>
 
                 <LinearLayout

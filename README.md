@@ -5,7 +5,7 @@ Total Electron Content (TEC). Formerly "IonoWatch" and "TECapp"; written by Maxw
 
 ## Requirements
 
-- Android 11 (API 30) or newer
+- Android 12 (API 31) or newer
 - A phone with dual-frequency GNSS (L1 + L5) that supports raw measurements
 - Precise location permission; recording works best outdoors with a clear sky view
 
@@ -16,9 +16,9 @@ while the screen is off. Press **Stop & export CSV**, or **Stop Recording** in t
 to save the recording to **Documents/PocketTEC** (see Output files).
 If the app is killed mid-recording, the partial file is exported the next time you record.
 
-While recording, the app asks the GNSS chip for continuous ("full") tracking so carrier phase
-stays locked between epochs. On Android 11, also enable **Developer options > Force full GNSS
-measurements** for the same effect.
+While the app is open or recording, it asks the GNSS chip for continuous ("full") tracking so
+carrier phase stays locked between epochs; Android drops the request when the app closes. The
+**Force full GNSS measurements** developer option isn't needed.
 
 ## Output files
 

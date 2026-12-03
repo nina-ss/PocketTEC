@@ -31,23 +31,25 @@
             android:text="@string/theme_to_dark" />
     </LinearLayout>
 
-    <!-- What it does | How to use | Contact us -->
+    <!-- ? (What is TEC?) | Setup | Access recordings | Contact us -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="8dp"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btn_learn"
             style="@style/PillButton"
-            android:layout_width="0dp"
+            android:layout_width="36dp"
             android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:text="@string/learn_button" />
+            android:contentDescription="@string/learn_button_description"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:text="@string/learn_button"
+            android:textSize="16sp" />
 
         <Button
             android:id="@+id/btn_setup"
@@ -62,11 +64,10 @@
         <Button
             android:id="@+id/btn_recordings"
             style="@style/PillButton"
-            android:layout_width="0dp"
             android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="@string/recordings_button" />
 
         <Button

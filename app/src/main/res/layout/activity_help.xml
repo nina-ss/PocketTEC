@@ -129,46 +129,6 @@
                     style="@style/HelpBody"
                     android:layout_marginTop="0dp"
                     android:text="@string/help_full_gnss_why" />
-
-                <TextView
-                    android:id="@+id/status_full_tracking"
-                    style="@style/HelpStatus" />
-
-                <TextView
-                    style="@style/HelpHeading"
-                    android:text="@string/help_full_gnss_how_heading" />
-
-                <TextView
-                    style="@style/HelpBody"
-                    android:text="@string/help_full_gnss_steps" />
-
-                <Button
-                    android:id="@+id/btn_developer_options"
-                    style="@style/HelpAction"
-                    android:text="@string/help_open_developer_options" />
-            </LinearLayout>
-
-            <!-- Recordings -->
-            <LinearLayout style="@style/HelpCard">
-
-                <TextView
-                    style="@style/CardTitle"
-                    android:text="@string/help_files_title" />
-
-                <TextView
-                    style="@style/HelpBody"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/help_files_body" />
-
-                <Button
-                    android:id="@+id/btn_open_downloads"
-                    style="@style/HelpAction"
-                    android:text="@string/help_open_downloads" />
-
-                <TextView
-                    style="@style/HelpBody"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/help_files_transfer" />
             </LinearLayout>
 
         </LinearLayout>

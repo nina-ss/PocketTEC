@@ -18,7 +18,6 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -190,16 +189,11 @@ public class GnssRecordingService extends Service {
 
         locationManager = getSystemService(LocationManager.class);
         Executor workerExecutor = worker::post;
-        boolean registered;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Ask the chipset not to duty-cycle, so carrier phase isn't reset between epochs.
-            GnssMeasurementRequest request = new GnssMeasurementRequest.Builder()
-                    .setFullTracking(true)
-                    .build();
-            registered = locationManager.registerGnssMeasurementsCallback(request, workerExecutor, gnssCallback);
-        } else {
-            registered = locationManager.registerGnssMeasurementsCallback(gnssCallback, worker);
-        }
+        // Ask the chipset not to duty-cycle, so carrier phase isn't reset between epochs.
+        GnssMeasurementRequest request = new GnssMeasurementRequest.Builder()
+                .setFullTracking(true)
+                .build();
+        boolean registered = locationManager.registerGnssMeasurementsCallback(request, workerExecutor, gnssCallback);
         if (!registered) {
             Log.e(TAG, "registerGnssMeasurementsCallback failed");
             closeWriter();

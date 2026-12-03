@@ -11,7 +11,7 @@
 ## Done
 - El/Az plot modes; single-satellite picker.
 - Per-row receiver location.
-- Each recording saved as one full .csv in `Documents/PocketTEC/`; a Recordings button opens the folder; sharing can remove the location from the copy sent.
+- Each recording saved as one full .csv in `Documents/PocketTEC/`; an "Access recordings" button opens the folder; sharing can remove the location from the copy sent.
 - Compact format documented in the app and the README.
 - Beta notice; privacy card. The manifest removes network permissions.
 - Renamed to IonoWatch, then PocketTEC; contact by email (pockettec@protonmail.com) with recording sharing.

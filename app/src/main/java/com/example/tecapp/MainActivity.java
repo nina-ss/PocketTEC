@@ -8,13 +8,13 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.location.GnssMeasurementRequest;
 import android.location.GnssMeasurementsEvent;
 import android.location.GnssStatus;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.view.View;
@@ -296,8 +296,10 @@ public class MainActivity extends ThemedActivity {
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        liveRegistered = locationManager.registerGnssMeasurementsCallback(
-                liveCallback, new Handler(Looper.getMainLooper()));
+        // Full tracking (no duty cycling) only while this screen is visible; Android drops the
+        // request when the callback is unregistered in onPause.
+        GnssMeasurementRequest request = new GnssMeasurementRequest.Builder().setFullTracking(true).build();
+        liveRegistered = locationManager.registerGnssMeasurementsCallback(request, getMainExecutor(), liveCallback);
         locationManager.registerGnssStatusCallback(getMainExecutor(), skyCallback);
         locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f,
                 fixListener, Looper.getMainLooper());

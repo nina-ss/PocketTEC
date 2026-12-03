@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.tecapp"
-        // API 30 (Android 11) is needed for the full set of GnssMeasurement fields we record.
-        minSdk = 30
+        // API 31 (Android 12): full GNSS tracking can be requested per app, without developer options.
+        minSdk = 31
         targetSdk = 36
         versionCode = 2
         versionName = "1.1"

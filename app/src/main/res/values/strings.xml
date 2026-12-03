@@ -5,7 +5,7 @@
     <string name="theme_to_light">Light mode</string>
     <string name="start_record">Start recording</string>
     <string name="stop_record">Stop &amp; export CSV</string>
-    <string name="preview_no_permission">Allow precise location access to see live satellites.\nTap Start recording to grant it, or see Setup (top right).</string>
+    <string name="preview_no_permission">Allow precise location access to see live satellites.\nTap Start recording to grant it, or see Setup.</string>
     <string name="preview_waiting">Waiting for GNSS measurements…\nGo outdoors with a clear view of the sky.</string>
     <string name="chart_no_data">Signal strength will appear here once satellites are found.</string>
     <string name="chart_no_tec">No TEC yet. It needs both bands (e.g. L1 + L5) with continuously tracked carrier phase.</string>
@@ -48,7 +48,7 @@
         <item quantity="one">● Recording · %1$d satellite · %2$s UTC</item>
         <item quantity="other">● Recording · %1$d satellites · %2$s UTC</item>
     </plurals>
-    <string name="location_permission_required">Precise location permission is required to record raw GNSS data. See Setup (top right) for how to allow it.</string>
+    <string name="location_permission_required">Precise location permission is required to record raw GNSS data. See Setup for how to allow it.</string>
     <string name="notif_channel_name">GNSS Recording</string>
     <string name="notif_recording">Recording GNSS data…</string>
     <string name="notif_stop">Stop Recording</string>
@@ -61,53 +61,42 @@
         <item quantity="other">Recovered %1$d earlier recordings to Documents/PocketTEC.</item>
     </plurals>
 
-    <!-- Setup & help screen -->
-    <string name="setup">How to use</string>
-    <string name="help_title">How to use this app</string>
+    <!-- Setup screen -->
+    <string name="setup">Setup</string>
+    <string name="help_title">Setup</string>
     <string name="help_done">Done</string>
     <string name="status_ok">✓ %1$s</string>
     <string name="status_bad">✗ %1$s</string>
 
 
-    <string name="help_privacy_title">Your data and privacy</string>
-    <string name="help_privacy_body"><b>PocketTEC never sends your data anywhere: not to us (the app\'s makers), and not to anyone else.</b>\n\n• The app has no internet access at all. Android only lets an app use the network if it declares the \"internet\" permission, and PocketTEC doesn\'t. So it can\'t upload anything, even by accident.\n• Your recordings, including your location, stay on your phone in Documents/PocketTEC. They only leave it if you share them yourself.\n• There are no accounts, ads, analytics or tracking.\n• If you email us, we receive your email address and whatever you choose to attach. When you share a recording, you can choose to remove your location from the copy you send.\n\nYou don\'t have to take our word for it: the app\'s source code will be published as open source. Anyone can then check that its manifest (AndroidManifest.xml, the list of everything the app is allowed to do) contains no internet permission, and that no code sends data.</string>
+    <string name="help_privacy_title">Data and privacy statement</string>
+    <string name="help_privacy_body">The PocketTEC app has no internet access: <b>no one can access your data but you.</b> Your recordings, including your location, stay on your phone in Documents/PocketTEC. There are no accounts, ads, analytics or tracking. When you share a recording with the PocketTEC team, you can choose to remove your location information from the copy you send.</string>
 
     <string name="help_permissions_title">Permissions</string>
-    <string name="help_permissions_intro">If you tapped \"Don\'t allow\" by mistake, Android may not ask again. You can change it any time in Settings.</string>
+    <string name="help_permissions_intro">The PocketTEC app requires these permissions to function correctly. Access your settings to make changes if you selected \"Don\'t allow\" by mistake.</string>
 
     <string name="help_location_heading">Precise location</string>
     <string name="help_location_allowed">Allowed (precise)</string>
     <string name="help_location_approximate">Only approximate location allowed</string>
     <string name="help_location_denied">Not allowed</string>
-    <string name="help_location_body">Required. Raw satellite measurements are enough to work out where the phone is, so Android treats them as location data and only gives them to apps with precise location access. Without it the app can\'t see any satellites, so it can\'t measure TEC either. Approximate location isn\'t enough.\n\nYour location stays on your phone: PocketTEC has no internet access. Each recording is saved with your exact position, plus an approximate (rounded to about 11 km) and a no-location version, so you can choose what to share.\n\n\"Allow only while using the app\" is enough, including for recording in the background: a recording you start keeps running when you switch to other apps or turn the screen off.\n\nSettings > Apps > PocketTEC > Permissions > Location > \"Allow only while using the app\", and turn on \"Use precise location\".</string>
+    <string name="help_location_body">Required. Android only gives access to raw GNSS measurements if precise location is enabled. \"Allow only while using the app\" is enough, including for recording in the background.\n\nSettings > Apps > PocketTEC > Permissions > Location > \"Allow only while using the app\", and turn on \"Use precise location\".</string>
     <string name="help_open_app_settings">Open app settings</string>
 
     <string name="help_location_on_heading">Device location</string>
     <string name="help_location_on_ok">Turned on</string>
     <string name="help_location_on_off">Turned off</string>
-    <string name="help_location_on_body">The phone\'s location switch must be on, or the GNSS chip stays off. Swipe down twice from the top of the screen and tap Location, or use the button.</string>
+    <string name="help_location_on_body">The location switch must be on, or the GNSS chip stays off.</string>
     <string name="help_open_location_settings">Open location settings</string>
 
     <string name="help_notifications_heading">Notifications</string>
     <string name="help_notifications_ok">Allowed</string>
     <string name="help_notifications_denied">Not allowed</string>
-    <string name="help_notifications_body">Recommended. While recording, the app shows a notification with a Stop button, so you can see that it\'s still running with the screen off. Recording works without it, but you won\'t see that notification.\n\nSettings > Apps > PocketTEC > Notifications > allow.</string>
+    <string name="help_notifications_body">Recommended, but not required. Shows you in the notification center when PocketTEC is recording in the background, and allows you to stop the recording from there.\n\nSettings > Apps > PocketTEC > Notifications > allow.</string>
     <string name="help_open_notification_settings">Open notification settings</string>
 
     <string name="help_full_gnss_title">Full GNSS measurements</string>
-    <string name="help_full_gnss_why">To save battery, many phones switch satellite tracking on and off many times a second (\"duty cycling\"). Each gap resets the carrier phase, and TEC is computed from carrier phase on two frequencies, so duty cycling leaves gaps (empty cells) in the TEC column and breaks the TEC curve into short pieces.</string>
-    <string name="help_full_tracking_auto">Android 12+: requested automatically while recording</string>
-    <string name="help_full_tracking_manual">Android 11: turn on the setting below</string>
-    <string name="help_full_gnss_how_heading">Turn on \"Force full GNSS measurements\" (recommended on every phone)</string>
-    <string name="help_full_gnss_steps">1. Settings > About phone > tap \"Build number\" 7 times until it says you\'re a developer.\n2. Settings > System > Developer options.\n3. Turn on \"Force full GNSS measurements\".\n\nThis also keeps tracking continuous for the live view before you start recording. It uses a bit more battery while the app is listening to satellites.</string>
-    <string name="help_open_developer_options">Open developer options</string>
-    <string name="help_developer_options_locked">Developer options are off: tap \"Build number\" 7 times first.</string>
-
-    <string name="help_files_title">Your recordings</string>
-    <string name="help_files_body">Each recording is saved when you tap \"Stop &amp; export CSV\", in Documents/PocketTEC as POCKETTEC_yyyy-MM-dd_HH-mm-ss.csv, with every column including your exact location.\n\nTo open the folder, tap \"Recordings\" on the main screen or the button below. You can also find it in the Files app (\"Files by Google\" on Pixel): Browse > Internal storage > Documents > PocketTEC.</string>
-    <string name="help_open_downloads">Open recordings folder</string>
+    <string name="help_full_gnss_why">To save battery, many phones switch satellite tracking on and off many times a second (\"duty cycling\"). Each gap resets the carrier phase, which makes the TEC unusable. PocketTEC turns full tracking on automatically while the app is open or recording, and Android turns it off when the app closes.</string>
     <string name="help_folder_location">Recordings are in Documents/PocketTEC: open the Files app, then Internal storage → Documents → PocketTEC.</string>
-    <string name="help_files_transfer">To copy files to a computer, plug in the phone by USB and choose \"File transfer\", or share them from the Files app (email, Drive, etc.). Timestamps in the file are UTC.</string>
     <string name="help_cant_open">Couldn\'t open that screen on this phone.</string>
 
     <!-- Contact -->
@@ -119,7 +108,7 @@
     <string name="contact_template">Hi,\n\n[Your question, feedback or issue here]\n\n\n---\nApp version: %1$s\nAndroid: %2$s (API %3$d)\nPhone: %4$s</string>
     <string name="contact_attachment_line">Attached recording: %1$s</string>
     <string name="contact_button">Contact us</string>
-    <string name="recordings_button">Recordings</string>
+    <string name="recordings_button">Access recordings</string>
     <string name="contact_screen_title">Contact us</string>
     <string name="about_title">About us</string>
     <string name="about_body">PocketTEC is an app made by a team of graduate and undergraduate students at the Center for Space Physics of Boston University. We built it to promote citizen science applied to space weather, to benefit amateurs and researchers alike!</string>
@@ -135,17 +124,18 @@
     <string name="share_with_location">Keep my location</string>
     <string name="share_chooser">Share recording</string>
 
-    <!-- "?" screen: how TEC works + CSV columns -->
-    <string name="learn_button">What it does</string>
+    <!-- "?" screen: how TEC works + recording format -->
+    <string name="learn_button">?</string>
+    <string name="learn_button_description">What is TEC?</string>
     <string name="learn_title">What does this app do?</string>
     <string name="learn_tab_tec">How TEC works</string>
-    <string name="learn_tab_csv">CSV columns</string>
+    <string name="learn_tab_csv">Recording format</string>
 
     <string name="tec_iono_title">What is the ionosphere?</string>
     <string name="tec_iono_body">The ionosphere is a partially ionized layer of the atmosphere, from about 60 to 1000 km altitude, where the Sun\'s extreme ultraviolet (EUV) and X-ray radiation strips electrons from gas atoms. The free electrons are most concentrated around 250–400 km. Their density changes with time of day, season, latitude, the 11-year solar cycle and space weather.</string>
 
     <string name="tec_gnss_title">GNSS signals and TEC</string>
-    <string name="tec_gnss_body">GNSS satellites (GPS, Galileo, BeiDou, GLONASS, QZSS) orbit about 20 000 km or more above the Earth and continuously broadcast radio signals on several frequencies. A receiver, like your phone, measures its distance to each satellite to triangulate its precise location. On the way down, the signals get affected the ionosphere, whose refractive index is proportional to the local electron density.\n\nTEC (Total Electron Content) is the number of free electrons along that path, between the satellite and the receiver, in a column with a 1 m² cross-section. It is usually measured in TECU (TEC units), with 1 TECU = 10¹⁶ electrons/m².</string>
+    <string name="tec_gnss_body">GNSS satellites (GPS, Galileo, BeiDou, GLONASS, QZSS) orbit about 20 000 km or more above the Earth and continuously broadcast radio signals on several frequencies. A receiver, like your phone, measures its distance to each satellite to triangulate its precise location. On the way down, the signals get affected by the ionosphere, whose refractive index changes with the local electron density.\n\nTEC (Total Electron Content) is the number of free electrons along that path, between the satellite and the receiver, in a column with a 1 m² cross-section. It is usually measured in TECU (TEC units), with 1 TECU = 10¹⁶ electrons/m².</string>
     <string name="diagram_sat">GNSS satellite</string>
     <string name="diagram_sat_alt">≈20 000 km</string>
     <string name="diagram_iono">ionosphere ≈60–1000 km</string>
@@ -218,116 +208,106 @@ P = pseudorange (m)"</string>
     <string name="plot_peak">peak ≈ 14 h</string>
 
     <string name="csv_intro_title">Reading the file</string>
-    <string name="csv_intro_body">Each row is one satellite at one receiver epoch (about once per second). The two signals used for TEC are side by side: columns starting with f1_ are the higher frequency (L1/E1/B1), and f2_ the lower (L5/E5a/B2a).\n\n• An empty cell means the value is unavailable. If a satellite has only one band this epoch, the other band\'s columns are all empty.\n• Large or small numbers may be written in scientific notation, e.g. 1.57542E9 = 1 575 420 000.\n• Times are UTC. Most values come directly from Android\'s GnssMeasurement API, which has the full definitions.</string>
+    <string name="csv_intro_body">Each recording is saved in Documents/PocketTEC as <b>POCKETTEC_….csv</b> and includes your exact location. Each row is one satellite at one receiver epoch (about once per second). The two signals used for TEC are side by side: columns starting with f1_ are the higher frequency (L1/E1/B1), and f2_ the lower (L5/E5a/B2a).\n\n• An empty cell means the value is unavailable. If a satellite has only one band this epoch, the other band\'s columns are all empty.\n• Large or small numbers may be written in scientific notation, e.g. 1.57542E9 = 1 575 420 000.\n• Times are UTC. Most values come directly from Android\'s GnssMeasurement API, which has the full definitions.</string>
 
-    <string name="csv_files_title">Recordings and shared copies</string>
-    <string name="csv_files_body">Each recording is saved in Documents/PocketTEC as <b>POCKETTEC_….csv</b>, with every column, including your exact location.\n\n\"Share a recording\" (Contact us) sends a compressed copy, <b>.csv.gz</b>: the identical CSV compressed with gzip, about 4–5× smaller. Most computers open it with a double-click. If you choose to remove your location, the copy is named <b>…_nolocation.csv.gz</b> and leaves out latitude, longitude, altitude and locationAccuracy, plus the raw measurements that would let a specialist recompute your position: satTime (pseudoranges, a few meters), and dopplerShift and carrierPhase (roughly tens of meters to a few km), with their uncertainties. Azimuth and elevation are rounded to whole degrees. TEC, prTEC, C/N0 and the tracking state are kept. This copy is only made for sharing and isn\'t saved with your recordings.\n\nOpening a file in Python (pandas reads .csv and .csv.gz the same way, and empty cells become NaN):</string>
-    <string name="csv_files_code">"import pandas as pd
-
-df = pd.read_csv(\"POCKETTEC_….csv\",
-                 parse_dates=[\"timestamp\"])
-
-g05 = df[df.satellite == \"G05\"]
-g05.plot(x=\"timestamp\", y=\"TEC\")"</string>
-    <string name="csv_files_other">Other tools: MATLAB f = gunzip(\"file.csv.gz\"); T = readtable(f{1}), R read.csv(gzfile(\"file.csv.gz\")), Excel: decompress first, then open the .csv.</string>
 
     <string name="csv_row_title">Satellite and TEC</string>
     <string-array name="csv_row_columns">
         <item>satellite</item>
-        <item>Satellite ID: a letter for the constellation, then its number. G = GPS, E = Galileo, C = BeiDou, J = QZSS. Example: G05.</item>
+        <item>Constellation letter + number: G = GPS, E = Galileo, C = BeiDou, J = QZSS. E.g. G05.</item>
         <item>timestamp</item>
-        <item>Time of this epoch in UTC, yyyy-MM-dd HH:mm:ss.SSS, from the GNSS receiver clock. All satellites in the same epoch share it. If the receiver hasn\'t resolved GPS time yet, the phone\'s clock is used (and gpsTimeNanos is empty).</item>
+        <item>Epoch time in UTC (yyyy-MM-dd HH:mm:ss.SSS), from the GNSS clock; the phone clock until GPS time is resolved.</item>
         <item>TEC</item>
-        <item>Relative slant TEC in TECU, computed from f1_ and f2_ carrier phase (see \"How TEC works\"). It has an unknown constant offset per tracking arc. Empty if either band is missing or its phase isn\'t continuously tracked.</item>
+        <item>Relative slant TEC in TECU, from f1/f2 carrier phase. Unknown offset per tracking arc. Empty if a band is missing or not continuously tracked.</item>
     </string-array>
 
     <string name="csv_signal_title">Per signal: f1_… and f2_…</string>
     <string name="csv_signal_intro">These 21 columns appear twice, once with the f1_ prefix and once with f2_.</string>
     <string-array name="csv_signal_columns">
         <item>freqBand</item>
-        <item>Band name: L1, L5 (GPS, QZSS), E1, E5a (Galileo), B1I, B1C, B2a (BeiDou).</item>
+        <item>Band: L1, L5 (GPS, QZSS), E1, E5a (Galileo), B1I, B1C, B2a (BeiDou).</item>
         <item>freq</item>
-        <item>Carrier frequency in Hz, e.g. 1.57542E9 for L1. If the phone doesn\'t report it, the constellation\'s primary frequency is assumed.</item>
+        <item>Carrier frequency in Hz (e.g. 1.57542E9 for L1).</item>
         <item>codeType</item>
-        <item>Which signal component was tracked, as a RINEX code letter. For example, C = GPS L1 C/A, Q = L5 pilot, I = data, X = data + pilot combined.</item>
+        <item>Tracked signal component, as a RINEX code (e.g. C = L1 C/A, Q = pilot, I = data).</item>
         <item>carrierPhase</item>
-        <item>Carrier phase in cycles = accumulated delta range (m) × freq ÷ speed of light. It starts from an arbitrary value when lock is acquired, so only its changes matter. Multiply by 299 792 458 ÷ freq for meters (Φ in the TEC formula). Meaningful only when carrierPhaseState says it\'s valid.</item>
+        <item>Carrier phase in cycles, from an arbitrary start: only changes matter. × 299 792 458 ÷ freq for meters. Valid only if carrierPhaseState says so.</item>
         <item>dopplerShift</item>
-        <item>Pseudorange rate in m/s (how fast the distance to the satellite changes; positive = moving away). To get the Doppler shift in Hz: −dopplerShift × freq ÷ 299 792 458.</item>
+        <item>Pseudorange rate in m/s (positive = moving away). Doppler in Hz = −dopplerShift × freq ÷ 299 792 458.</item>
         <item>cn0</item>
-        <item>Carrier-to-noise density at the antenna, in dB-Hz. Signal strength: roughly 15–25 is weak, 30–40 is good, above 45 is strong.</item>
+        <item>Signal strength (C/N0) in dB-Hz: ~20 weak, 30–40 good, 45+ strong.</item>
         <item>basebandCn0</item>
-        <item>Carrier-to-noise density at baseband (after the phone\'s RF chain), in dB-Hz. Android 11+, if the chipset reports it.</item>
+        <item>C/N0 at baseband, in dB-Hz, if reported.</item>
         <item>carrierPhaseUncertainty</item>
-        <item>1-sigma uncertainty of the accumulated delta range, in meters.</item>
+        <item>1-sigma uncertainty of the carrier phase, in m.</item>
         <item>carrierPhaseState</item>
-        <item>Bit flags for the carrier phase. Add up the values set: 1 = valid, 2 = reset (lock lost, count restarted), 4 = cycle slip, 8 = half-cycle resolved, 16 = half-cycle reported. TEC needs 1 set and 2 and 4 clear. For example 17 = valid, no slip; 0 = no phase.</item>
+        <item>Bit flags, summed: 1 = valid, 2 = reset, 4 = cycle slip, 8/16 = half-cycle resolved/reported. TEC needs 1 set, 2 and 4 clear (e.g. 17).</item>
         <item>PseudorangeRateUncertainty</item>
-        <item>1-sigma uncertainty of the pseudorange rate (dopplerShift), in m/s.</item>
+        <item>1-sigma uncertainty of dopplerShift, in m/s.</item>
         <item>IFB</item>
-        <item>Full inter-signal bias in ns: the delay of this signal relative to GPS L1 C/A, including receiver and satellite parts. Android 11+, if reported.</item>
+        <item>Inter-signal bias vs GPS L1 C/A, in ns, if reported.</item>
         <item>IFBUncertainty</item>
         <item>1-sigma uncertainty of IFB, in ns.</item>
         <item>multipath</item>
-        <item>Multipath (reflected signal) indicator: 0 = unknown, 1 = detected, 2 = not detected.</item>
+        <item>Multipath indicator: 0 = unknown, 1 = detected, 2 = not detected.</item>
         <item>satTime</item>
-        <item>Received satellite time in ns (the time the satellite sent the signal, as decoded by the phone). Its range depends on what has been decoded: see the state column. Used with the receiver time to compute the pseudorange.</item>
+        <item>Received satellite time in ns, used for the pseudorange. Full time of week only if state includes 8 or 16384 and not 16.</item>
         <item>satTimeUncertainty</item>
         <item>1-sigma uncertainty of satTime, in ns.</item>
         <item>satIFB</item>
-        <item>Satellite part of the inter-signal bias, in ns, from broadcast corrections. Android 11+, if reported.</item>
+        <item>Satellite part of the inter-signal bias, in ns, if reported.</item>
         <item>satIFBUncertainty</item>
         <item>1-sigma uncertainty of satIFB, in ns.</item>
         <item>SNRdB</item>
-        <item>Signal-to-noise ratio in dB, after correlation, if the chipset reports it.</item>
+        <item>Signal-to-noise ratio after correlation, in dB, if reported.</item>
         <item>state</item>
-        <item>Bit flags for how far tracking has progressed, added together. Common ones: 1 = code lock, 2 = bit sync, 4 = subframe sync, 8 = time of week decoded, 16 = millisecond ambiguous, 32 = symbol sync, 1024 = Galileo E1BC code lock, 16384 = time of week known. When 8 or 16384 is set and 16 is not, satTime is a full time of week.</item>
+        <item>Tracking-progress bit flags, summed (e.g. 1 = code lock, 8 = time of week decoded, 16 = ms ambiguous, 16384 = time of week known).</item>
         <item>timeOffset</item>
-        <item>Offset in ns between when this signal was measured and the epoch time. Usually 0.</item>
+        <item>Measurement time minus epoch time, in ns. Usually 0.</item>
         <item>agcDb</item>
-        <item>Automatic gain control level in dB, for this signal\'s band. The phone turns its gain down when there is more power in the band, so a sudden drop alongside lower cn0 points to interference or jamming rather than the ionosphere.</item>
+        <item>Automatic gain control level, in dB. A drop together with lower cn0 suggests interference.</item>
     </string-array>
 
     <string name="csv_end_title">Time, satellite position, pseudorange TEC, your location</string>
     <string-array name="csv_end_columns">
         <item>gpsTimeNanos</item>
-        <item>Receiver time of the epoch in ns since the GPS epoch (1980-01-06 00:00:00), = TimeNanos − FullBiasNanos − BiasNanos. GPS time has no leap seconds, so it\'s 18 s ahead of UTC. Empty until the receiver has resolved GPS time.</item>
+        <item>Epoch time in ns since 1980-01-06 (GPS time, 18 s ahead of UTC). Empty until GPS time is resolved.</item>
         <item>azimuth</item>
-        <item>Direction to the satellite in degrees: 0 = north, 90 = east, clockwise. From the phone\'s latest satellite status. Empty if unknown.</item>
+        <item>Direction to the satellite in degrees, clockwise from north.</item>
         <item>elevation</item>
-        <item>Height of the satellite above the horizon in degrees: 0 = horizon, 90 = straight up. Use it to judge the elevation effect on TEC. Empty if unknown.</item>
+        <item>Satellite height above the horizon in degrees (90 = overhead).</item>
         <item>prTEC</item>
-        <item>Pseudorange (code) TEC in TECU, from the difference of the f2 and f1 pseudoranges. Absolute but noisy (often several to tens of TECU from second to second), and offset by the satellite and receiver inter-signal biases, which are not corrected. Empty unless both bands have a fully decoded satellite time (state includes 8 or 16384, not 16).</item>
+        <item>Pseudorange TEC in TECU: absolute but noisy, with uncorrected inter-signal biases. Needs a full satTime on both bands.</item>
         <item>latitude, longitude</item>
-        <item>Your phone\'s position in degrees (WGS 84), from its latest GPS fix, on every row. Empty until the first fix. Removed when you share without location.</item>
+        <item>Phone position in degrees (WGS 84), from the latest GPS fix. Removed when sharing without location.</item>
         <item>altitude</item>
-        <item>Height in meters above the WGS 84 ellipsoid (not above sea level; the two differ by up to ±100 m). Removed when you share without location.</item>
+        <item>Height above the WGS 84 ellipsoid in m (not sea level). Removed when sharing without location.</item>
         <item>locationAccuracy</item>
-        <item>Estimated horizontal accuracy of the fix in meters (68 % confidence). Removed when you share without location.</item>
+        <item>Horizontal accuracy of the fix in m (68 %). Removed when sharing without location.</item>
     </string-array>
 
     <string name="csv_clock_title">Receiver clock</string>
     <string name="csv_clock_intro">The phone\'s raw GNSS clock for the epoch, unchanged (Android GnssClock), repeated on every row of that epoch. gpsTimeNanos is computed from these. Empty cells: not reported.</string>
     <string-array name="csv_clock_columns">
         <item>clockTimeNanos</item>
-        <item>The receiver\'s internal clock in ns. Arbitrary start; only differences between epochs matter.</item>
+        <item>Receiver clock in ns, arbitrary start.</item>
         <item>clockTimeUncertaintyNanos</item>
         <item>1-sigma uncertainty of clockTimeNanos, in ns.</item>
         <item>clockFullBiasNanos, clockBiasNanos</item>
-        <item>Difference between the receiver clock and GPS time, in ns (whole part and sub-ns part). GPS time = clockTimeNanos − clockFullBiasNanos − clockBiasNanos.</item>
+        <item>Receiver clock minus GPS time, in ns (whole and sub-ns parts).</item>
         <item>clockBiasUncertaintyNanos</item>
         <item>1-sigma uncertainty of the clock bias, in ns.</item>
         <item>clockDriftNanosPerSecond, clockDriftUncertaintyNanosPerSecond</item>
-        <item>How fast the receiver clock drifts from GPS time, in ns per second, and its uncertainty.</item>
+        <item>Clock drift in ns/s, and its uncertainty.</item>
         <item>clockLeapSecond</item>
-        <item>GPS − UTC leap seconds, if the phone reports it (18 since 2017).</item>
+        <item>GPS − UTC leap seconds (18), if reported.</item>
         <item>clockDiscontinuityCount</item>
-        <item>Increases whenever the receiver clock jumps (e.g. a restart). A change means every carrier-phase arc breaks, so TEC offsets change for all satellites at once.</item>
+        <item>Increases when the receiver clock jumps; all TEC arcs restart.</item>
         <item>clockElapsedRealtimeNanos, clockElapsedRealtimeUncertaintyNanos</item>
-        <item>Time of the epoch on the phone\'s boot clock (Android elapsedRealtime), in ns, and its uncertainty. Lines GNSS data up with other phone sensors.</item>
+        <item>Epoch time on the phone\'s boot clock, in ns, and its uncertainty.</item>
         <item>isbReferenceConstellation, isbReferenceCarrierFrequencyHz, isbReferenceCodeType</item>
-        <item>The signal that the inter-signal biases (IFB, satIFB) are relative to. Constellation: 1 = GPS, 3 = GLONASS, 4 = QZSS, 5 = BeiDou, 6 = Galileo. Usually GPS L1 C/A.</item>
+        <item>Reference signal for IFB and satIFB (usually GPS L1 C/A).</item>
         <item>isFullTracking</item>
-        <item>1 if the chip was in full-tracking mode (all signals tracked continuously, no duty cycling), 0 if not. Android 14+.</item>
+        <item>1 if the chip tracked continuously (no duty cycling), else 0. Android 14+.</item>
     </string-array>
 </resources>

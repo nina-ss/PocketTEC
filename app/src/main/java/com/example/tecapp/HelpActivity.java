@@ -15,8 +15,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Setup & help: permission/location status with shortcuts to the right Settings pages, how to
- * enable full GNSS measurements, and where recordings are saved. Statuses refresh on return.
+ * Setup screen: privacy, permission/location status with shortcuts to the right Settings pages,
+ * and full GNSS tracking. Statuses refresh on return.
  */
 public class HelpActivity extends ThemedActivity {
 
@@ -38,19 +38,6 @@ public class HelpActivity extends ThemedActivity {
         findViewById(R.id.btn_notification_settings).setOnClickListener(v -> open(
                 new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
-
-        findViewById(R.id.btn_developer_options).setOnClickListener(v -> {
-            if (developerOptionsEnabled()) {
-                open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
-            } else {
-                // Developer options must be unlocked first, from About phone.
-                Toast.makeText(this, R.string.help_developer_options_locked, Toast.LENGTH_LONG).show();
-                open(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS));
-            }
-        });
-
-        findViewById(R.id.btn_open_downloads).setOnClickListener(v -> openRecordingsFolder(this));
-
     }
 
     @Override
@@ -75,11 +62,6 @@ public class HelpActivity extends ThemedActivity {
                 || granted(Manifest.permission.POST_NOTIFICATIONS);
         setStatus(R.id.status_notifications, notifications,
                 notifications ? R.string.help_notifications_ok : R.string.help_notifications_denied);
-
-        // Whether the developer setting is on can't be read reliably, so report what the app does.
-        boolean auto = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
-        setStatus(R.id.status_full_tracking, auto,
-                auto ? R.string.help_full_tracking_auto : R.string.help_full_tracking_manual);
     }
 
     private void setStatus(int viewId, boolean ok, int textRes) {
@@ -90,11 +72,6 @@ public class HelpActivity extends ThemedActivity {
 
     private boolean granted(String permission) {
         return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private boolean developerOptionsEnabled() {
-        return Settings.Global.getInt(getContentResolver(),
-                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0;
     }
 
     /** Opens Documents/PocketTEC in the Files app, or says where it is if that fails. */
