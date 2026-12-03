@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#000000"/>
+
+  <!-- Stars -->
+  <g fill="#e2e8f0">
+    <circle cx="96" cy="84" r="3"/>
+    <circle cx="170" cy="120" r="2"/>
+    <circle cx="232" cy="66" r="2.5"/>
+    <circle cx="318" cy="104" r="2"/>
+    <circle cx="384" cy="58" r="3"/>
+    <circle cx="440" cy="128" r="2"/>
+    <circle cx="60" cy="150" r="2"/>
+    <circle cx="470" cy="236" r="2"/>
+    <circle cx="44" cy="292" r="2.5"/>
+    <circle cx="88" cy="396" r="2"/>
+    <circle cx="160" cy="440" r="3"/>
+    <circle cx="246" cy="398" r="2"/>
+    <circle cx="330" cy="452" r="2.5"/>
+    <circle cx="410" cy="404" r="2"/>
+    <circle cx="452" cy="350" r="2"/>
+  </g>
+
+  <!-- T: red 630 nm -->
+  <g fill="#f9a0a0">
+    <rect x="66" y="176" width="120" height="36"/>
+    <rect x="108" y="176" width="36" height="160"/>
+  </g>
+
+  <!-- E: green 557.7 nm -->
+  <g fill="#5fe291">
+    <rect x="206" y="176" width="36" height="160"/>
+    <rect x="206" y="176" width="100" height="36"/>
+    <rect x="206" y="238" width="84" height="36"/>
+    <rect x="206" y="300" width="100" height="36"/>
+  </g>
+
+  <!-- C: blue-white 427.8 nm -->
+  <path d="M448.6 199.4 A80 80 0 1 0 448.6 312.6 L423.1 287.1
+           A44 44 0 1 1 423.1 224.9 Z" fill="#b9c8fd"/>
+</svg>
