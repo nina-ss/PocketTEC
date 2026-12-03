@@ -19,3 +19,7 @@ If the app is killed mid-recording, the partial file is exported the next time y
 ## Output files
 
 Each recording is saved to `Documents/PocketTEC/` as `POCKETTEC_<date>_<time>.csv` (includes the user's exact location).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
