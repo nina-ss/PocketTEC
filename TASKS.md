@@ -14,5 +14,5 @@
 - Each recording saved as one full .csv in `Documents/PocketTEC/`; an "Access recordings" button opens the folder; sharing can remove the location from the copy sent.
 - Compact format documented in the app and the README.
 - Beta notice; privacy card. The manifest removes network permissions.
-- Renamed to IonoWatch, then PocketTEC; contact by email (pockettec@protonmail.com) with recording sharing.
+- Renamed to IonoWatch, then PocketTEC; contact by email (pockettec@proton.me) with recording sharing.
 - CSV includes AGC and the raw GnssClock fields. Checked against GNSSLogger: every shared field is identical.

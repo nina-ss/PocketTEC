@@ -102,7 +102,7 @@
     <!-- Contact -->
     <!-- Contact form. Point this at a page YOU control (e.g. a redirect on your own site) so the
          form behind it can be changed later without an app update. Empty = not set up yet. -->
-    <string name="contact_email" translatable="false">pockettec@protonmail.com</string>
+    <string name="contact_email" translatable="false">pockettec@proton.me</string>
     <string name="contact_email_us">Email us</string>
     <string name="contact_subject">PocketTEC feedback</string>
     <string name="contact_template">Hi,\n\n[Your question, feedback or issue here]\n\n\n---\nApp version: %1$s\nAndroid: %2$s (API %3$d)\nPhone: %4$s</string>
