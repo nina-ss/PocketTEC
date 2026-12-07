@@ -59,8 +59,7 @@ public class GnssRecordingService extends Service {
     private static final String TAG = "GnssRecordingService";
     static final String FILE_PREFIX = "POCKETTEC_";
     /**
-     * Recordings are saved to Documents/PocketTEC/. (Not Downloads: the Files app's Downloads
-     * screen hides the PocketTEC level and shows one tab per folder.)
+     * Recordings are saved to Documents/PocketTEC/.
      */
     static final String EXPORT_DIR = Environment.DIRECTORY_DOCUMENTS + "/PocketTEC/";
     /** MediaStore collection for any file type in shared storage (Documents isn't a media folder). */
