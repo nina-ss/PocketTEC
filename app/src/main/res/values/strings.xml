@@ -70,7 +70,7 @@
 
 
     <string name="help_privacy_title">Data and privacy statement</string>
-    <string name="help_privacy_body">The PocketTEC app has no internet access: <b>no one can access your data but you.</b> Your recordings, including your location, stay on your phone in Documents/PocketTEC. There are no accounts, ads, analytics or tracking. When you share a recording with the PocketTEC team, you can choose to remove your location information from the copy you send.</string>
+    <string name="help_privacy_body">The PocketTEC app has no internet access: your recordings, including your location, stay on your phone in Documents/PocketTEC. There are no accounts, ads, analytics or tracking. When you share a recording with the PocketTEC team, you can choose to remove your location information from the copy you send.</string>
 
     <string name="help_permissions_title">Permissions</string>
     <string name="help_permissions_intro">The PocketTEC app requires these permissions to function correctly. Access your settings to make changes if you selected \"Don\'t allow\" by mistake.</string>
