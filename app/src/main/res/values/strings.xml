@@ -100,8 +100,6 @@
     <string name="help_cant_open">Couldn\'t open that screen on this phone.</string>
 
     <!-- Contact -->
-    <!-- Contact form. Point this at a page YOU control (e.g. a redirect on your own site) so the
-         form behind it can be changed later without an app update. Empty = not set up yet. -->
     <string name="contact_email" translatable="false">pockettec@proton.me</string>
     <string name="contact_email_us">Email us</string>
     <string name="contact_subject">PocketTEC feedback</string>
