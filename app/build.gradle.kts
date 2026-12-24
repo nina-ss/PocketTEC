@@ -21,7 +21,7 @@ android {
         // API 31 (Android 12): full GNSS tracking can be requested per app, without developer options.
         minSdk = 31
         targetSdk = 36
-        versionCode = 3
+        versionCode = 4
         versionName = "0.1"
     }
 
