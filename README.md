@@ -29,3 +29,7 @@ Each recording is saved to `Documents/PocketTEC/` as `POCKETTEC_<date>_<time>.cs
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Privacy policy
+
+Check out our privacy policy [here](https://nina-ss.github.io/PocketTEC/privacy.html).
